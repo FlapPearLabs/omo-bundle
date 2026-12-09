@@ -1,15 +1,14 @@
 ---
 description: Global owner preferences with direct E1 owner evidence, limited to preferences that the team baseline does not already enforce.
-scope: global
-source_lessons: [L-STATUS-REPORT-01, L-NO-IDLE-01, L-UNKNOWN-01, L-PARALLEL-MEANING-01, L-CONTINUE-GOAL-01, L-LOCAL-RECORDS-01]
-status: active
 ---
 
 # Owner preferences (seed candidate)
 
-Authority: `~/.agents/AGENTS.md` remains the hard-rule source. This file is a seed candidate, not an active system file. Import it only after the owner approves the exact text.
+Status: seed candidate at global scope, not an active system file. Import only after the owner approves the exact text. The six entries below are active `C_PREFERENCE` lessons.
 
-The six entries below are `C_PREFERENCE` lessons with `scope: global` and a direct owner locator (`E1_DIRECT`) in `evidence/LESSON-REGISTRY.md`. Project-scoped and transient preferences are deliberately omitted.
+Authority: `~/.agents/AGENTS.md` remains the hard-rule source.
+
+Sources: `evidence/LESSON-REGISTRY.md`, entries L-STATUS-REPORT-01, L-NO-IDLE-01, L-UNKNOWN-01, L-PARALLEL-MEANING-01, L-CONTINUE-GOAL-01 and L-LOCAL-RECORDS-01, each with a direct owner locator (`E1_DIRECT`). Project-scoped and transient preferences are deliberately omitted.
 
 1. **Progress is ticket-level.** When asked where the work stands, report done, partially done, in progress with real commit counts, not started and blocked. Say merged is not accepted and name the missing evidence. (`L-STATUS-REPORT-01`)
 2. **Do not idle while a review runs.** Dispatch safe independent work. If none exists, report the real capacity blocker with evidence instead of waiting silently. (`L-NO-IDLE-01`)

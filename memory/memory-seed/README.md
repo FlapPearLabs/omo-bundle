@@ -7,7 +7,7 @@ status: active
 
 # Memory seed
 
-Status: seed candidate. Nothing in this directory is imported automatically. The native memory repository is a live, per-identity git repository. Treat it as production data even when it contains no business records.
+Status: seed candidate. Isolated import PASS on 2026-12-09; projection UNVERIFIED. This is a proposal, not an Owner-approved import. Nothing in this directory is imported automatically. The native memory repository is a live, per-identity git repository. Treat it as production data even when it contains no business records.
 
 ## What this is
 
@@ -33,10 +33,14 @@ The seed does not create `system/agreements.md`. Agreements are added one at a t
 | `notes/engineering/platform-validation.md` | Platform lessons | Copy to `$REPO/notes/engineering/` |
 | `notes/engineering/git-and-recovery.md` | Git lessons | Copy to `$REPO/notes/engineering/` |
 | `notes/engineering/context-and-orchestration.md` | Orchestration lessons | Copy to `$REPO/notes/engineering/` |
-| `system/owner-preferences.md` | Projected preferences | Copy to `$REPO/system/` only after the owner approves the text |
+| `system/owner-preferences.md` | Projected preferences | Copy to `$REPO/system/` in path B only after the owner approves the text; path A is an isolated test |
 | `../agreements-proposal.md` | Owner review list | Not copied to `system/`; optional reference at `$REPO/notes/omo-bundle/agreements-proposal.md` |
 
 The installer path is a reference copy, not an import. With `--with-memory-seed`, the installer places the seed under `$REPO/notes/omo-bundle/` and never overwrites, commits or projects it. The import steps below are the only path into `notes/engineering/` and `system/`.
+
+## Frontmatter contract
+
+The native memory pre-commit hook validates staged files under `system/`, `reference/` and `people/` against a fixed key allowlist: `description`, `read_only`, `limit`, `kind`, `aliases`, `provenance` and `expires`. A file that uses any other key is rejected and the commit aborts. This system file therefore uses `description` only and keeps its status and source list in the body. Notes under `notes/engineering/` are outside that path policy, so their `scope`, `source_lessons` and `status` keys import unchanged.
 
 ## Import path A: isolated verification first
 
@@ -49,15 +53,11 @@ export TEST_ROOT="${TMPDIR:-/tmp}/omo-bundle-memory-test-$(date -u +%Y%m%dT%H%M%
 export OMO_MEMORY_HOME="$TEST_ROOT/mem"
 export OMO_SESSION_DIR="$TEST_ROOT/sessions"
 mkdir -p "$TEST_ROOT"
-
-env -i HOME="$HOME" PATH="$PATH" \
-  OMO_MEMORY_HOME="$OMO_MEMORY_HOME" \
-  "${OMO_BIN:?set OMO_BIN to the installed Native binary}" \
-  --no-session --session-dir "$OMO_SESSION_DIR" \
-  --mode json -p "/memfs init"
 ```
 
-2. Resolve the isolated identity root. A fresh root has one identity.
+Start a live session with `OMO_MEMORY_HOME="$OMO_MEMORY_HOME"` and run `/memfs init`. The durable identity is created at `$OMO_MEMORY_HOME/agents/<id>/repo`. A one-shot run (`--no-session --mode json -p "/memfs init"`) creates a transient identity under `$OMO_MEMORY_HOME/transient-runs/<token>/agents/<id>/repo`; a later session does not reuse it, so use the live session for the import and projection test.
+
+2. Resolve the durable isolated identity root. A fresh root has one identity.
 
 ```bash
 export IDENTITY="$(ls -d "$OMO_MEMORY_HOME/agents"/*/repo 2>/dev/null | head -n 1 | sed 's#.*/agents/##; s#/repo$##')"
@@ -65,10 +65,12 @@ export REPO="$OMO_MEMORY_HOME/agents/$IDENTITY/repo"
 test -d "$REPO"
 ```
 
+If you ran the one-shot smoke check instead, resolve the repository under `$OMO_MEMORY_HOME/transient-runs/<token>/agents/<id>/repo`. That repository proves the commit, but it is not projected into a later session.
+
 3. Copy the seed into the isolated repository only.
 
 ```bash
-mkdir -p "$REPO/notes/engineering"
+mkdir -p "$REPO/notes/engineering" "$REPO/system"
 cp memory/memory-seed/notes/engineering/*.md "$REPO/notes/engineering/"
 cp memory/memory-seed/system/owner-preferences.md "$REPO/system/owner-preferences.md"
 ```
@@ -144,7 +146,7 @@ Repeat the lesson-ID search for every ID in the seed frontmatter. A hit means th
 4. Copy only the approved files. The guards stop the import instead of overwriting.
 
 ```bash
-mkdir -p "$REPO/notes/engineering"
+mkdir -p "$REPO/notes/engineering" "$REPO/system"
 for f in delivery review-and-acceptance platform-validation git-and-recovery context-and-orchestration; do
   test ! -e "$REPO/notes/engineering/$f.md" || { echo "stop: $f.md exists"; exit 1; }
 done
@@ -232,8 +234,14 @@ memory_seed_import:
   rollback_tested: yes | no
 ```
 
+## Verification status
+
+- 2026-12-09: the isolated import of the five notes and `system/owner-preferences.md` passed. Import commit `b7740816da44e9b837fe2a600ea48615da1eb1c8` (one-shot transient identity) and `da058d38fff885ef4851f16ef30b40b89466fc78` (live-session durable identity) both contain the six files with a clean worktree. Evidence: `IMPORT-EVIDENCE.md`.
+- Projection into a compiled prompt remains UNVERIFIED. The isolated sessions had no model credentials, so no agent turn started and the system prompt was not captured.
+- The live identity was not touched. This seed remains a proposal and has no Owner approval.
+
 Known unverified items:
 
-- Importing this seed into a live identity and projecting it into a prompt was not run. The procedure above is the test.
+- Importing this seed into a live identity and projecting it into a prompt was not run. The isolated import passed; projection remains UNVERIFIED.
 - The durable identity `/agreements add` commit path was not exercised. An isolated write committed cleanly; a live identity remains unverified.
 - The installer's memory-seed copy is a reference copy. It does not import, commit or project the seed.
