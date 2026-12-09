@@ -119,8 +119,10 @@ Allowed kinds: `agents`, `skill`, `rule`, `hook`, `memory-seed`, `config`,
 | `skill` | `<root>/.omo/skills/<name>/...` | `~/.omo/agent/skills/<name>/...` | Identical skips; different content aborts; undeclared files in the skill directory abort |
 | `rule` | `<root>/.omo/rules/*.md` | Only when the manifest declares a confirmed global target | Identical skips; different content aborts |
 | `hook` | `<root>/.omo/hooks.json` | `~/.omo/agent/hooks.json` | Only with `--with-hooks`; identical skips; different content aborts, merge by hand |
-| `memory-seed` | `<root>/.omo/memory-seed/...` | `~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/...` | Only with `--with-memory-seed`; never overwrite; no automatic import or commit |
+| `memory-seed` | `<root>/.omo/memory-seed/...` | `~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/...` | Only with `--with-memory-seed`; new reference files only; never overwrite, import or commit; the memory repository stays uncommitted |
 | `config` | `<root>/.omo/omo.snippet.jsonc` | A reference copy under `~/.omo/agent/omo-bundle/` | Copy as a reference; never merge into `omo.jsonc`; different content aborts |
+| `other` (`preferences/`) | `<root>/.omo/preferences/...` | `~/.omo/agent/preferences/...` | Identical skips; different content aborts |
+| `other` (`workflows/`) | `<root>/.omo/workflows/...` | `~/.omo/agent/workflows/...` | Identical skips; different content aborts |
 | `other` | As declared | As declared | Identical skips; different content aborts |
 
 Global rules: the capability matrix has not confirmed the user-home rules root.
@@ -130,11 +132,18 @@ honours an explicit global target, so the manifest is the guard here.
 ## What the installer never touches
 
 - `~/.omo/omo.jsonc` model chains and provider settings
-- credentials, cookies, sessions or the live memory repository
+- credentials, cookies or sessions
 - another project's files
 - any path outside the project root, or outside `$HOME` for global mode
 - a symbolic link, or any path whose parent is a symbolic link
 - an existing different file, unless the target has an explicit merge rule above
+
+The memory seed is the only file class the installer writes inside a memory
+repository. With `--with-memory-seed` in global mode it writes a new reference
+file under `~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/`. It never
+overwrites, imports or commits existing memory, and it leaves the repository
+uncommitted. Project mode writes the same reference files under
+`<root>/.omo/memory-seed/` instead.
 
 Hooks are off by default. The memory seed is off by default. Neither is imported
 into a runtime automatically.
@@ -261,5 +270,6 @@ last run against the fixture.
   unless the manifest declares an explicit global target.
 - Hooks are shipped only with `--with-hooks` and are never merged automatically.
 - The installer writes files and receipts, not runtime state. Memory import,
-  `/memfs`, `/recompile` and hook trust remain explicit runtime steps.
+  `/memfs`, `/recompile` and hook trust remain explicit runtime steps. The
+  installer does not commit the memory repository.
 - Windows is out of scope for these shell entry points.

@@ -4,7 +4,7 @@
   "bundle": "omo-bundle",
   "version": "0.1.0",
   "description": "Portable OmO Native engineering-experience bundle",
-  "created_at": "2026-12-09T05:41:50.757Z",
+  "created_at": "2026-12-09T06:16:59.212Z",
   "runtime": {
     "desktop": "omo 5.1.84 / senpi 2026.11.23",
     "standalone": "omo 5.1.58 / senpi 2026.11.2-1"
@@ -13,13 +13,13 @@
     {
       "path": "AGENTS.md",
       "kind": "agents",
-      "sha256": "b2d652e187108d28b47bf5e43f0660532723b28193b7b17882cfffff5c292844",
+      "sha256": "fbfb43155509baa27bb96d5d527f655ab705af9d59daccca6685b6136402ea46",
       "load_target": "<project>/AGENTS.md"
     },
     {
       "path": "CHANGELOG.md",
       "kind": "doc",
-      "sha256": "3ff7044e07e63478dae7fe77109ad6ac12d9c03a9aae6ea551442f78a5cd34dc"
+      "sha256": "5e37d402899a60ed692a6572c7ec3d62f2d2e38575edf78abfd40a0e42064f7c"
     },
     {
       "path": "config/omo.snippet.jsonc",
@@ -34,14 +34,24 @@
       "load_target": "<project>/.omo/omo-bundle/config/README.md"
     },
     {
+      "path": "evidence/ACCEPTANCE-REPORT.md",
+      "kind": "evidence",
+      "sha256": "29a85f3a8f216df82d0c41e363a6b31ecd04e1bdce94f5cc95aa50215865259b"
+    },
+    {
       "path": "evidence/CONFLICT-RESOLUTION.md",
       "kind": "evidence",
-      "sha256": "5b31686c6de435b0edf237b640282dfc08c3e36eaf6a70590910dca8f94076b6"
+      "sha256": "61917f379cf8f6df732b8029f51cdd15c65ccff4d679c84c913f1859f3b63936"
+    },
+    {
+      "path": "evidence/DESIGN-REVIEW.md",
+      "kind": "evidence",
+      "sha256": "f3f2b70b2b0e181035c94796ca38e64c888b37c7c07e66fa1038c749661c0691"
     },
     {
       "path": "evidence/LESSON-REGISTRY.md",
       "kind": "evidence",
-      "sha256": "4de494bf4fe983249f86c5b1fb378ec105c99c105dc8927db84b9a3e9e854ddb"
+      "sha256": "42a67adc11b65ad41f66ef45d52bf19d58a079397edeb61b246fae8060807d5e"
     },
     {
       "path": "evidence/MATRIX-REVIEW.md",
@@ -54,9 +64,14 @@
       "sha256": "4ad631ad8c0fddbf54928072a2eaf0f28f7e2bff02b238c266f2220c365ecf9e"
     },
     {
+      "path": "evidence/SCENARIO-QA.md",
+      "kind": "evidence",
+      "sha256": "7c78639e90f19e3b3bafe02acd4367268187192f835416640f4d3775b305e9b1"
+    },
+    {
       "path": "evidence/SESSION-COVERAGE.md",
       "kind": "evidence",
-      "sha256": "b9d2f94c1b45254cdaa440cf3cf32a4193ad1cdd72666e203042bd640344649e"
+      "sha256": "f8e848c56f176566a4ed49cd03e4fa8ff2a8e02e9c627e40a78ba2498d446d00"
     },
     {
       "path": "evidence/SESSION-REPAIR-VERIFY.md",
@@ -124,6 +139,16 @@
       "sha256": "d8c3b408dea18f7d334da4dca94ea687ec587ecf0f4979a9cf3226c9c71dd00f"
     },
     {
+      "path": "evidence/SYNTHESIS-REVIEW-RESOLUTION.md",
+      "kind": "evidence",
+      "sha256": "89149426a1af3ba01f4608f9b1c884dcfd4159c1bcdb621210b6257ab205042b"
+    },
+    {
+      "path": "evidence/SYNTHESIS-REVIEW.md",
+      "kind": "evidence",
+      "sha256": "7c4e04f44eee9092c591bacad5599728733f8633f4b3e4976f812771ec6b0037"
+    },
+    {
       "path": "hooks/README.md",
       "kind": "doc",
       "sha256": "6905ffe1551c641d036bc41208e09ac9800593b1c22e801390f538f3aeae90f0",
@@ -147,7 +172,7 @@
     {
       "path": "install/README.md",
       "kind": "install",
-      "sha256": "7de43258167c59a8e8cb4e473746b10674721d0e2fd826656307f4a87db439f3"
+      "sha256": "40088de507129e4f89cb44dfea5c88198f061412eab519836927984a118d7431"
     },
     {
       "path": "install/rollback.sh",
@@ -180,7 +205,7 @@
     {
       "path": "memory/memory-seed/notes/engineering/git-and-recovery.md",
       "kind": "memory",
-      "sha256": "06b69d6f19a3f0a7b333342ae3a76f702332910c439b02aaa9bc092ed688fb46",
+      "sha256": "2088dfe328f75696715c3499fd3b579674a0d4d4d59e1acc5acfa0a29d6aaa18",
       "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/notes/engineering/git-and-recovery.md"
     },
     {
@@ -192,7 +217,7 @@
     {
       "path": "memory/memory-seed/notes/engineering/review-and-acceptance.md",
       "kind": "memory",
-      "sha256": "c5e0bca39e9e40f1e080feb92b7a99295b24754823dfd8d22f2cd85994fdb411",
+      "sha256": "f878713ec5692b9939345c159743fa4a98d0f522deba50185c12f2b46ae7f743",
       "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/notes/engineering/review-and-acceptance.md"
     },
     {
@@ -211,24 +236,24 @@
       "path": "preferences/model-routing.md",
       "kind": "preference",
       "sha256": "8260e36f3fd91e6092d385314b10ae398a63971569d699b9ef63ae1cabf9b941",
-      "load_target": "<bundle>/preferences/model-routing.md"
+      "load_target": "<project>/.omo/preferences/model-routing.md"
     },
     {
       "path": "preferences/owner-preferences.md",
       "kind": "preference",
-      "sha256": "97366da1d770b85240d66d22883be6ccba33d12e54d9ec00b49c463a55fb4b85",
-      "load_target": "<bundle>/preferences/owner-preferences.md"
+      "sha256": "7f8d67156dfa4ded1132ceae19ddb74b67d70a0e756d37526d2d35651746e68d",
+      "load_target": "<project>/.omo/preferences/owner-preferences.md"
     },
     {
       "path": "preferences/README.md",
       "kind": "preference",
-      "sha256": "6c81a5f7355d564103a8ede475b67b1b23a9b63f8a8009929fd972616ed8daf1",
-      "load_target": "<bundle>/preferences/README.md"
+      "sha256": "2907e342f05fe3ba85672a4c37236dbc35459cedf7e7c567774b39bac4a46a52",
+      "load_target": "<project>/.omo/preferences/README.md"
     },
     {
       "path": "README.md",
       "kind": "doc",
-      "sha256": "c295e59127e7d1ca202bb1dd666bc735c42227d4e404261bbcadab8a7913a063"
+      "sha256": "a676e9af938dbef089b154e9ea540e1fba9777808691073eaf98786f182277cb"
     },
     {
       "path": "research/MATRIX-REVIEW-RESOLUTION.md",
@@ -263,48 +288,48 @@
     {
       "path": "research/OMO-NATIVE-CAPABILITY-MATRIX.md",
       "kind": "research",
-      "sha256": "8c0aa17aa758a365529cecf531d10fe8659dda9094aa813eac7c90cb31bf61c9"
+      "sha256": "5a4b7ee6f7aac5de3dff649b5a556a5eb1f79b28fa8e9f4a0c9167c3e3b6d8fa"
     },
     {
       "path": "rules/engineering-principles.md",
       "kind": "rule",
-      "sha256": "9796372972bda9297e407834e769fde9225ea66e6becbb870e0076bcf13253dd",
+      "sha256": "0beb0d265995c9b550b2445efc72ef9ff18baff43b929afa61e1a9e9bce3da0c",
       "load_target": "<project>/.omo/rules/engineering-principles.md"
     },
     {
       "path": "rules/git-safety.md",
       "kind": "rule",
-      "sha256": "71554df87fb9b27b1f3d08d77b2a2c345e0894470e0df7fb21b172591c3ddf26",
+      "sha256": "64698356d5378ed50f022920747e41183cc08761be49ab116c5e6e89bbf468ac",
       "load_target": "<project>/.omo/rules/git-safety.md"
     },
     {
       "path": "rules/quality-gates.md",
       "kind": "rule",
-      "sha256": "2a638677e11d70c043d7c1e33893b581da9ff6754bec6bb09dd62d90355fe0bc",
+      "sha256": "f051b9a798312ebaa44832c2ec2002d149577893cb4c7b6074d1166f1999835a",
       "load_target": "<project>/.omo/rules/quality-gates.md"
     },
     {
       "path": "rules/README.md",
       "kind": "doc",
-      "sha256": "2f5865598690f7c0a4d5c7fe682f987cb27789e8276b70045951db486fbdaf99",
+      "sha256": "aee3f523d4fd924a58f4087f149ccb7396f1cdc4834c02c0393b9e04f894da53",
       "load_target": "<project>/.omo/omo-bundle/rules/README.md"
     },
     {
       "path": "skills/engineering-delivery/references/handoff-and-acceptance.md",
       "kind": "skill",
-      "sha256": "0faab3cc6d1093e08e5818e1a320da17783026b5358cb6c7d9967dc57849eddb",
+      "sha256": "631c1fc1443665cc2c11424cc19641b80b67c8d0484deefb02495d9eaceca29e",
       "load_target": "<project>/.omo/skills/engineering-delivery/references/handoff-and-acceptance.md"
     },
     {
       "path": "skills/engineering-delivery/references/scale-and-evidence.md",
       "kind": "skill",
-      "sha256": "6748698e6c58fd9172f4fc7541b45d6f12c69943270a4fbb2352b9545a5e984a",
+      "sha256": "dda26f9bd0ab172f886623b84c2e20b664a4853cbf2d8e675649484c26914440",
       "load_target": "<project>/.omo/skills/engineering-delivery/references/scale-and-evidence.md"
     },
     {
       "path": "skills/engineering-delivery/SKILL.md",
       "kind": "skill",
-      "sha256": "dbde8e0c753098ea503bf3edb42a11b1ea2fc7e53c922b88aaeb8b859f567429",
+      "sha256": "b05b1af5f74e07f8407168f5b54d5af81a5f0ae868e5926e46af430b6db7a0c2",
       "load_target": "<project>/.omo/skills/engineering-delivery/SKILL.md"
     },
     {
@@ -352,7 +377,7 @@
     {
       "path": "skills/parallel-implementation/references/ledger-and-integration.md",
       "kind": "skill",
-      "sha256": "b50899dcb3b94dc83cfb3ecbd6e4d748247912aef11fabda8359d2e5d73383e5",
+      "sha256": "7c3567f70e1156d70e8616c6e3eae78704ca6bad0973e6426f9d9388a8ae4107",
       "load_target": "<project>/.omo/skills/parallel-implementation/references/ledger-and-integration.md"
     },
     {
@@ -364,7 +389,7 @@
     {
       "path": "skills/parallel-implementation/SKILL.md",
       "kind": "skill",
-      "sha256": "d3bf33bbfae8dbfd9f7f2a01bffb41630a0f9c0f6042746bda0966433288739b",
+      "sha256": "31733042551a4a27252ad9f55ab7659e384e39e559c32b1011c871940a042e91",
       "load_target": "<project>/.omo/skills/parallel-implementation/SKILL.md"
     },
     {
@@ -388,20 +413,25 @@
     {
       "path": "skills/review-repair-acceptance/references/finding-ledger.md",
       "kind": "skill",
-      "sha256": "b46c38cbc5e31b63df0ad9ea6303bab0aab36c4b2a760f1cd99734ad32e58f3b",
+      "sha256": "b6267c3618cec5387fb8013ef4d17887878a929ceca523b90db1e7af2efd6250",
       "load_target": "<project>/.omo/skills/review-repair-acceptance/references/finding-ledger.md"
     },
     {
       "path": "skills/review-repair-acceptance/references/review-package.md",
       "kind": "skill",
-      "sha256": "f35fe4553d9a9534fcf9ee1d0e8cb69ea203e7daa21dfc5f949e46dab298fc4a",
+      "sha256": "a9c8fa901373f74b2442271a2b5b64a729320edb1029d9bbb666bfd54b8c868f",
       "load_target": "<project>/.omo/skills/review-repair-acceptance/references/review-package.md"
     },
     {
       "path": "skills/review-repair-acceptance/SKILL.md",
       "kind": "skill",
-      "sha256": "21c0b74f5e404d89f8db0084babbd93853b58b1b4fefdd12a39f88a98eb418fc",
+      "sha256": "0783572b884fd2c9b8a87af7024ebd180a3b265c3864b131abb71256873c5f44",
       "load_target": "<project>/.omo/skills/review-repair-acceptance/SKILL.md"
+    },
+    {
+      "path": "tests/acceptance/README.md",
+      "kind": "test",
+      "sha256": "9ca03d607a7948aa9c6aadfd62accec4fd6421b7670ca8f3288b298e8a81894e"
     },
     {
       "path": "tests/scenarios/01-windows-ci-green.md",
@@ -446,7 +476,7 @@
     {
       "path": "tests/scenarios/README.md",
       "kind": "test",
-      "sha256": "8a8772ea2cd34640c6ad7a20b19df493bc619043427c4e8d75e39e499c32a3bb"
+      "sha256": "1605ef04b1c16d48d656bcb80cd2ebeb023638a3d85a653d832d925546985ded"
     },
     {
       "path": "tests/smoke/check-duplicates.mjs",
@@ -457,6 +487,11 @@
       "path": "tests/smoke/check-json.mjs",
       "kind": "test",
       "sha256": "f6149f27b9d3128f13456e04664b388fbce6d15ad1b65946e1a55293654b1dbd"
+    },
+    {
+      "path": "tests/smoke/check-jsonc.mjs",
+      "kind": "test",
+      "sha256": "384aec6f6f945a044007ae065ebf522503c9545a28b297f13ebdd57cc8fcea35"
     },
     {
       "path": "tests/smoke/check-links.mjs",
@@ -471,7 +506,7 @@
     {
       "path": "tests/smoke/check-structure.mjs",
       "kind": "test",
-      "sha256": "01591ab9a3966f8fda168c9ed6ce688af485f958e7b0da51b78dd581c3125bec"
+      "sha256": "71471ed4f328ff33151abae1aa4b8cbb2bb4dc2a21b5a481355288eb47b5162f"
     },
     {
       "path": "tests/smoke/check-tokens.mjs",
@@ -481,12 +516,22 @@
     {
       "path": "tests/smoke/make-fixture.sh",
       "kind": "test",
-      "sha256": "88faa7ce7e86eb1650942b4addacdf7788b5097812b14eee6383934fc4df295c"
+      "sha256": "487d937be606f38bee79cf0dbc3a8aa36a2ac51b0048550d76aab054a4a900c1"
+    },
+    {
+      "path": "tests/smoke/native-load-evidence.md",
+      "kind": "test",
+      "sha256": "d81db8aa20443dfd9e1b0be5b36e37d5d0d7a1fb37dd83ee0eb863f41e03934d"
     },
     {
       "path": "tests/smoke/RESULTS.md",
       "kind": "test",
-      "sha256": "d7450af7e118a3530c277bf5206956249e7721a6ec2dfe7d1f5e7ec83772e64d"
+      "sha256": "bb5eba95e0802b21123746cc3d23eb3baf531e1c9f97b9e81361237151b25d09"
+    },
+    {
+      "path": "tests/smoke/rules-load-evidence.md",
+      "kind": "test",
+      "sha256": "ea4928b0d7bebcc9cd793babc2e7bd3e8b2c0d7d355f12ea54f974f422ec892f"
     },
     {
       "path": "tests/smoke/run.sh",
@@ -496,12 +541,12 @@
     {
       "path": "tests/smoke/test-install-roundtrip.sh",
       "kind": "test",
-      "sha256": "92027a83f3cbadb993cc2d72c2b7f1eb8b2abfd183ef63660171831d6c0a55bf"
+      "sha256": "8c6710fb07aa065c4a62e65187e09ec843cd9ada97cdc273b950d1f4adfdda8e"
     },
     {
       "path": "tools/build-manifest.mjs",
       "kind": "install",
-      "sha256": "bc7ba46fa6d628ffa91a52f86aa487a52411dd8de8775ee746da78046d4d5013"
+      "sha256": "644f205353889cb96c129b60fcf6e688d48daaad585e6b4bec25c6794e0c773d"
     },
     {
       "path": "tools/session-extract.mjs",
@@ -517,19 +562,19 @@
       "path": "workflows/delivery-loop.md",
       "kind": "workflow",
       "sha256": "df59a5d0612108ea66412736913292e2471708a53b8a74c9beef868d456c442c",
-      "load_target": "<bundle>/workflows/delivery-loop.md"
+      "load_target": "<project>/.omo/workflows/delivery-loop.md"
     },
     {
       "path": "workflows/review-repair-loop.md",
       "kind": "workflow",
-      "sha256": "a637f62e5cda33b29eb214d421fd4ff024db44e8b2ad05a02c51fb98aef51522",
-      "load_target": "<bundle>/workflows/review-repair-loop.md"
+      "sha256": "aa1f24e6f02d4d74b1cf48aaffc1083d2899523bb6f212b82a1f5aef9ffe9d00",
+      "load_target": "<project>/.omo/workflows/review-repair-loop.md"
     },
     {
       "path": "workflows/session-retrospective.md",
       "kind": "workflow",
       "sha256": "427149674f895cf026dc4eab3da08a0cc24aebc63b34b37055a9fee68d4129dd",
-      "load_target": "<bundle>/workflows/session-retrospective.md"
+      "load_target": "<project>/.omo/workflows/session-retrospective.md"
     }
   ],
   "install": {
@@ -537,7 +582,7 @@
       {
         "source": "AGENTS.md",
         "kind": "agents",
-        "sha256": "b2d652e187108d28b47bf5e43f0660532723b28193b7b17882cfffff5c292844",
+        "sha256": "fbfb43155509baa27bb96d5d527f655ab705af9d59daccca6685b6136402ea46",
         "targets": {
           "project": "AGENTS.md",
           "global": "~/.omo/agent/AGENTS.md"
@@ -607,7 +652,7 @@
       {
         "source": "memory/memory-seed/notes/engineering/git-and-recovery.md",
         "kind": "memory-seed",
-        "sha256": "06b69d6f19a3f0a7b333342ae3a76f702332910c439b02aaa9bc092ed688fb46",
+        "sha256": "2088dfe328f75696715c3499fd3b579674a0d4d4d59e1acc5acfa0a29d6aaa18",
         "targets": {
           "project": ".omo/memory-seed/notes/engineering/git-and-recovery.md",
           "global": "~/.omo/memory/agents/{memory_identity}/repo/notes/omo-bundle/notes/engineering/git-and-recovery.md"
@@ -627,7 +672,7 @@
       {
         "source": "memory/memory-seed/notes/engineering/review-and-acceptance.md",
         "kind": "memory-seed",
-        "sha256": "c5e0bca39e9e40f1e080feb92b7a99295b24754823dfd8d22f2cd85994fdb411",
+        "sha256": "f878713ec5692b9939345c159743fa4a98d0f522deba50185c12f2b46ae7f743",
         "targets": {
           "project": ".omo/memory-seed/notes/engineering/review-and-acceptance.md",
           "global": "~/.omo/memory/agents/{memory_identity}/repo/notes/omo-bundle/notes/engineering/review-and-acceptance.md"
@@ -655,9 +700,39 @@
         "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/system/owner-preferences.md"
       },
       {
+        "source": "preferences/model-routing.md",
+        "kind": "other",
+        "sha256": "8260e36f3fd91e6092d385314b10ae398a63971569d699b9ef63ae1cabf9b941",
+        "targets": {
+          "project": ".omo/preferences/model-routing.md",
+          "global": "~/.omo/agent/preferences/model-routing.md"
+        },
+        "load_target": "<project>/.omo/preferences/model-routing.md"
+      },
+      {
+        "source": "preferences/owner-preferences.md",
+        "kind": "other",
+        "sha256": "7f8d67156dfa4ded1132ceae19ddb74b67d70a0e756d37526d2d35651746e68d",
+        "targets": {
+          "project": ".omo/preferences/owner-preferences.md",
+          "global": "~/.omo/agent/preferences/owner-preferences.md"
+        },
+        "load_target": "<project>/.omo/preferences/owner-preferences.md"
+      },
+      {
+        "source": "preferences/README.md",
+        "kind": "other",
+        "sha256": "2907e342f05fe3ba85672a4c37236dbc35459cedf7e7c567774b39bac4a46a52",
+        "targets": {
+          "project": ".omo/preferences/README.md",
+          "global": "~/.omo/agent/preferences/README.md"
+        },
+        "load_target": "<project>/.omo/preferences/README.md"
+      },
+      {
         "source": "rules/engineering-principles.md",
         "kind": "rule",
-        "sha256": "9796372972bda9297e407834e769fde9225ea66e6becbb870e0076bcf13253dd",
+        "sha256": "0beb0d265995c9b550b2445efc72ef9ff18baff43b929afa61e1a9e9bce3da0c",
         "targets": {
           "project": ".omo/rules/engineering-principles.md"
         },
@@ -666,7 +741,7 @@
       {
         "source": "rules/git-safety.md",
         "kind": "rule",
-        "sha256": "71554df87fb9b27b1f3d08d77b2a2c345e0894470e0df7fb21b172591c3ddf26",
+        "sha256": "64698356d5378ed50f022920747e41183cc08761be49ab116c5e6e89bbf468ac",
         "targets": {
           "project": ".omo/rules/git-safety.md"
         },
@@ -675,7 +750,7 @@
       {
         "source": "rules/quality-gates.md",
         "kind": "rule",
-        "sha256": "2a638677e11d70c043d7c1e33893b581da9ff6754bec6bb09dd62d90355fe0bc",
+        "sha256": "f051b9a798312ebaa44832c2ec2002d149577893cb4c7b6074d1166f1999835a",
         "targets": {
           "project": ".omo/rules/quality-gates.md"
         },
@@ -684,7 +759,7 @@
       {
         "source": "rules/README.md",
         "kind": "other",
-        "sha256": "2f5865598690f7c0a4d5c7fe682f987cb27789e8276b70045951db486fbdaf99",
+        "sha256": "aee3f523d4fd924a58f4087f149ccb7396f1cdc4834c02c0393b9e04f894da53",
         "targets": {
           "project": ".omo/omo-bundle/rules/README.md",
           "global": "~/.omo/agent/omo-bundle/rules/README.md"
@@ -694,7 +769,7 @@
       {
         "source": "skills/engineering-delivery/references/handoff-and-acceptance.md",
         "kind": "skill",
-        "sha256": "0faab3cc6d1093e08e5818e1a320da17783026b5358cb6c7d9967dc57849eddb",
+        "sha256": "631c1fc1443665cc2c11424cc19641b80b67c8d0484deefb02495d9eaceca29e",
         "targets": {
           "project": ".omo/skills/engineering-delivery/references/handoff-and-acceptance.md",
           "global": "~/.omo/agent/skills/engineering-delivery/references/handoff-and-acceptance.md"
@@ -704,7 +779,7 @@
       {
         "source": "skills/engineering-delivery/references/scale-and-evidence.md",
         "kind": "skill",
-        "sha256": "6748698e6c58fd9172f4fc7541b45d6f12c69943270a4fbb2352b9545a5e984a",
+        "sha256": "dda26f9bd0ab172f886623b84c2e20b664a4853cbf2d8e675649484c26914440",
         "targets": {
           "project": ".omo/skills/engineering-delivery/references/scale-and-evidence.md",
           "global": "~/.omo/agent/skills/engineering-delivery/references/scale-and-evidence.md"
@@ -714,7 +789,7 @@
       {
         "source": "skills/engineering-delivery/SKILL.md",
         "kind": "skill",
-        "sha256": "dbde8e0c753098ea503bf3edb42a11b1ea2fc7e53c922b88aaeb8b859f567429",
+        "sha256": "b05b1af5f74e07f8407168f5b54d5af81a5f0ae868e5926e46af430b6db7a0c2",
         "targets": {
           "project": ".omo/skills/engineering-delivery/SKILL.md",
           "global": "~/.omo/agent/skills/engineering-delivery/SKILL.md"
@@ -794,7 +869,7 @@
       {
         "source": "skills/parallel-implementation/references/ledger-and-integration.md",
         "kind": "skill",
-        "sha256": "b50899dcb3b94dc83cfb3ecbd6e4d748247912aef11fabda8359d2e5d73383e5",
+        "sha256": "7c3567f70e1156d70e8616c6e3eae78704ca6bad0973e6426f9d9388a8ae4107",
         "targets": {
           "project": ".omo/skills/parallel-implementation/references/ledger-and-integration.md",
           "global": "~/.omo/agent/skills/parallel-implementation/references/ledger-and-integration.md"
@@ -814,7 +889,7 @@
       {
         "source": "skills/parallel-implementation/SKILL.md",
         "kind": "skill",
-        "sha256": "d3bf33bbfae8dbfd9f7f2a01bffb41630a0f9c0f6042746bda0966433288739b",
+        "sha256": "31733042551a4a27252ad9f55ab7659e384e39e559c32b1011c871940a042e91",
         "targets": {
           "project": ".omo/skills/parallel-implementation/SKILL.md",
           "global": "~/.omo/agent/skills/parallel-implementation/SKILL.md"
@@ -854,7 +929,7 @@
       {
         "source": "skills/review-repair-acceptance/references/finding-ledger.md",
         "kind": "skill",
-        "sha256": "b46c38cbc5e31b63df0ad9ea6303bab0aab36c4b2a760f1cd99734ad32e58f3b",
+        "sha256": "b6267c3618cec5387fb8013ef4d17887878a929ceca523b90db1e7af2efd6250",
         "targets": {
           "project": ".omo/skills/review-repair-acceptance/references/finding-ledger.md",
           "global": "~/.omo/agent/skills/review-repair-acceptance/references/finding-ledger.md"
@@ -864,7 +939,7 @@
       {
         "source": "skills/review-repair-acceptance/references/review-package.md",
         "kind": "skill",
-        "sha256": "f35fe4553d9a9534fcf9ee1d0e8cb69ea203e7daa21dfc5f949e46dab298fc4a",
+        "sha256": "a9c8fa901373f74b2442271a2b5b64a729320edb1029d9bbb666bfd54b8c868f",
         "targets": {
           "project": ".omo/skills/review-repair-acceptance/references/review-package.md",
           "global": "~/.omo/agent/skills/review-repair-acceptance/references/review-package.md"
@@ -874,12 +949,42 @@
       {
         "source": "skills/review-repair-acceptance/SKILL.md",
         "kind": "skill",
-        "sha256": "21c0b74f5e404d89f8db0084babbd93853b58b1b4fefdd12a39f88a98eb418fc",
+        "sha256": "0783572b884fd2c9b8a87af7024ebd180a3b265c3864b131abb71256873c5f44",
         "targets": {
           "project": ".omo/skills/review-repair-acceptance/SKILL.md",
           "global": "~/.omo/agent/skills/review-repair-acceptance/SKILL.md"
         },
         "load_target": "<project>/.omo/skills/review-repair-acceptance/SKILL.md"
+      },
+      {
+        "source": "workflows/delivery-loop.md",
+        "kind": "other",
+        "sha256": "df59a5d0612108ea66412736913292e2471708a53b8a74c9beef868d456c442c",
+        "targets": {
+          "project": ".omo/workflows/delivery-loop.md",
+          "global": "~/.omo/agent/workflows/delivery-loop.md"
+        },
+        "load_target": "<project>/.omo/workflows/delivery-loop.md"
+      },
+      {
+        "source": "workflows/review-repair-loop.md",
+        "kind": "other",
+        "sha256": "aa1f24e6f02d4d74b1cf48aaffc1083d2899523bb6f212b82a1f5aef9ffe9d00",
+        "targets": {
+          "project": ".omo/workflows/review-repair-loop.md",
+          "global": "~/.omo/agent/workflows/review-repair-loop.md"
+        },
+        "load_target": "<project>/.omo/workflows/review-repair-loop.md"
+      },
+      {
+        "source": "workflows/session-retrospective.md",
+        "kind": "other",
+        "sha256": "427149674f895cf026dc4eab3da08a0cc24aebc63b34b37055a9fee68d4129dd",
+        "targets": {
+          "project": ".omo/workflows/session-retrospective.md",
+          "global": "~/.omo/agent/workflows/session-retrospective.md"
+        },
+        "load_target": "<project>/.omo/workflows/session-retrospective.md"
       }
     ]
   },
@@ -908,6 +1013,10 @@
       "~/.omo/agent/omo-bundle/omo.snippet.jsonc"
     ],
     "reference": [
+      "<project>/.omo/preferences/",
+      "<project>/.omo/workflows/",
+      "~/.omo/agent/preferences/",
+      "~/.omo/agent/workflows/",
       "<bundle>/preferences/",
       "<bundle>/workflows/"
     ],

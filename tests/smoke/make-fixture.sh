@@ -16,6 +16,8 @@ BUNDLE="$ROOT/bundle"
 mkdir -p \
   "$BUNDLE/skills/sample-skill" \
   "$BUNDLE/rules" \
+  "$BUNDLE/preferences" \
+  "$BUNDLE/workflows" \
   "$BUNDLE/hooks" \
   "$BUNDLE/memory/memory-seed/notes" \
   "$BUNDLE/config"
@@ -59,6 +61,22 @@ cat > "$BUNDLE/MANIFEST.json" <<'JSON'
         }
       },
       {
+        "source": "preferences/sample-preference.md",
+        "kind": "other",
+        "targets": {
+          "project": ".omo/preferences/sample-preference.md",
+          "global": "~/.omo/agent/preferences/sample-preference.md"
+        }
+      },
+      {
+        "source": "workflows/sample-workflow.md",
+        "kind": "other",
+        "targets": {
+          "project": ".omo/workflows/sample-workflow.md",
+          "global": "~/.omo/agent/workflows/sample-workflow.md"
+        }
+      },
+      {
         "source": "hooks/hooks.json",
         "kind": "hook",
         "targets": {
@@ -94,6 +112,8 @@ This fixture exists only for the install smoke test.
 
 - [Sample rule](rules/sample-rule.md)
 - [Sample skill](skills/sample-skill/SKILL.md)
+- [Sample preference](preferences/sample-preference.md)
+- [Sample workflow](workflows/sample-workflow.md)
 MD
 
 cat > "$BUNDLE/README.md" <<'MD'
@@ -131,6 +151,18 @@ description: Fixture rule used by the install smoke test.
 # Sample rule
 
 Apply the fixture rule only inside the smoke fixture.
+MD
+
+cat > "$BUNDLE/preferences/sample-preference.md" <<'MD'
+# Sample preference
+
+Fixture preference used by the install smoke test.
+MD
+
+cat > "$BUNDLE/workflows/sample-workflow.md" <<'MD'
+# Sample workflow
+
+Fixture workflow used by the install smoke test.
 MD
 
 cat > "$BUNDLE/hooks/hooks.json" <<'JSON'

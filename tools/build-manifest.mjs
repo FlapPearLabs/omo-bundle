@@ -25,7 +25,7 @@ const RUNTIME = {
 const MATRIX_PATH = 'research/OMO-NATIVE-CAPABILITY-MATRIX.md';
 const MATRIX_REVIEW_PATH = 'evidence/MATRIX-REVIEW.md';
 
-const CONTENT_ROOTS = new Set(['skills', 'rules', 'hooks', 'memory', 'config']);
+const CONTENT_ROOTS = new Set(['skills', 'rules', 'hooks', 'memory', 'config', 'preferences', 'workflows']);
 const EXCLUDED_NAMES = new Set([
   '.git',
   '.omo',
@@ -106,10 +106,14 @@ const DEFAULT_TARGET_MAP = {
     global: '~/.omo/agent/omo-bundle/config/README.md',
   },
   'preferences/': {
-    load_target: '<bundle>/preferences/',
+    load_target: '<project>/.omo/preferences/',
+    project: '.omo/preferences/',
+    global: '~/.omo/agent/preferences/',
   },
   'workflows/': {
-    load_target: '<bundle>/workflows/',
+    load_target: '<project>/.omo/workflows/',
+    project: '.omo/workflows/',
+    global: '~/.omo/agent/workflows/',
   },
 };
 
@@ -824,7 +828,14 @@ function buildManifest(root, outPath, targetsPath) {
         '<project>/.omo/omo.snippet.jsonc',
         '~/.omo/agent/omo-bundle/omo.snippet.jsonc',
       ],
-      reference: ['<bundle>/preferences/', '<bundle>/workflows/'],
+      reference: [
+        '<project>/.omo/preferences/',
+        '<project>/.omo/workflows/',
+        '~/.omo/agent/preferences/',
+        '~/.omo/agent/workflows/',
+        '<bundle>/preferences/',
+        '<bundle>/workflows/',
+      ],
       unconfirmed: [
         'user-home rules root',
         'desktop loader acceptance for every installed target',
@@ -914,7 +925,7 @@ Target map format:
 Exclusions:
   .git, .omo, dist, node_modules, the generated MANIFEST.json, secret-like files,
   temporary files and symbolic links are skipped. A file under skills/, rules/,
-  hooks/, memory/ or config/ that does not fit the content layout is an error.`);
+  hooks/, memory/, config/, preferences/ or workflows/ that does not fit the content layout is an error.`);
 }
 
 function printSummary(manifest, summary, outPath) {

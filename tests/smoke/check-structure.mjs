@@ -209,7 +209,7 @@ function main() {
     }
   }
 
-  const contentRoots = ['skills', 'rules', 'hooks', 'memory', 'config'];
+  const contentRoots = ['skills', 'rules', 'hooks', 'memory', 'config', 'preferences', 'workflows'];
   const contentFiles = [];
   for (const root of contentRoots) {
     const dir = path.join(bundle, root);
