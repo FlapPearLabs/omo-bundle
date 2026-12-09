@@ -106,7 +106,7 @@ The 5.1.84 desktop runtime is the Senpi adapter (`@code-yeongyu/omo-senpi`). Its
 
 ### 3.2 The OpenCode adapter has no memory component at the inspected HEAD
 
-The upstream repository's OpenCode adapter is `packages/omo-opencode/src`. A tree search found no memory component, no memory tools and no memory slash commands. The memory engine is a separate harness-neutral package, `packages/memory-core`, but only the Senpi adapter imports it in this source tree.
+The upstream repository's OpenCode adapter is `packages/omo-opencode/src`. A tree search found no memory component and no memory slash commands; the only `memory` hits were incidental references (in-memory caches, a skill-mcp example). The memory engine is a separate harness-neutral package, `packages/memory-core`; the memory component and its commands are implemented in the Senpi adapter.
 
 Official documentation says:
 
@@ -135,7 +135,7 @@ A session's conversation ID is the Senpi session ID. The memory component journa
   state.json
 ```
 
-The real identity has 224 journal directories at the time of inspection. A real example:
+The real identity's `runtime/transcripts` directory holds well over 200 journal directories at the time of inspection. A real example:
 
 ```text
 ~/.omo/memory/agents/livescreen-v3-1117cfae/runtime/transcripts/01a250fe-2416-7000-83b4-43bbaffe12aa/
@@ -618,7 +618,7 @@ This explains the experiment: linked worktrees of a non-bare repo resolve to the
 
 ### 10.4 Isolated experiment evidence
 
-All identities above were created by running `/memfs init` with the 5.1.84 app bundle in the test cwd and inspecting the `agents/` directory under a fresh `OMO_MEMORY_HOME`. The test repos and worktrees were under `/tmp/omo-bundle-research-a-memory/idtest` and `/tmp/omo-bundle-research-a-memory/baretest`. No real memory was touched.
+All identities above were created by running `/memfs init` with the 5.1.84 app bundle in the test cwd and inspecting the `agents/` directory inside each fresh `OMO_MEMORY_HOME` (headless runs place it under `transient-runs/<token>/agents/`). The test repos and worktrees were under `/tmp/omo-bundle-research-a-memory/idtest` and `/tmp/omo-bundle-research-a-memory/baretest`. No real memory was touched.
 
 Official docs and the installed changelog agree:
 
@@ -918,16 +918,16 @@ env -i HOME="$HOME" PATH="$PATH" OMO_MEMORY_HOME=/tmp/omo-bundle-research-a-memo
   --mode json -p "/memfs init"
 ```
 
-Exit 0. Created repo:
+Exit 0. Headless sessions use a transient run root, so the created repo path is:
 
 ```text
-/tmp/omo-bundle-research-a-memory/idtest/mem-path-repo/agents/repoa-5c825c6e/repo
+/tmp/omo-bundle-research-a-memory/idtest/mem-path-repo/transient-runs/mxfl2yay-41781-ipf4pf/agents/repoa-5c825c6e/repo
 ```
 
 Git log:
 
 ```text
-51a7898 chore: initialize empty local memory
+a1e5def chore: initialize empty local memory
 ```
 
 Identity: `repoa-5c825c6e`, which matches `sha256(realpath(/tmp/.../idtest/repoA))[:8] = 5c825c6e`.
@@ -1055,16 +1055,16 @@ Caveat: the upstream `HEAD`/`dev` docs can describe features newer than the inst
 
 ## 14. UNVERIFIED and open items
 
-1. **End-to-end reflection over a real historical session**: The input journal, command parsing, request construction and snapshot path are verified. A real reflection child was not launched against the real identity because it would write memory and spend model budget. Mark the end-to-end run UNVERIFIED.
-2. **`/reflect --recent N` as a selector**: In 5.1.84 and 5.1.58, `recentN` has no consumer beyond request construction/merge/serialization. It appears to be a no-op for selecting recent sessions. Treat it as no-op in this build; re-check in a later version.
-3. **E2EE memory sync state**: `memory.sync.enabled` defaults to true, and `omo-memory-sync.js` exposes the account/device functions. The real repo has no git remote, and no account sync status was checked. Whether this device has joined a sync stream is UNVERIFIED.
-4. **`/memory` and `/doctor` UI output**: The commands are registered and invoked (JSON `command_invocation`). Headless JSON mode suppresses `ui.notify`. `/memory`'s output format was read from `omo-memory-commands.js` (`# Memory: ...`, HEAD, system bodies, external memory, skills, uncommitted changes); it was not captured as a live UI string.
-5. **`/agreements` real-engine commit**: The isolated direct handler wrote the file but the Bun stub environment failed at the git commit step (`EBADF`). The real memory repo has engine-created commits and hooks; the command's commit path (`bm()`, `commitMemoryWrite`) is source-verified but not reproduced end-to-end in the isolated harness.
-6. **Automatic timing**: Idle 30-minute and shutdown dream triggers are source-verified; no 30-minute wait or shutdown cycle was run in this research. The Dream timer/gate code is explicit.
-7. **OpenCode edition history**: The inspected upstream HEAD OpenCode adapter has no memory component. An older `oh-my-opencode` v4 npm release may have had different memory behavior; it is not installed here and was not verified.
-8. **Bare-repo identity in production**: The isolated bare-repo experiment produced `bare-9d38341b` for both worktrees; this matches the source/documentation, but the machine's real LiveScreen repo is not bare, so only the isolated result applies.
-9. **`/dream --recent 7` with real data**: The default `auto_select_max` is 5, so at most 5 conversations are selected. This is source-verified; it was not run against the real 224-journal corpus to avoid a real dream write.
-10. **`/search` indexing**: The command searches past Senpi session transcripts, but its exact index/cache behavior across all session directories was not measured. It is not the memory-repo search.
+1. **UNVERIFIED: End-to-end reflection over a real historical session**. The input journal, command parsing, request construction and snapshot path are verified. A real reflection child was not launched against the real identity because it would write memory and spend model budget.
+2. **VERIFIED LIMITATION, not UNVERIFIED: `--recent N` as a selector**. In 5.1.84 and 5.1.58, `recentN` has no consumer beyond request construction/merge/serialization. It is a no-op for selecting recent sessions. Re-check in a later version.
+3. **UNVERIFIED: E2EE memory sync state**. `memory.sync.enabled` defaults to true, and `omo-memory-sync.js` exposes the account/device functions. The real repo has no git remote, and no account sync status was checked. Whether this device has joined a sync stream is not verified.
+4. **UNVERIFIED ASPECT: `/memory` and `/doctor` UI output**. The commands are registered and invoked (JSON `command_invocation`). Headless JSON mode suppresses `ui.notify`. `/memory`'s output format was read from `omo-memory-commands.js` (`# Memory: ...`, HEAD, system bodies, external memory, skills, uncommitted changes); it was not captured as a live UI string.
+5. **UNVERIFIED ASPECT: `/agreements` real-engine commit**. The isolated direct handler wrote the file but the Bun stub environment failed at the git commit step (`EBADF`). The real memory repo has engine-created commits and hooks; the command's commit path (`bm()`, `commitMemoryWrite`) is source-verified but not reproduced end-to-end in the isolated harness.
+6. **UNVERIFIED ASPECT: automatic timing**. Idle 30-minute and shutdown dream triggers are source-verified; no 30-minute wait or shutdown cycle was run in this research. The Dream timer/gate code is explicit.
+7. **UNVERIFIED: OpenCode edition history**. The inspected upstream HEAD OpenCode adapter has no memory component. An older `oh-my-opencode` v4 npm release may have had different memory behavior; it is not installed here and was not verified.
+8. **UNVERIFIED: bare-repo identity in production**. The isolated bare-repo experiment produced `bare-9d38341b` for both worktrees; this matches the source/documentation, but the machine's real LiveScreen repo is not bare, so only the isolated result applies.
+9. **UNVERIFIED ASPECT: `/dream --recent 7` with real data**. The default `auto_select_max` is 5, so at most 5 conversations are selected. This is source-verified; it was not run against the real multi-hundred-journal corpus to avoid a real dream write.
+10. **UNVERIFIED ASPECT: `/search` indexing**. The command searches past Senpi session transcripts, but its exact index/cache behavior across all session directories was not measured. It is not the memory-repo search.
 
 ## 15. Bottom line
 
