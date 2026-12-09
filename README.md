@@ -2,9 +2,11 @@
 
 A portable OmO Native engineering-experience bundle. It routes work by scale, calls native memory and existing skills, and adds only the orchestration, install and acceptance layers that are missing.
 
-**Status of this snapshot:** `0.1.0` content is complete. `MANIFEST.json` records `content_complete: true`, an empty `missing_planned_files` list and an empty `missing_planned_directories` list; the only absent file is the optional `hooks/hooks.json` in `missing_optional_files`. The final-bundle check in [tests/smoke/RESULTS.md](tests/smoke/RESULTS.md) installed all 35 entries into a temporary project and removed them on uninstall. This is not a release: no candidate ZIP, SHA256 or tag exists yet, and the native-load and scenario gates below are only partly verified.
+**Status of this snapshot:** `0.1.0` content is complete. `MANIFEST.json` records `content_complete: true`, an empty `missing_planned_files` list and an empty `missing_planned_directories` list; the only absent file is the optional `hooks/hooks.json` in `missing_optional_files`. The final-bundle check in [tests/smoke/RESULTS.md](tests/smoke/RESULTS.md) installed all 41 entries into a temporary project and removed them on uninstall. This is not a release: no candidate ZIP, SHA256 or tag exists yet, the native-load and scenario gates below are only partly verified, and the design review in [evidence/DESIGN-REVIEW.md](evidence/DESIGN-REVIEW.md) remains `CHANGES-REQUIRED` until B1, B2, B3 and the focused re-review close.
 
-Load status: `AGENTS.md` load PASS and no default hook PASS in [tests/smoke/native-load-evidence.md](tests/smoke/native-load-evidence.md); skill discovery and load PASS for the two skills exercised there; config syntax PASS. Rules load PASS in [tests/smoke/rules-load-evidence.md](tests/smoke/rules-load-evidence.md), which also reproduces the pre-fix miss and then injects all 18 rule IDs. Memory seed import, hook runtime and trust, and real reflection or dream are UNVERIFIED.
+Load status: `AGENTS.md` load PASS and no default hook PASS in [tests/smoke/native-load-evidence.md](tests/smoke/native-load-evidence.md); skill discovery and load PASS for `engineering-delivery` and `parallel-implementation`; config syntax PASS. Rules load PASS at `5d10b68` in [tests/smoke/rules-load-evidence.md](tests/smoke/rules-load-evidence.md) for the 18 rule IDs present in that record, which also reproduces the pre-fix miss. `dcb671b` added ENG-007 and QUAL-007, and the B1 patch (`9d71fe8`) added QUAL-008, QUAL-009, QUAL-010 and GIT-007, so the tree now carries 24 rule IDs; the final native load must be re-run at the final SHA.
+
+Acceptance status: the 17-point run in [evidence/ACCEPTANCE-REPORT.md](evidence/ACCEPTANCE-REPORT.md) recorded 16 PASS, 1 FAIL and 0 UNVERIFIED at `00d7706`; the FAIL was memory seed import. The memory worker's fix is committed at `749b52e`, and [memory/memory-seed/README.md](memory/memory-seed/README.md) now records isolated import PASS and projection UNVERIFIED. The 17-point matrix has not been re-run, so this snapshot does not claim that item as accepted. Hook runtime and trust, and a real reflection or dream, remain UNVERIFIED.
 
 ## What this is
 
@@ -61,7 +63,7 @@ Model routing is local policy. The bundle does not pin a model name and does not
 
 ## Quick start
 
-The commands below are the real commands from [install/README.md](install/README.md). `MANIFEST.json` declares 35 install entries for the complete content and `missing_planned_files` is empty. The final-bundle check recorded in [tests/smoke/RESULTS.md](tests/smoke/RESULTS.md) planned 35 creates, applied them and removed all 35 on uninstall in a temporary project. Project mode remains the recommended first install. Global mode stays owner-only, and a project install needs the project to be trusted before `.omo/skills` is discovered.
+The commands below are the real commands from [install/README.md](install/README.md). `MANIFEST.json` declares 41 install entries for the complete content and `missing_planned_files` is empty. The final-bundle check recorded in [tests/smoke/RESULTS.md](tests/smoke/RESULTS.md) planned 41 creates, applied them and removed all 41 on uninstall in a temporary project. Project mode remains the recommended first install. Global mode stays owner-only, and a project install needs the project to be trusted before `.omo/skills` is discovered.
 
 ### 1. Preview a project install
 
@@ -97,7 +99,7 @@ Global mode is owner-only. Apply only after approval:
 install/install.sh --mode global --with-memory-seed --memory-identity my-identity --apply
 ```
 
-The global `AGENTS.md` is changed as a marked block between `<!-- omo-bundle:start -->` and `<!-- omo-bundle:end -->`. Text outside the block is preserved. The memory seed is copied into the identity's notes path only with `--with-memory-seed`; it is not imported or committed.
+The global `AGENTS.md` is changed as a marked block between `<!-- omo-bundle:start -->` and `<!-- omo-bundle:end -->`. Text outside the block is preserved. `MANIFEST.json` declares 38 global targets; the three rule files have no confirmed global rules root, so a global install skips them. The memory seed is copied into the identity's notes path only with `--with-memory-seed`; it is not imported or committed.
 
 ### 4. Uninstall
 
@@ -200,7 +202,7 @@ Use the native store, not a second one.
 - A successful end-to-end reflection or dream on a real historical session is still `UNVERIFIED`. The command path, request objects and receipts are verified; a real child run and a memory merge are not.
 - `memory.auto_identity` defaults to `path`, so each worktree gets its own identity. `git` mode shares linked worktrees of one clone. Clones and submodules stay separate. This was verified in isolated experiments, not in a production identity.
 
-The memory seed is a proposal, not an import. It uses Markdown with YAML frontmatter and source lesson IDs. Copy it into an isolated identity first. Do not overwrite an existing note with a different body. Do not add an agreement on the owner's behalf.
+The memory seed is a proposal, not an automatic import. It uses Markdown with YAML frontmatter and source lesson IDs. Copy it into an isolated identity first. Do not overwrite an existing note with a different body. Do not add an agreement on the owner's behalf. The isolated import against `749b52e` commits all five notes plus `system/owner-preferences.md`, and `/memory` lists them; projection and recall remain UNVERIFIED.
 
 ### How the parts fit
 
@@ -208,7 +210,7 @@ The memory seed is a proposal, not an import. It uses Markdown with YAML frontma
 
 `rules/` holds hard constraints. `preferences/` holds defaults that the owner can override. `skills/` holds procedures with triggers, steps, acceptance and stop conditions. `workflows/` holds multi-step sequences. `memory/` holds proposed notes and agreements. `config/` holds a reference snippet. `install/` places the installable parts and records what it wrote.
 
-`preferences/` and `workflows/` are bundle-resident reference files. The current installer does not copy them into a project or global agent directory. Read them from the bundle, or add explicit targets in a target map if you need them installed.
+`preferences/` and `workflows/` install under `.omo/preferences/...` and `.omo/workflows/...` in project mode, and under `~/.omo/agent/preferences/...` and `~/.omo/agent/workflows/...` in global mode. The final-bundle check installed them and removed them on uninstall.
 
 The bundle does not preload every skill body. Read the routed file when the task needs it. If an installed copy is missing a routed file, say so and use the native path.
 
@@ -249,7 +251,7 @@ The bundle is justified only by the thin layer that does not exist yet:
 - **Session evidence recipe.** Hash before and after, stream JSONL, pair tool calls by ID, link children through the task store, write only to a scratch directory.
 - **Manifest builder.** A dependency-free Node script that scans the tree, refuses unclassified content, hashes every file, parses the matrix and writes the manifest.
 
-In this tree the selector, the six skills, the rules, the preferences, the memory seed, the agreements proposal, the three workflows and the eight replay scenarios are all present. `MANIFEST.json` records `content_complete: true` and no missing planned files. The remaining gaps are verification gaps, not missing content: memory seed import, hook runtime and trust, the blind scenario gate and the final acceptance matrix.
+In this tree the selector, the six skills, the rules, the preferences, the memory seed, the agreements proposal, the three workflows and the eight replay scenarios are all present. `MANIFEST.json` records `content_complete: true` and no missing planned files. The remaining gaps are verification and seed-projection gaps, not missing files: the isolated memory seed import now passes, but projection and recall are UNVERIFIED; hook runtime and trust, the blind scenario gate and a final-SHA acceptance re-run also remain UNVERIFIED.
 
 ## Verification
 
@@ -260,20 +262,20 @@ In this tree the selector, the six skills, the rules, the preferences, the memor
 - Every file listed in `MANIFEST.json` has a SHA256.
 - A deliberately unclassified file under `skills/` makes the builder fail before it writes.
 - The install smoke suite recorded in [tests/smoke/RESULTS.md](tests/smoke/RESULTS.md) passed against a synthetic fixture: dry-run, install, idempotent re-install, conflict refusal, uninstall, modified-file preservation, rollback, global managed block, symlink refusal and receipt hashes.
-- The same record reports a final-bundle install check on the complete manifest: 35 planned creates, 35 applied writes, 35 files removed on uninstall, with no write to the real home or project.
+- The same record reports a final-bundle install check on the complete manifest: 41 planned creates, 41 applied writes, 41 files removed on uninstall, with no write to the real home or project. A temporary global HOME install wrote 38 files and skipped the three rules without a global target.
 - Native load in a throwaway project recorded in [tests/smoke/native-load-evidence.md](tests/smoke/native-load-evidence.md): `AGENTS.md` load PASS, skill discovery and load PASS for `engineering-delivery` and `parallel-implementation`, config syntax PASS, and no default hook PASS.
-- Rules load in a throwaway project recorded in [tests/smoke/rules-load-evidence.md](tests/smoke/rules-load-evidence.md): the pre-fix files inject no rule ID, the fixed files inject all 18 IDs, and `/rules paths` lists the three rule files.
+- Rules load in a throwaway project recorded in [tests/smoke/rules-load-evidence.md](tests/smoke/rules-load-evidence.md): the pre-fix files inject no rule ID, the fixed files inject the 18 IDs present at `5d10b68`, and `/rules paths` lists the three rule files. The tree now has 24 rule IDs: `dcb671b` added ENG-007 and QUAL-007, and the B1 patch (`9d71fe8`) added QUAL-008, QUAL-009, QUAL-010 and GIT-007. The final native load must be re-run at the final SHA.
 - The complete-content static checks recorded in `tests/smoke/RESULTS.md` passed: structure, JSON, links and secrets.
 - The capability matrix records 63 rows, 25 rows with a PASS command and 42 appendix commands. The independent review in [evidence/MATRIX-REVIEW.md](evidence/MATRIX-REVIEW.md) returned `CHANGES-REQUIRED`; the repair record in [research/MATRIX-REVIEW-RESOLUTION.md](research/MATRIX-REVIEW-RESOLUTION.md) reports 33 findings fixed, 7 downgraded and 0 deferred.
 
 ### What is not verified yet
 
-- Memory seed import and projection. The seed is present in the manifest, but no isolated identity imported it and no session projected it.
+- Memory seed projection and recall. The pre-fix import was FAIL at `00d7706`. After the memory worker's commit `749b52e`, the isolated import commits the five notes and `system/owner-preferences.md` and `/memory` lists them, but no next-session prompt projection or recall test passed. The 17-point matrix has not been re-run.
 - Hook runtime and trust. No default hook is installed, which is PASS. No hook event or trust prompt was exercised.
 - A successful end-to-end reflection or dream on a real historical session.
-- Four of the six bundle skills (`review-repair-acceptance`, `native-platform-validation`, `release-and-recovery`, `engineering-retrospective`) were not load-exercised. No skill has a behavior test.
-- The blind fresh-context scenario gate. The QA replay in [evidence/SCENARIO-QA.md](evidence/SCENARIO-QA.md) was not blind; scenarios 02 and 06 are FAIL and a patch is not landed.
-- The 17-point acceptance matrix has not run.
+- Four of the six bundle skills (`review-repair-acceptance`, `native-platform-validation`, `release-and-recovery`, `engineering-retrospective`) remain PENDING at load time; `engineering-delivery` and `parallel-implementation` were load-exercised PASS in the native-load record. All six are present. No skill has a behavior test.
+- The blind fresh-context scenario gate is UNVERIFIED. The QA replay in [evidence/SCENARIO-QA.md](evidence/SCENARIO-QA.md) was not blind. A content conformance replay at `dcb671b` scored scenarios 02, 03 and 06 at 6/6, but that is not the blind protocol.
+- The 17-point acceptance matrix has not been re-run at the current tree. Its run at `00d7706` recorded 16 PASS, 1 FAIL and 0 UNVERIFIED; the FAIL was memory seed import before the `749b52e` fix.
 - The candidate ZIP, SHA256 and release tag do not exist.
 - Desktop 5.1.84 loader acceptance of every installed path is not proven by file placement.
 - No real platform run exists on the final content.
@@ -303,7 +305,7 @@ One PASS covers one SHA. Record the exact commit SHA, the command, the exit code
 
 ### 1. This snapshot is not a release
 
-The content is complete and the manifest says so, but this is not a release. No candidate ZIP, SHA256 or tag exists, the final acceptance matrix has not run, and the verification gaps in section 7 are open. The install smoke suite and the final-bundle install check pass in a temporary project; native loader acceptance of every installed path is still not proven. A real project install is supported by the installer but is not a substitute for the open loader, memory and scenario evidence. Do not call this snapshot a release or a production-ready bundle.
+The content is complete and the manifest says so, but this is not a release. No candidate ZIP, SHA256 or tag exists, the design review remains `CHANGES-REQUIRED`, the 17-point acceptance matrix has not been re-run at the final SHA (its `00d7706` run is 16 PASS and 1 FAIL), and the verification gaps in section 7 are open. The install smoke suite and the final-bundle install check pass in a temporary project; native loader acceptance of every installed path is still not proven. A real project install is supported by the installer but is not a substitute for the open loader, seed-projection and scenario evidence. Do not call this snapshot a release or a production-ready bundle.
 
 ### 2. Matrix UNVERIFIED register
 
@@ -364,11 +366,13 @@ These are confirmed behaviors, not gaps in evidence. The bundle designs around t
 - The 5.1.84 app bundle ships no `docs/`. Prose from 5.1.58 docs is documentation, not a 5.1.84 runtime fact.
 - The bundled `coding-agent-sessions` finder parses Codex `thread_spawn` but not Senpi `spawnedBy`; its `parent_id` is null for these sessions. Parse `senpi-task/tasks/*.json` and `session.spawnedBy` directly.
 
-### 4. Matrix review and resolution status
+### 4. Review and resolution status
 
 The independent review in [evidence/MATRIX-REVIEW.md](evidence/MATRIX-REVIEW.md) has the verdict `CHANGES-REQUIRED`. It found no invented command output, but it flagged several PASS citations that did not reproduce on the stated runtime, one appendix command and output mismatch, a wrong evidence citation for `/search`, a stale UNVERIFIED register, and four core runtime paths that the register did not cover.
 
 The repair record in [research/MATRIX-REVIEW-RESOLUTION.md](research/MATRIX-REVIEW-RESOLUTION.md) maps every finding and reports 33 fixed, 7 downgraded and 0 deferred. The revised matrix now records 25 PASS rows, 42 appendix commands and 36 UNVERIFIED items. The original review stays in the repository as the finding record. This README uses the revised matrix and does not rely on a disputed row.
+
+The design review in [evidence/DESIGN-REVIEW.md](evidence/DESIGN-REVIEW.md) remains `CHANGES-REQUIRED`. B1, B2 and B3 and the focused re-review have not closed, so this README does not claim the design is accepted. This documentation update does not change that verdict; only the focused re-review can.
 
 The two session evidence reviews also returned `CHANGES-REQUIRED`. Their repair records report 20 fixed, 17 downgraded and 2 deferred for round 1, and 28 fixed, 0 downgraded and 1 optional deferred item for round 2. The lesson registry is present at [evidence/LESSON-REGISTRY.md](evidence/LESSON-REGISTRY.md). Its synthesis review in [evidence/SYNTHESIS-REVIEW.md](evidence/SYNTHESIS-REVIEW.md) returns `CHANGES-REQUIRED`, so the canonical findings have not been promoted into active rules.
 
@@ -377,7 +381,7 @@ The two session evidence reviews also returned `CHANGES-REQUIRED`. Their repair 
 - Desktop 5.1.84 loader acceptance of each target path is not proven by file placement. The installer reproduces the documented paths; it does not prove the loader accepts them.
 - The global user-home rules root is unconfirmed. Global rules are skipped unless the manifest declares an explicit global target.
 - Hooks are off by default. They are shipped only with `--with-hooks` and are never merged automatically.
-- The memory seed is copied, not imported. `/memfs`, `/recompile` and hook trust remain explicit runtime steps.
+- The installer copies the memory seed; it does not import it. `/memfs`, `/recompile` and hook trust remain explicit runtime steps. The separate isolated import against `749b52e` passes, and projection remains UNVERIFIED.
 - Project `.omo/skills` discovery requires project trust. Without trust the two tested skills were not listed, so an install check must confirm trust before it claims skill discovery.
 - The installer writes files and receipts, not runtime state.
 - Windows is out of scope for the shell entry points.
@@ -392,11 +396,11 @@ The two session evidence reviews also returned `CHANGES-REQUIRED`. Their repair 
 
 ### 7. Not tested
 
-- Four of the six bundle skills at load time, and the behavior of all six, the three workflows, the LIGHT/STANDARD/COMPLEX selector, the memory seed and the agreements proposal.
-- The blind fresh-context gate for the eight replay scenarios. The QA replay was not blind, and scenarios 02 and 06 are FAIL.
-- The 17-point acceptance matrix.
+- Skill load for four of the six bundle skills (`review-repair-acceptance`, `native-platform-validation`, `release-and-recovery`, `engineering-retrospective`) is PENDING; `engineering-delivery` and `parallel-implementation` were exercised PASS in the native-load record. All six are present. The behavior of all six, the three workflows, the LIGHT/STANDARD/COMPLEX selector, the memory seed and the agreements proposal is not tested.
+- The blind fresh-context gate for the eight replay scenarios is UNVERIFIED. The QA replay was not blind. A content conformance replay at `dcb671b` scored scenarios 02, 03 and 06 at 6/6.
+- A re-run of the 17-point acceptance matrix at the final SHA. The run at `00d7706` recorded 16 PASS and 1 FAIL.
 - A real platform run on the final content.
-- Memory seed import and projection into a live identity.
+- Memory seed projection and recall in a live identity. The isolated import against `749b52e` passes, but projection and recall are UNVERIFIED.
 - Hook runtime, hook trust and project-level hooks.
 - An upgrade from one installed bundle version to another with real user changes present.
 
@@ -429,7 +433,10 @@ Provenance:
 - `evidence/LESSON-REGISTRY.md` and `evidence/CONFLICT-RESOLUTION.md` record the merged lesson set and its conflict decisions. `evidence/SYNTHESIS-REVIEW.md` records the `CHANGES-REQUIRED` review of that registry.
 - `evidence/SCENARIO-QA.md` records the eight-scenario QA replay, the two FAIL verdicts and the non-blind caveat.
 - `tests/smoke/native-load-evidence.md` records the native load of `AGENTS.md`, two skills and the config syntax.
-- `tests/smoke/rules-load-evidence.md` records the rules fix: the pre-fix injection miss and the post-fix green injection of all 18 rule IDs.
+- `tests/smoke/rules-load-evidence.md` records the rules fix: the pre-fix injection miss and the post-fix green injection of the 18 rule IDs present at `5d10b68`. Its section 10 notes that the tree now has 24 IDs and that the final native load must be re-run at the final SHA.
+- `memory/memory-seed/IMPORT-EVIDENCE.md` records the pre-fix frontmatter rejection and the post-fix isolated import at `749b52e`; projection remains UNVERIFIED.
+- `evidence/ACCEPTANCE-REPORT.md` records the 17-point acceptance run at `00d7706`: 16 PASS, 1 FAIL and 0 UNVERIFIED, with memory seed import as the FAIL.
+- `evidence/DESIGN-REVIEW.md` records the design review verdict `CHANGES-REQUIRED` and the open B1, B2 and B3 items.
 - `tests/smoke/RESULTS.md` records the install smoke run and the final-bundle install check.
 
 The bundle does not ship raw session JSONL, credentials, cookies, tokens, private keys or live provider adapters. The installable content is written to exclude project-specific business facts. The evidence directory is provenance and research material; it is not installed. The research and experiments were read-only with respect to the owner's global configuration, live memory repository and session files.
