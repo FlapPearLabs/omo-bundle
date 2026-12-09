@@ -1,0 +1,72 @@
+// omo-bundle v0.1.0 config sample.
+//
+// This is a reference, not an auto-applied patch.
+// - Merge the blocks you need into ~/.omo/omo.jsonc by hand.
+// - Never replace the file and never rewrite the owner's model table.
+// - Keep the owner's model_profiles, model_profile, agents.*.models,
+//   categories.*.models, exclude_models, profiles and provider settings.
+// - The installer copies this file as a reference; it does not merge it.
+//
+// Verified inputs: memory.* defaults in the 5.1.84 runtime (matrix N34, A section 7.3);
+// disabled_skills is a name set in the 5.1.84 plugin (source-verified);
+// agent and category names are builtin names confirmed in 5.1.84 `omo-task.js`;
+// the standalone 5.1.58 `omo doctor` lists them (matrix N14; V20 is standalone only).
+// The merge itself is manual and is not automatically verified.
+
+{
+  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/omo.schema.json",
+
+  // Memory: the identity is per working directory by default. "git" makes linked
+  // worktrees of one clone share the main checkout's identity. Clones and
+  // submodules stay separate. Do not add a per-identity "auto_identity" under
+  // memory.agents.<id>; it is root-only.
+  "memory": {
+    "agent": "auto",
+    "auto_identity": "git",
+    "reflection": {
+      "enabled": true,
+      "category": "quick"
+    },
+    "dream": {
+      "enabled": true,
+      "auto_select_max": 5
+    }
+  },
+
+  // Skill exclusion at the omo.jsonc level: a name list for bundled skills.
+  // Replace the placeholder with a real skill name only after checking the
+  // installed list. The placeholder disables nothing. Discovery-level
+  // include/exclude uses the separate settings.json "skills" array with !, +
+  // and - patterns; see config/README.md.
+  "disabled_skills": [
+    "example-bundled-skill-name"
+  ],
+
+  // Agent and category names used by the bundle. These entries pin names and
+  // the disable flag only; they carry no model keys. A hand merge must keep the
+  // owner's existing model fields for the same name. If your merge is not deep,
+  // copy the owner's existing entry and change only the fields you need.
+  "agents": {
+    "omo-native-code-reviewer": {
+      "disable": false
+    },
+    "omo-native-gate-reviewer": {
+      "disable": false
+    }
+  },
+
+  "categories": {
+    "deep-low": {
+      "disable": false
+    },
+    "deep-high": {
+      "disable": false
+    },
+    "quick": {
+      "disable": false
+    },
+    "writing": {
+      "disable": false
+    }
+  }
+}
