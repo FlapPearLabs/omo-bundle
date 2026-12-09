@@ -69,12 +69,12 @@ The active set is capped at 12 `A_ALWAYS`. The final set has exactly 12. The mer
 | Carrier | Active lessons |
 | --- | ---: |
 | AGENTS | 6 |
-| rules | 4 |
-| skill | 11 |
-| memory | 29 |
+| rules | 3 |
+| skill | 7 |
+| memory | 30 |
 | agreement | 15 |
 | hook | 3 |
-| none | 5 |
+| none | 9 |
 
 Carrier caution from the matrix:
 
@@ -82,7 +82,7 @@ Carrier caution from the matrix:
 - `/agreements` isolated commit is verified (`57be98e`), but the durable identity commit path is `UNVERIFIED` (matrix U05). Agreement-carried lessons also stay in `AGENTS` or `rules`.
 - Native memory is verified for the local identity, but `memory.auto_identity` defaults to `path`, so worktrees get separate identities. Memory-carried lessons must name the identity root instead of assuming one shared store.
 
-All 11 `skill` entries now carry a `carrier_note`. Seven name the bundle skill that owns the rule: `native-platform-validation`, `review-repair-acceptance`, `engineering-delivery` or `release-and-recovery`. Four say `skill-category` because no single bundle skill owns the rule. The carrier audit also resolved 19 previously over-claimed entries: 14 now declare `native_carrier: memory` with the exact note file and line, and 5 declare `native_carrier: none` and are deferred to v0.2.0 with the registry entry as the source. Matrix N55 still applies: the six skills exist in the worktree but were not exercised in these sessions.
+All 7 `skill` entries now carry a `carrier_note` and each names the bundle skill that owns the rule: `native-platform-validation`, `review-repair-acceptance`, `engineering-delivery` or `release-and-recovery`. The carrier audit resolved all 24 previously over-claimed entries: 15 declare `native_carrier: memory` with the exact note file and line, and 9 declare `native_carrier: none` and are deferred to v0.2.0 with the registry entry as the source. Matrix N55 still applies: the six skills exist in the worktree but were not exercised in these sessions.
 
 ## 3. Replay-scenario coverage
 
@@ -974,8 +974,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "Re-sync does not re-query"
       strength: E1_DIRECT
   counter_evidence: A repair with no replayable evidence can only re-collect or stay unfixed. It must not invent a backfill.
-  native_carrier: skill
-  carrier_note: "skill-category: no bundle skill owns data-repair procedure; N55 says the six skills were not exercised in these sessions."
+  native_carrier: none
+  carrier_note: "No shipped carrier; registry-only evidence; deferred to v0.2.0 with this entry as the source."
   review_disposition: corrected
   review_note: "Round 1 fixed L-253a6-04 to the review verdict #714. L-253a6-13 and L-253a6-22 had no review finding and were merged in. Synthesis review: carrier marked as skill-category."
   status: active
@@ -1275,7 +1275,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "不能因为单次集中超时就直接提高全部超时参数"
       strength: E1_DIRECT
   counter_evidence: If the same endpoint fails repeatedly, a local override is justified. The rule forbids a single occurrence and a global change.
-  native_carrier: rules
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/delivery.md line 26 (unknown, no invented values, stage summary is not a root cause); memory/memory-seed/system/owner-preferences.md line 15 (unknown over guess, no global tuning from one anomaly). rules/quality-gates.md#QUAL-007 covers only the delivery-state subset."
   review_disposition: confirmed
   review_note: Round 1 confirmed the C_PREFERENCE set and the repeat count. The three lessons were merged by meaning.
   status: active
@@ -1356,8 +1357,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "不得混淆三个分母"
       strength: E1_DIRECT
   counter_evidence: A report with one rate still needs its numerator and denominator written out.
-  native_carrier: skill
-  carrier_note: "skill-category: no bundle skill owns success-rate denominator reporting; N55 says the six skills were not exercised in these sessions."
+  native_carrier: none
+  carrier_note: "No shipped carrier; registry-only evidence; deferred to v0.2.0 with this entry as the source."
   review_disposition: confirmed
   review_note: "Round 1 confirmed the quote. Synthesis review: carrier marked as skill-category."
   status: active
@@ -1597,8 +1598,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "第二套运行状态机"
       strength: E1_DIRECT
   counter_evidence: If the platform provides no reliable plan or OS log, a minimal persistent opportunity record may be necessary. State the exception.
-  native_carrier: skill
-  carrier_note: "skill-category: no bundle skill owns opportunity-ledger derivation; N55 says the six skills were not exercised in these sessions."
+  native_carrier: none
+  carrier_note: "No shipped carrier; registry-only evidence; deferred to v0.2.0 with this entry as the source."
   review_disposition: corrected
   review_note: "L-24705-06 is the obsolete first design; it is preserved as L-OBSOLETE-OPPORTUNITY-LEDGER-01 and is not loaded. L-24705-05 stays active as the replacement rule. Synthesis review: carrier marked as skill-category."
   status: active
@@ -1721,8 +1722,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "永远看不见自己的发布"
       strength: E1_DIRECT
   counter_evidence: An intentionally separate recompute path can use different keys. It must have a named reader.
-  native_carrier: skill
-  carrier_note: "skill-category: no bundle skill owns producer-consumer identity keys; N55 says the six skills were not exercised in these sessions."
+  native_carrier: none
+  carrier_note: "No shipped carrier; registry-only evidence; deferred to v0.2.0 with this entry as the source."
   review_disposition: corrected
   review_note: "Round 2 moved L-250fe-23 from assistant #3369 to the memory-save tool result #3434 and recorded the gate verdict #3063 F2 as the stronger source. Synthesis review: carrier marked as skill-category."
   status: active
