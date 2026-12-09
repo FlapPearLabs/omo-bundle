@@ -24,6 +24,16 @@ description: Authority order, scope and update procedure for the bundle rules.
 - [quality-gates.md](quality-gates.md): test, regression, review and SHA gates (QUAL).
 - [git-safety.md](git-safety.md): destructive commands, worktree isolation and history rules (GIT).
 
+## Native loading
+
+The native `rules` extension scans this directory (installed as `.omo/rules/`) and injects a file only when its frontmatter opts in:
+
+- `alwaysApply: true` injects the rule statically into every composed system prompt. The three rule files here use it because they are global hard constraints.
+- `globs` (or `paths` / `applyTo`) injects the rule dynamically, only after a matching `read`, `edit` or `write`; it is not in the startup prompt.
+- A file in this directory with no frontmatter, or with neither `alwaysApply: true` nor a glob, is not injected at all. It is only read if something opens it explicitly.
+
+Frontmatter is parsed by a line-based parser, not a general YAML parser. The supported keys are `description`, `alwaysApply`, `globs`, `paths` and `applyTo`; other keys such as `id` and `name` are ignored. `alwaysApply` must be the literal boolean `true`, and a rule body is injected as plain Markdown without expanding imports such as `@path`.
+
 ## How to add or change a rule
 
 1. Proposal: state the rule ID, scope, exact change and the failure it prevents. Keep an existing ID stable.

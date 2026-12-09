@@ -2,6 +2,7 @@
 id: rules-quality-gates
 name: Quality Gates
 description: Test, regression, review and evidence gates for the bundle, each sourced from corrected session lessons.
+alwaysApply: true
 ---
 
 # Quality Gates

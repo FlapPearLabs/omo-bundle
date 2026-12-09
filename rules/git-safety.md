@@ -2,6 +2,7 @@
 id: rules-git-safety
 name: Git Safety
 description: Destructive-command, isolation and history rules for the bundle, each sourced from corrected session lessons.
+alwaysApply: true
 ---
 
 # Git Safety

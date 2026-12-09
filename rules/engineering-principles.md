@@ -2,6 +2,7 @@
 id: rules-engineering-principles
 name: Engineering Principles
 description: Delivery, scope and evidence rules for the bundle, each sourced from corrected session lessons.
+alwaysApply: true
 ---
 
 # Engineering Principles
