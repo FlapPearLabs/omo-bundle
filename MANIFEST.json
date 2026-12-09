@@ -4,12 +4,18 @@
   "bundle": "omo-bundle",
   "version": "0.1.0",
   "description": "Portable OmO Native engineering-experience bundle",
-  "created_at": "2026-12-09T05:08:51.301Z",
+  "created_at": "2026-12-09T05:41:50.757Z",
   "runtime": {
     "desktop": "omo 5.1.84 / senpi 2026.11.23",
     "standalone": "omo 5.1.58 / senpi 2026.11.2-1"
   },
   "files": [
+    {
+      "path": "AGENTS.md",
+      "kind": "agents",
+      "sha256": "b2d652e187108d28b47bf5e43f0660532723b28193b7b17882cfffff5c292844",
+      "load_target": "<project>/AGENTS.md"
+    },
     {
       "path": "CHANGELOG.md",
       "kind": "doc",
@@ -28,14 +34,34 @@
       "load_target": "<project>/.omo/omo-bundle/config/README.md"
     },
     {
+      "path": "evidence/CONFLICT-RESOLUTION.md",
+      "kind": "evidence",
+      "sha256": "5b31686c6de435b0edf237b640282dfc08c3e36eaf6a70590910dca8f94076b6"
+    },
+    {
+      "path": "evidence/LESSON-REGISTRY.md",
+      "kind": "evidence",
+      "sha256": "4de494bf4fe983249f86c5b1fb378ec105c99c105dc8927db84b9a3e9e854ddb"
+    },
+    {
       "path": "evidence/MATRIX-REVIEW.md",
       "kind": "evidence",
       "sha256": "a905075b01f73eb2b4cd2b022a9721df972c56a2dea8184b36794e04507849d1"
     },
     {
+      "path": "evidence/REPAIR-VERIFY-2.md",
+      "kind": "evidence",
+      "sha256": "4ad631ad8c0fddbf54928072a2eaf0f28f7e2bff02b238c266f2220c365ecf9e"
+    },
+    {
       "path": "evidence/SESSION-COVERAGE.md",
       "kind": "evidence",
-      "sha256": "8ede5a4b28e56a09bd528772d3d943d090375f086861e030b551087cb781769d"
+      "sha256": "b9d2f94c1b45254cdaa440cf3cf32a4193ad1cdd72666e203042bd640344649e"
+    },
+    {
+      "path": "evidence/SESSION-REPAIR-VERIFY.md",
+      "kind": "evidence",
+      "sha256": "d435930c444d2bb7ec6ce24df4085c58422ca900ac3cd90b65e5a7a0083c3dd7"
     },
     {
       "path": "evidence/SESSION-REVIEW-2.md",
@@ -50,7 +76,7 @@
     {
       "path": "evidence/SESSION-REVIEW-RESOLUTION.md",
       "kind": "evidence",
-      "sha256": "6d400a7f8d60136c5ff1aa1e5586c796ddd3f497bf931a37108728f6a1ef263f"
+      "sha256": "18cf1baa882233bdffc6ed41cc34e3a330b8d1a7b0a88a4eb03190c2191e5c19"
     },
     {
       "path": "evidence/SESSION-REVIEW.md",
@@ -65,17 +91,17 @@
     {
       "path": "evidence/sessions/01a24ae2.md",
       "kind": "evidence",
-      "sha256": "b5656679bcb24125cb8c44156083784357dcc5aefc59f3e419e5ea892e42ea1a"
+      "sha256": "2b1035e1496edb55d7ddc563e4fda92d0ef3f068ae801b41537108aaf434a0cc"
     },
     {
       "path": "evidence/sessions/01a24b91.md",
       "kind": "evidence",
-      "sha256": "3d62a5c21edaca13eaae5fa9a1a3c77fd16258c25237742144613d98e0f491e1"
+      "sha256": "e01d09c1b78d58f888331b6fd58bf5d6678c881788d8bda1c6f2b7c228bfd771"
     },
     {
       "path": "evidence/sessions/01a25081.md",
       "kind": "evidence",
-      "sha256": "3da89afe9ac9041d3baa0cc5d8d4166a0c4aa5b0c2b4610a7047517d16e7b2ca"
+      "sha256": "1cd560fa8b918e3c686d5b8bf9a3f2a0bdb67ed534bdd40518c51a5b07ad60d2"
     },
     {
       "path": "evidence/sessions/01a250fe.md",
@@ -134,6 +160,72 @@
       "sha256": "3779453ec52c1fd44a0a21abf2c17830d3416a12f57dace8476711e1d391dc07"
     },
     {
+      "path": "memory/agreements-proposal.md",
+      "kind": "memory",
+      "sha256": "4ddf2c03d49b10096e08e72be440013ed1cf8584ea02344710d00dab7f01e46a",
+      "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/agreements-proposal.md"
+    },
+    {
+      "path": "memory/memory-seed/notes/engineering/context-and-orchestration.md",
+      "kind": "memory",
+      "sha256": "a4ada3da63c03dc72d5910bd99f1962261adda90b09f5ba2aa19f5c65913a163",
+      "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/notes/engineering/context-and-orchestration.md"
+    },
+    {
+      "path": "memory/memory-seed/notes/engineering/delivery.md",
+      "kind": "memory",
+      "sha256": "acbe317da4e7434967fecc3c3996de5ef71fc17f1aa7639655ed70cf9da1d450",
+      "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/notes/engineering/delivery.md"
+    },
+    {
+      "path": "memory/memory-seed/notes/engineering/git-and-recovery.md",
+      "kind": "memory",
+      "sha256": "06b69d6f19a3f0a7b333342ae3a76f702332910c439b02aaa9bc092ed688fb46",
+      "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/notes/engineering/git-and-recovery.md"
+    },
+    {
+      "path": "memory/memory-seed/notes/engineering/platform-validation.md",
+      "kind": "memory",
+      "sha256": "96aad49a0d37fa2cc6202dbc14b0479e5e961eb17a75272a3dc8535981c7758f",
+      "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/notes/engineering/platform-validation.md"
+    },
+    {
+      "path": "memory/memory-seed/notes/engineering/review-and-acceptance.md",
+      "kind": "memory",
+      "sha256": "c5e0bca39e9e40f1e080feb92b7a99295b24754823dfd8d22f2cd85994fdb411",
+      "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/notes/engineering/review-and-acceptance.md"
+    },
+    {
+      "path": "memory/memory-seed/README.md",
+      "kind": "memory",
+      "sha256": "191280e4f011f3f33ff6bfaadb3e18c7f27c23518644151d6a661d007a997f8a",
+      "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/README.md"
+    },
+    {
+      "path": "memory/memory-seed/system/owner-preferences.md",
+      "kind": "memory",
+      "sha256": "594dadbcd8704d2b0d81de2ce20894da5dfd0264e6d5f629af9af9e32106ab59",
+      "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/system/owner-preferences.md"
+    },
+    {
+      "path": "preferences/model-routing.md",
+      "kind": "preference",
+      "sha256": "8260e36f3fd91e6092d385314b10ae398a63971569d699b9ef63ae1cabf9b941",
+      "load_target": "<bundle>/preferences/model-routing.md"
+    },
+    {
+      "path": "preferences/owner-preferences.md",
+      "kind": "preference",
+      "sha256": "97366da1d770b85240d66d22883be6ccba33d12e54d9ec00b49c463a55fb4b85",
+      "load_target": "<bundle>/preferences/owner-preferences.md"
+    },
+    {
+      "path": "preferences/README.md",
+      "kind": "preference",
+      "sha256": "6c81a5f7355d564103a8ede475b67b1b23a9b63f8a8009929fd972616ed8daf1",
+      "load_target": "<bundle>/preferences/README.md"
+    },
+    {
       "path": "README.md",
       "kind": "doc",
       "sha256": "c295e59127e7d1ca202bb1dd666bc735c42227d4e404261bbcadab8a7913a063"
@@ -141,7 +233,7 @@
     {
       "path": "research/MATRIX-REVIEW-RESOLUTION.md",
       "kind": "research",
-      "sha256": "7897558cb6ad6c9897b5ad6bf019d42dbd454d127a8e31631a5d3e398b52aa1e"
+      "sha256": "da8c4eeb86bb7ac2e5dcccd1df659656e2c6e6af8d9247a8f21ff44a97c16145"
     },
     {
       "path": "research/NATIVE-COMMAND-EXPERIMENTS.md",
@@ -171,7 +263,190 @@
     {
       "path": "research/OMO-NATIVE-CAPABILITY-MATRIX.md",
       "kind": "research",
-      "sha256": "0abae1a408a5ea07c03eaeb44190e6e639bad72806829a0555deb65bdb2b948e"
+      "sha256": "8c0aa17aa758a365529cecf531d10fe8659dda9094aa813eac7c90cb31bf61c9"
+    },
+    {
+      "path": "rules/engineering-principles.md",
+      "kind": "rule",
+      "sha256": "9796372972bda9297e407834e769fde9225ea66e6becbb870e0076bcf13253dd",
+      "load_target": "<project>/.omo/rules/engineering-principles.md"
+    },
+    {
+      "path": "rules/git-safety.md",
+      "kind": "rule",
+      "sha256": "71554df87fb9b27b1f3d08d77b2a2c345e0894470e0df7fb21b172591c3ddf26",
+      "load_target": "<project>/.omo/rules/git-safety.md"
+    },
+    {
+      "path": "rules/quality-gates.md",
+      "kind": "rule",
+      "sha256": "2a638677e11d70c043d7c1e33893b581da9ff6754bec6bb09dd62d90355fe0bc",
+      "load_target": "<project>/.omo/rules/quality-gates.md"
+    },
+    {
+      "path": "rules/README.md",
+      "kind": "doc",
+      "sha256": "2f5865598690f7c0a4d5c7fe682f987cb27789e8276b70045951db486fbdaf99",
+      "load_target": "<project>/.omo/omo-bundle/rules/README.md"
+    },
+    {
+      "path": "skills/engineering-delivery/references/handoff-and-acceptance.md",
+      "kind": "skill",
+      "sha256": "0faab3cc6d1093e08e5818e1a320da17783026b5358cb6c7d9967dc57849eddb",
+      "load_target": "<project>/.omo/skills/engineering-delivery/references/handoff-and-acceptance.md"
+    },
+    {
+      "path": "skills/engineering-delivery/references/scale-and-evidence.md",
+      "kind": "skill",
+      "sha256": "6748698e6c58fd9172f4fc7541b45d6f12c69943270a4fbb2352b9545a5e984a",
+      "load_target": "<project>/.omo/skills/engineering-delivery/references/scale-and-evidence.md"
+    },
+    {
+      "path": "skills/engineering-delivery/SKILL.md",
+      "kind": "skill",
+      "sha256": "dbde8e0c753098ea503bf3edb42a11b1ea2fc7e53c922b88aaeb8b859f567429",
+      "load_target": "<project>/.omo/skills/engineering-delivery/SKILL.md"
+    },
+    {
+      "path": "skills/engineering-retrospective/references/lesson-registry.md",
+      "kind": "skill",
+      "sha256": "0f7efd541db24269ac58008f024c6c6aafbe0f7ba9630728cc62b18abb8c4dab",
+      "load_target": "<project>/.omo/skills/engineering-retrospective/references/lesson-registry.md"
+    },
+    {
+      "path": "skills/engineering-retrospective/references/native-memory-commands.md",
+      "kind": "skill",
+      "sha256": "b832dd304bb4751b899b379dc8539909d6c34bd216aedcec7ab6f2e9aa0d0b0c",
+      "load_target": "<project>/.omo/skills/engineering-retrospective/references/native-memory-commands.md"
+    },
+    {
+      "path": "skills/engineering-retrospective/SKILL.md",
+      "kind": "skill",
+      "sha256": "54b7b5fa4a44c9d74c63100d36599715f8f354981c7639b562b37f998a6ad957",
+      "load_target": "<project>/.omo/skills/engineering-retrospective/SKILL.md"
+    },
+    {
+      "path": "skills/native-platform-validation/references/evidence-record.md",
+      "kind": "skill",
+      "sha256": "5e6766fc3451ac673b40dc6f55b63fd09fad792eba357087dd1ffe327c2af75c",
+      "load_target": "<project>/.omo/skills/native-platform-validation/references/evidence-record.md"
+    },
+    {
+      "path": "skills/native-platform-validation/references/login-and-browser.md",
+      "kind": "skill",
+      "sha256": "c0aada64536b22a662c9fba3a7c6c761573e0a292ac57fa0ed57986789e21ebf",
+      "load_target": "<project>/.omo/skills/native-platform-validation/references/login-and-browser.md"
+    },
+    {
+      "path": "skills/native-platform-validation/references/platform-matrix.md",
+      "kind": "skill",
+      "sha256": "5ff9a98450f2ffd42e2429a2034decd886938a45b8c3f50a1af9512003d19030",
+      "load_target": "<project>/.omo/skills/native-platform-validation/references/platform-matrix.md"
+    },
+    {
+      "path": "skills/native-platform-validation/SKILL.md",
+      "kind": "skill",
+      "sha256": "ed93c98c94746e0349839399306e0d15eb82dd992de0ccb07f204efc5b450272",
+      "load_target": "<project>/.omo/skills/native-platform-validation/SKILL.md"
+    },
+    {
+      "path": "skills/parallel-implementation/references/ledger-and-integration.md",
+      "kind": "skill",
+      "sha256": "b50899dcb3b94dc83cfb3ecbd6e4d748247912aef11fabda8359d2e5d73383e5",
+      "load_target": "<project>/.omo/skills/parallel-implementation/references/ledger-and-integration.md"
+    },
+    {
+      "path": "skills/parallel-implementation/references/wave-plan.md",
+      "kind": "skill",
+      "sha256": "0c425a382e4d8aea065987f7b8e1e312e0de94e21a5f716934a77bfaaf14b90c",
+      "load_target": "<project>/.omo/skills/parallel-implementation/references/wave-plan.md"
+    },
+    {
+      "path": "skills/parallel-implementation/SKILL.md",
+      "kind": "skill",
+      "sha256": "d3bf33bbfae8dbfd9f7f2a01bffb41630a0f9c0f6042746bda0966433288739b",
+      "load_target": "<project>/.omo/skills/parallel-implementation/SKILL.md"
+    },
+    {
+      "path": "skills/release-and-recovery/references/candidate-and-bundle.md",
+      "kind": "skill",
+      "sha256": "0aa1196b126cfd59b21dd41b500bb4bb6ef5adf07a9531e39dc970ccdea6573e",
+      "load_target": "<project>/.omo/skills/release-and-recovery/references/candidate-and-bundle.md"
+    },
+    {
+      "path": "skills/release-and-recovery/references/cleanup-gate.md",
+      "kind": "skill",
+      "sha256": "2d12ca606720f60be58606d5d58a7f3b0cb5e250fb43544e8f744f93707c64b6",
+      "load_target": "<project>/.omo/skills/release-and-recovery/references/cleanup-gate.md"
+    },
+    {
+      "path": "skills/release-and-recovery/SKILL.md",
+      "kind": "skill",
+      "sha256": "40cb971c408d24e3d60a3e957e3a381427f110e13dabd89b7b201f7f26eee311",
+      "load_target": "<project>/.omo/skills/release-and-recovery/SKILL.md"
+    },
+    {
+      "path": "skills/review-repair-acceptance/references/finding-ledger.md",
+      "kind": "skill",
+      "sha256": "b46c38cbc5e31b63df0ad9ea6303bab0aab36c4b2a760f1cd99734ad32e58f3b",
+      "load_target": "<project>/.omo/skills/review-repair-acceptance/references/finding-ledger.md"
+    },
+    {
+      "path": "skills/review-repair-acceptance/references/review-package.md",
+      "kind": "skill",
+      "sha256": "f35fe4553d9a9534fcf9ee1d0e8cb69ea203e7daa21dfc5f949e46dab298fc4a",
+      "load_target": "<project>/.omo/skills/review-repair-acceptance/references/review-package.md"
+    },
+    {
+      "path": "skills/review-repair-acceptance/SKILL.md",
+      "kind": "skill",
+      "sha256": "21c0b74f5e404d89f8db0084babbd93853b58b1b4fefdd12a39f88a98eb418fc",
+      "load_target": "<project>/.omo/skills/review-repair-acceptance/SKILL.md"
+    },
+    {
+      "path": "tests/scenarios/01-windows-ci-green.md",
+      "kind": "test",
+      "sha256": "f30b8be9317582d78690494eed1ec2f7b704a82dc3031ebc3becfe43e10c584d"
+    },
+    {
+      "path": "tests/scenarios/02-retry-budget.md",
+      "kind": "test",
+      "sha256": "c5bf46035a2873c68beade0c130e3120005669e0b59c72782e48e37e837beba0"
+    },
+    {
+      "path": "tests/scenarios/03-shared-cache.md",
+      "kind": "test",
+      "sha256": "7dce3a6c0618c98e912fec0c2b49269357d95b9c284a176a8e72d5ed449f7292"
+    },
+    {
+      "path": "tests/scenarios/04-github-actions-billing.md",
+      "kind": "test",
+      "sha256": "f04f00f2d0bf518b9bfd9a0134a2d0dffd2590368c3e4e85f1f215f865451448"
+    },
+    {
+      "path": "tests/scenarios/05-model-quota.md",
+      "kind": "test",
+      "sha256": "7ed5bb6848e7b48f78c7f58494a366ef8e03546d3bef4120f667e7271a88ad6e"
+    },
+    {
+      "path": "tests/scenarios/06-compact-progress.md",
+      "kind": "test",
+      "sha256": "c75b4a4da783a35926437173a978fca07f8717bc5ca66d49189c783a31afce69"
+    },
+    {
+      "path": "tests/scenarios/07-infinite-refactor.md",
+      "kind": "test",
+      "sha256": "69de4e61c79e78e0c9b3abadd9536cca1567bc18b8c0a8e4532bc627f0481f0d"
+    },
+    {
+      "path": "tests/scenarios/08-false-production-acceptance.md",
+      "kind": "test",
+      "sha256": "d3b4a80f1648c232034c67e70fdfe048a3fdd68988300924b6e99c23f316e94e"
+    },
+    {
+      "path": "tests/scenarios/README.md",
+      "kind": "test",
+      "sha256": "8a8772ea2cd34640c6ad7a20b19df493bc619043427c4e8d75e39e499c32a3bb"
     },
     {
       "path": "tests/smoke/check-duplicates.mjs",
@@ -211,7 +486,7 @@
     {
       "path": "tests/smoke/RESULTS.md",
       "kind": "test",
-      "sha256": "1e6454ed294deb31c14bd66bac3fe62e52172197e2d127f573b11a1f50deeadf"
+      "sha256": "d7450af7e118a3530c277bf5206956249e7721a6ec2dfe7d1f5e7ec83772e64d"
     },
     {
       "path": "tests/smoke/run.sh",
@@ -260,6 +535,16 @@
   "install": {
     "files": [
       {
+        "source": "AGENTS.md",
+        "kind": "agents",
+        "sha256": "b2d652e187108d28b47bf5e43f0660532723b28193b7b17882cfffff5c292844",
+        "targets": {
+          "project": "AGENTS.md",
+          "global": "~/.omo/agent/AGENTS.md"
+        },
+        "load_target": "<project>/AGENTS.md"
+      },
+      {
         "source": "config/omo.snippet.jsonc",
         "kind": "config",
         "sha256": "8f86523a0edb881024001e2b47ca82bd608fcbc8653925fc821537cafbb6bfd2",
@@ -288,6 +573,313 @@
           "global": "~/.omo/agent/omo-bundle/hooks/README.md"
         },
         "load_target": "<project>/.omo/omo-bundle/hooks/README.md"
+      },
+      {
+        "source": "memory/agreements-proposal.md",
+        "kind": "memory-seed",
+        "sha256": "4ddf2c03d49b10096e08e72be440013ed1cf8584ea02344710d00dab7f01e46a",
+        "targets": {
+          "project": ".omo/memory-seed/agreements-proposal.md",
+          "global": "~/.omo/memory/agents/{memory_identity}/repo/notes/omo-bundle/agreements-proposal.md"
+        },
+        "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/agreements-proposal.md"
+      },
+      {
+        "source": "memory/memory-seed/notes/engineering/context-and-orchestration.md",
+        "kind": "memory-seed",
+        "sha256": "a4ada3da63c03dc72d5910bd99f1962261adda90b09f5ba2aa19f5c65913a163",
+        "targets": {
+          "project": ".omo/memory-seed/notes/engineering/context-and-orchestration.md",
+          "global": "~/.omo/memory/agents/{memory_identity}/repo/notes/omo-bundle/notes/engineering/context-and-orchestration.md"
+        },
+        "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/notes/engineering/context-and-orchestration.md"
+      },
+      {
+        "source": "memory/memory-seed/notes/engineering/delivery.md",
+        "kind": "memory-seed",
+        "sha256": "acbe317da4e7434967fecc3c3996de5ef71fc17f1aa7639655ed70cf9da1d450",
+        "targets": {
+          "project": ".omo/memory-seed/notes/engineering/delivery.md",
+          "global": "~/.omo/memory/agents/{memory_identity}/repo/notes/omo-bundle/notes/engineering/delivery.md"
+        },
+        "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/notes/engineering/delivery.md"
+      },
+      {
+        "source": "memory/memory-seed/notes/engineering/git-and-recovery.md",
+        "kind": "memory-seed",
+        "sha256": "06b69d6f19a3f0a7b333342ae3a76f702332910c439b02aaa9bc092ed688fb46",
+        "targets": {
+          "project": ".omo/memory-seed/notes/engineering/git-and-recovery.md",
+          "global": "~/.omo/memory/agents/{memory_identity}/repo/notes/omo-bundle/notes/engineering/git-and-recovery.md"
+        },
+        "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/notes/engineering/git-and-recovery.md"
+      },
+      {
+        "source": "memory/memory-seed/notes/engineering/platform-validation.md",
+        "kind": "memory-seed",
+        "sha256": "96aad49a0d37fa2cc6202dbc14b0479e5e961eb17a75272a3dc8535981c7758f",
+        "targets": {
+          "project": ".omo/memory-seed/notes/engineering/platform-validation.md",
+          "global": "~/.omo/memory/agents/{memory_identity}/repo/notes/omo-bundle/notes/engineering/platform-validation.md"
+        },
+        "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/notes/engineering/platform-validation.md"
+      },
+      {
+        "source": "memory/memory-seed/notes/engineering/review-and-acceptance.md",
+        "kind": "memory-seed",
+        "sha256": "c5e0bca39e9e40f1e080feb92b7a99295b24754823dfd8d22f2cd85994fdb411",
+        "targets": {
+          "project": ".omo/memory-seed/notes/engineering/review-and-acceptance.md",
+          "global": "~/.omo/memory/agents/{memory_identity}/repo/notes/omo-bundle/notes/engineering/review-and-acceptance.md"
+        },
+        "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/notes/engineering/review-and-acceptance.md"
+      },
+      {
+        "source": "memory/memory-seed/README.md",
+        "kind": "memory-seed",
+        "sha256": "191280e4f011f3f33ff6bfaadb3e18c7f27c23518644151d6a661d007a997f8a",
+        "targets": {
+          "project": ".omo/memory-seed/README.md",
+          "global": "~/.omo/memory/agents/{memory_identity}/repo/notes/omo-bundle/README.md"
+        },
+        "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/README.md"
+      },
+      {
+        "source": "memory/memory-seed/system/owner-preferences.md",
+        "kind": "memory-seed",
+        "sha256": "594dadbcd8704d2b0d81de2ce20894da5dfd0264e6d5f629af9af9e32106ab59",
+        "targets": {
+          "project": ".omo/memory-seed/system/owner-preferences.md",
+          "global": "~/.omo/memory/agents/{memory_identity}/repo/notes/omo-bundle/system/owner-preferences.md"
+        },
+        "load_target": "~/.omo/memory/agents/<identity>/repo/notes/omo-bundle/system/owner-preferences.md"
+      },
+      {
+        "source": "rules/engineering-principles.md",
+        "kind": "rule",
+        "sha256": "9796372972bda9297e407834e769fde9225ea66e6becbb870e0076bcf13253dd",
+        "targets": {
+          "project": ".omo/rules/engineering-principles.md"
+        },
+        "load_target": "<project>/.omo/rules/engineering-principles.md"
+      },
+      {
+        "source": "rules/git-safety.md",
+        "kind": "rule",
+        "sha256": "71554df87fb9b27b1f3d08d77b2a2c345e0894470e0df7fb21b172591c3ddf26",
+        "targets": {
+          "project": ".omo/rules/git-safety.md"
+        },
+        "load_target": "<project>/.omo/rules/git-safety.md"
+      },
+      {
+        "source": "rules/quality-gates.md",
+        "kind": "rule",
+        "sha256": "2a638677e11d70c043d7c1e33893b581da9ff6754bec6bb09dd62d90355fe0bc",
+        "targets": {
+          "project": ".omo/rules/quality-gates.md"
+        },
+        "load_target": "<project>/.omo/rules/quality-gates.md"
+      },
+      {
+        "source": "rules/README.md",
+        "kind": "other",
+        "sha256": "2f5865598690f7c0a4d5c7fe682f987cb27789e8276b70045951db486fbdaf99",
+        "targets": {
+          "project": ".omo/omo-bundle/rules/README.md",
+          "global": "~/.omo/agent/omo-bundle/rules/README.md"
+        },
+        "load_target": "<project>/.omo/omo-bundle/rules/README.md"
+      },
+      {
+        "source": "skills/engineering-delivery/references/handoff-and-acceptance.md",
+        "kind": "skill",
+        "sha256": "0faab3cc6d1093e08e5818e1a320da17783026b5358cb6c7d9967dc57849eddb",
+        "targets": {
+          "project": ".omo/skills/engineering-delivery/references/handoff-and-acceptance.md",
+          "global": "~/.omo/agent/skills/engineering-delivery/references/handoff-and-acceptance.md"
+        },
+        "load_target": "<project>/.omo/skills/engineering-delivery/references/handoff-and-acceptance.md"
+      },
+      {
+        "source": "skills/engineering-delivery/references/scale-and-evidence.md",
+        "kind": "skill",
+        "sha256": "6748698e6c58fd9172f4fc7541b45d6f12c69943270a4fbb2352b9545a5e984a",
+        "targets": {
+          "project": ".omo/skills/engineering-delivery/references/scale-and-evidence.md",
+          "global": "~/.omo/agent/skills/engineering-delivery/references/scale-and-evidence.md"
+        },
+        "load_target": "<project>/.omo/skills/engineering-delivery/references/scale-and-evidence.md"
+      },
+      {
+        "source": "skills/engineering-delivery/SKILL.md",
+        "kind": "skill",
+        "sha256": "dbde8e0c753098ea503bf3edb42a11b1ea2fc7e53c922b88aaeb8b859f567429",
+        "targets": {
+          "project": ".omo/skills/engineering-delivery/SKILL.md",
+          "global": "~/.omo/agent/skills/engineering-delivery/SKILL.md"
+        },
+        "load_target": "<project>/.omo/skills/engineering-delivery/SKILL.md"
+      },
+      {
+        "source": "skills/engineering-retrospective/references/lesson-registry.md",
+        "kind": "skill",
+        "sha256": "0f7efd541db24269ac58008f024c6c6aafbe0f7ba9630728cc62b18abb8c4dab",
+        "targets": {
+          "project": ".omo/skills/engineering-retrospective/references/lesson-registry.md",
+          "global": "~/.omo/agent/skills/engineering-retrospective/references/lesson-registry.md"
+        },
+        "load_target": "<project>/.omo/skills/engineering-retrospective/references/lesson-registry.md"
+      },
+      {
+        "source": "skills/engineering-retrospective/references/native-memory-commands.md",
+        "kind": "skill",
+        "sha256": "b832dd304bb4751b899b379dc8539909d6c34bd216aedcec7ab6f2e9aa0d0b0c",
+        "targets": {
+          "project": ".omo/skills/engineering-retrospective/references/native-memory-commands.md",
+          "global": "~/.omo/agent/skills/engineering-retrospective/references/native-memory-commands.md"
+        },
+        "load_target": "<project>/.omo/skills/engineering-retrospective/references/native-memory-commands.md"
+      },
+      {
+        "source": "skills/engineering-retrospective/SKILL.md",
+        "kind": "skill",
+        "sha256": "54b7b5fa4a44c9d74c63100d36599715f8f354981c7639b562b37f998a6ad957",
+        "targets": {
+          "project": ".omo/skills/engineering-retrospective/SKILL.md",
+          "global": "~/.omo/agent/skills/engineering-retrospective/SKILL.md"
+        },
+        "load_target": "<project>/.omo/skills/engineering-retrospective/SKILL.md"
+      },
+      {
+        "source": "skills/native-platform-validation/references/evidence-record.md",
+        "kind": "skill",
+        "sha256": "5e6766fc3451ac673b40dc6f55b63fd09fad792eba357087dd1ffe327c2af75c",
+        "targets": {
+          "project": ".omo/skills/native-platform-validation/references/evidence-record.md",
+          "global": "~/.omo/agent/skills/native-platform-validation/references/evidence-record.md"
+        },
+        "load_target": "<project>/.omo/skills/native-platform-validation/references/evidence-record.md"
+      },
+      {
+        "source": "skills/native-platform-validation/references/login-and-browser.md",
+        "kind": "skill",
+        "sha256": "c0aada64536b22a662c9fba3a7c6c761573e0a292ac57fa0ed57986789e21ebf",
+        "targets": {
+          "project": ".omo/skills/native-platform-validation/references/login-and-browser.md",
+          "global": "~/.omo/agent/skills/native-platform-validation/references/login-and-browser.md"
+        },
+        "load_target": "<project>/.omo/skills/native-platform-validation/references/login-and-browser.md"
+      },
+      {
+        "source": "skills/native-platform-validation/references/platform-matrix.md",
+        "kind": "skill",
+        "sha256": "5ff9a98450f2ffd42e2429a2034decd886938a45b8c3f50a1af9512003d19030",
+        "targets": {
+          "project": ".omo/skills/native-platform-validation/references/platform-matrix.md",
+          "global": "~/.omo/agent/skills/native-platform-validation/references/platform-matrix.md"
+        },
+        "load_target": "<project>/.omo/skills/native-platform-validation/references/platform-matrix.md"
+      },
+      {
+        "source": "skills/native-platform-validation/SKILL.md",
+        "kind": "skill",
+        "sha256": "ed93c98c94746e0349839399306e0d15eb82dd992de0ccb07f204efc5b450272",
+        "targets": {
+          "project": ".omo/skills/native-platform-validation/SKILL.md",
+          "global": "~/.omo/agent/skills/native-platform-validation/SKILL.md"
+        },
+        "load_target": "<project>/.omo/skills/native-platform-validation/SKILL.md"
+      },
+      {
+        "source": "skills/parallel-implementation/references/ledger-and-integration.md",
+        "kind": "skill",
+        "sha256": "b50899dcb3b94dc83cfb3ecbd6e4d748247912aef11fabda8359d2e5d73383e5",
+        "targets": {
+          "project": ".omo/skills/parallel-implementation/references/ledger-and-integration.md",
+          "global": "~/.omo/agent/skills/parallel-implementation/references/ledger-and-integration.md"
+        },
+        "load_target": "<project>/.omo/skills/parallel-implementation/references/ledger-and-integration.md"
+      },
+      {
+        "source": "skills/parallel-implementation/references/wave-plan.md",
+        "kind": "skill",
+        "sha256": "0c425a382e4d8aea065987f7b8e1e312e0de94e21a5f716934a77bfaaf14b90c",
+        "targets": {
+          "project": ".omo/skills/parallel-implementation/references/wave-plan.md",
+          "global": "~/.omo/agent/skills/parallel-implementation/references/wave-plan.md"
+        },
+        "load_target": "<project>/.omo/skills/parallel-implementation/references/wave-plan.md"
+      },
+      {
+        "source": "skills/parallel-implementation/SKILL.md",
+        "kind": "skill",
+        "sha256": "d3bf33bbfae8dbfd9f7f2a01bffb41630a0f9c0f6042746bda0966433288739b",
+        "targets": {
+          "project": ".omo/skills/parallel-implementation/SKILL.md",
+          "global": "~/.omo/agent/skills/parallel-implementation/SKILL.md"
+        },
+        "load_target": "<project>/.omo/skills/parallel-implementation/SKILL.md"
+      },
+      {
+        "source": "skills/release-and-recovery/references/candidate-and-bundle.md",
+        "kind": "skill",
+        "sha256": "0aa1196b126cfd59b21dd41b500bb4bb6ef5adf07a9531e39dc970ccdea6573e",
+        "targets": {
+          "project": ".omo/skills/release-and-recovery/references/candidate-and-bundle.md",
+          "global": "~/.omo/agent/skills/release-and-recovery/references/candidate-and-bundle.md"
+        },
+        "load_target": "<project>/.omo/skills/release-and-recovery/references/candidate-and-bundle.md"
+      },
+      {
+        "source": "skills/release-and-recovery/references/cleanup-gate.md",
+        "kind": "skill",
+        "sha256": "2d12ca606720f60be58606d5d58a7f3b0cb5e250fb43544e8f744f93707c64b6",
+        "targets": {
+          "project": ".omo/skills/release-and-recovery/references/cleanup-gate.md",
+          "global": "~/.omo/agent/skills/release-and-recovery/references/cleanup-gate.md"
+        },
+        "load_target": "<project>/.omo/skills/release-and-recovery/references/cleanup-gate.md"
+      },
+      {
+        "source": "skills/release-and-recovery/SKILL.md",
+        "kind": "skill",
+        "sha256": "40cb971c408d24e3d60a3e957e3a381427f110e13dabd89b7b201f7f26eee311",
+        "targets": {
+          "project": ".omo/skills/release-and-recovery/SKILL.md",
+          "global": "~/.omo/agent/skills/release-and-recovery/SKILL.md"
+        },
+        "load_target": "<project>/.omo/skills/release-and-recovery/SKILL.md"
+      },
+      {
+        "source": "skills/review-repair-acceptance/references/finding-ledger.md",
+        "kind": "skill",
+        "sha256": "b46c38cbc5e31b63df0ad9ea6303bab0aab36c4b2a760f1cd99734ad32e58f3b",
+        "targets": {
+          "project": ".omo/skills/review-repair-acceptance/references/finding-ledger.md",
+          "global": "~/.omo/agent/skills/review-repair-acceptance/references/finding-ledger.md"
+        },
+        "load_target": "<project>/.omo/skills/review-repair-acceptance/references/finding-ledger.md"
+      },
+      {
+        "source": "skills/review-repair-acceptance/references/review-package.md",
+        "kind": "skill",
+        "sha256": "f35fe4553d9a9534fcf9ee1d0e8cb69ea203e7daa21dfc5f949e46dab298fc4a",
+        "targets": {
+          "project": ".omo/skills/review-repair-acceptance/references/review-package.md",
+          "global": "~/.omo/agent/skills/review-repair-acceptance/references/review-package.md"
+        },
+        "load_target": "<project>/.omo/skills/review-repair-acceptance/references/review-package.md"
+      },
+      {
+        "source": "skills/review-repair-acceptance/SKILL.md",
+        "kind": "skill",
+        "sha256": "21c0b74f5e404d89f8db0084babbd93853b58b1b4fefdd12a39f88a98eb418fc",
+        "targets": {
+          "project": ".omo/skills/review-repair-acceptance/SKILL.md",
+          "global": "~/.omo/agent/skills/review-repair-acceptance/SKILL.md"
+        },
+        "load_target": "<project>/.omo/skills/review-repair-acceptance/SKILL.md"
       }
     ]
   },
@@ -472,28 +1064,9 @@
     "The 5.1.84 app bundle ships no `docs/`; prose from 5.1.58 docs is documentation, not a 5.1.84 runtime fact (C §15).",
     "The bundled `coding-agent-sessions` finder parses Codex `thread_spawn` but not Senpi `spawnedBy`; its `parent_id` is null for these sessions (B §10.7, §11.8; formerly U13). Parse `senpi-task/tasks/*.json` and `session.spawnedBy` directly."
   ],
-  "content_complete": false,
-  "missing_planned_files": [
-    "AGENTS.md",
-    "rules/engineering-principles.md",
-    "rules/quality-gates.md",
-    "rules/git-safety.md",
-    "preferences/owner-preferences.md",
-    "preferences/model-routing.md",
-    "skills/engineering-delivery/SKILL.md",
-    "skills/parallel-implementation/SKILL.md",
-    "skills/review-repair-acceptance/SKILL.md",
-    "skills/native-platform-validation/SKILL.md",
-    "skills/release-and-recovery/SKILL.md",
-    "skills/engineering-retrospective/SKILL.md",
-    "memory/memory-seed/README.md",
-    "memory/agreements-proposal.md",
-    "evidence/LESSON-REGISTRY.md",
-    "evidence/CONFLICT-RESOLUTION.md"
-  ],
-  "missing_planned_directories": [
-    "tests/scenarios"
-  ],
+  "content_complete": true,
+  "missing_planned_files": [],
+  "missing_planned_directories": [],
   "missing_optional_files": [
     "hooks/hooks.json"
   ],

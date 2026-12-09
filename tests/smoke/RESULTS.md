@@ -1,23 +1,25 @@
 # Smoke results: install, uninstall, rollback
 
-- Date (UTC): 2026-12-09T04:50:34Z
+- Date (UTC): 2026-12-09T05:41:05Z
 - Host: Darwin arm64, macOS
 - Shell: GNU bash 3.2.57
 - Node: v26.10.0
-- Fixture bundle: `/tmp/omo-bundle-install-fixture/bundle`
-- Fixture created by: `tests/smoke/make-fixture.sh /tmp/omo-bundle-install-fixture`
-- Suite command: `tests/smoke/run.sh`
+- Fixture bundle: `/tmp/omo-bundle-install-fixture-final/bundle`
+- Fixture created by: `tests/smoke/make-fixture.sh /tmp/omo-bundle-install-fixture-final`
+- Suite command: `OMO_BUNDLE_FIXTURE_ROOT=/tmp/omo-bundle-install-fixture-final tests/smoke/run.sh`
 - Result: `SMOKE PASSED`, every step exited 0
 
-The repository does not contain the final `AGENTS.md`, rules, skills, memory seed or
-`MANIFEST.json` yet. The suite therefore ran against a synthetic fixture bundle under `/tmp`,
-never against final bundle content. The installer's missing manifest behavior was tested
-separately and exited 2 with `MANIFEST.json not found`.
+The final `AGENTS.md`, rules, skills, preferences, memory seed and `MANIFEST.json` are now
+present. `node tools/build-manifest.mjs` regenerated the manifest for 96 inventoried files and
+35 install entries with `content_complete: true`, no missing planned files and no missing
+planned directories. The install round-trip still runs against a synthetic fixture bundle under
+`/tmp` because it exercises installer behavior rather than final content. The final manifest was
+also exercised against a temporary project, reported below.
 
 The round-trip used a temporary `HOME` and a temporary project under
 
 ```text
-/var/folders/v4/2c25b0317cx9kjszdjm1f5yw0000gn/T/omo-bundle-smoke.zidatE
+/var/folders/v4/2c25b0317cx9kjszdjm1f5yw0000gn/T/omo-bundle-smoke.ONFEn9
 ```
 
 That directory is left for inspection. No test wrote to `~/.omo`, `~/.agents`, the existing
@@ -38,6 +40,16 @@ memory repository, `livescreen-v3` or `agent-engineering-governance`.
 | `node tests/smoke/check-secrets.mjs --bundle /tmp/omo-bundle-install-fixture/bundle` | 0 | `9 text file(s) scanned, 0 finding(s)` |
 | `node tests/smoke/check-secrets.mjs --bundle install` | 0 | `6 text file(s) scanned, 0 finding(s)` |
 | `node tests/smoke/check-secrets.mjs --bundle tests/smoke` | 0 | `10 text file(s) scanned, 0 finding(s)` |
+
+### Final bundle checks
+
+| Command | Exit | Key output |
+| --- | --- | --- |
+| `node tools/build-manifest.mjs` | 0 | `files: 96`, `install files: 35`, missing planned files 0, missing planned directories 0 |
+| `node tests/smoke/check-json.mjs --bundle .` | 0 | `1/1 JSON files parsed` (`hooks/hooks.json` is optional and absent) |
+| `node tests/smoke/check-structure.mjs --bundle .` | 0 | `2 pass, 0 warn, 0 error`; manifest parsed, 35 files; install entry points present |
+| `node tests/smoke/check-links.mjs --bundle .` | 0 | `78 Markdown file(s), 0 broken link(s)` |
+| `node tests/smoke/check-secrets.mjs --bundle .` | 0 | `97 text file(s) scanned, 0 finding(s)` |
 
 ## Round-trip
 
@@ -76,14 +88,26 @@ ROUNDTRIP PASSED
 SMOKE PASSED
 ```
 
-## Gap for integration
+## Final-bundle install check
 
-The final `MANIFEST.json` is another unit of work. It must add an install target for every
-content file under `skills/`, `rules/`, `hooks/`, `memory/` and `config/`, plus `AGENTS.md`.
-The installer accepts `install.files` (preferred) or top-level `files`, with `targets.project`
-and `targets.global`, or the `project_target` and `global_target` aliases. It will not infer a
-target from a file name, and it fails with exit code 2 when a source has no target. The smoke
-structure check now fails when a content file is not listed.
+Command: `install/install.sh --mode project --root /tmp/omo-bundle-final-install-check/project --with-memory-seed`
+with `HOME=/tmp/omo-bundle-final-install-check/home`.
+
+| Step | Exit | Result |
+| --- | --- | --- |
+| Dry-run | 0 | 35 planned creates, nothing written |
+| `--apply` | 0 | `Installed: 35 write(s), 0 skip(s), 0 conflict(s)`; receipt has 35 entries, all `create` |
+| Uninstall `--apply` | 0 | 35 files removed, only the receipt and uninstall report remain |
+
+## Final manifest
+
+The manifest adds an install target for every content file under `skills/`, `rules/`, `hooks/`,
+`memory/` and `config/`, plus `AGENTS.md`: 35 entries in total. `hooks/hooks.json` remains an
+optional file and is not present, so no hook entry is declared. The installer still accepts
+`install.files` (preferred) or top-level `files`, with `targets.project` and `targets.global`,
+or the `project_target` and `global_target` aliases. It never infers a target from a file name,
+and it fails with exit code 2 when a source has no target. The smoke structure check fails when
+a content file is not listed.
 
 ## What this proves
 
@@ -98,11 +122,13 @@ structure check now fails when a content file is not listed.
   or commit is attempted.
 - A symlinked target parent is refused.
 - Receipt hashes match every installed file after install and after re-install.
+- The final manifest installs all 35 content entries into a temporary project and removes them
+  cleanly on uninstall.
 
 ## Not verified here
 
-- The final `MANIFEST.json`, `AGENTS.md`, rules, skills, preferences and memory seed do not exist
-  yet. Their structure and content are other units of work.
+- The final bundle structure and its install list were exercised in a temporary project, but
+  the fixture round-trip itself still uses synthetic content.
 - Desktop 5.1.84 loader acceptance of each target path is not proven by file placement. The
   capability matrix marks several loader rows as source-verified only or unverified.
 - The confirmed user-home rules root is still open, so the fixture has no global rule target.
