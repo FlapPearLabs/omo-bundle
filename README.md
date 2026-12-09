@@ -21,7 +21,7 @@ The design is evidence-backed. The compatibility matrix records 63 native capabi
 
 ## What this is not
 
-This is not a second governance system. It does not replace `~/.agents/AGENTS.md`, the project `AGENTS.md`, the governance `RULES.md`, or the engineering contract. It references them and adds routing only.
+This is not a second governance system and does not replace `~/.agents/AGENTS.md`, the project `AGENTS.md`, the governance `RULES.md`, or the engineering contract. The shared baseline (language, approval classes, evidence honesty, scope honesty, reviewer independence and destructive-command approval) stays in `~/.agents/AGENTS.md`; the bundle points there and adds only routing and bundle-specific operational detail.
 
 This is not a replacement for the Matt Pocock skills, CodeGraph, native memory, reflection, dream, facts, recall, agreements, ULW, Goal, the task and team runtimes, the DAG runtime or the hooks engine. Those are already installed and governed. The bundle calls them.
 

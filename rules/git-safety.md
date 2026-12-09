@@ -7,7 +7,7 @@ alwaysApply: true
 
 # Git Safety
 
-This file defines the engineering safety rules that follow the team baseline. The baseline in `~/.agents/AGENTS.md` already forbids the red-line commands and reserves destructive actions for the owner; this file adds the recovery package, worktree isolation and history detail.
+This file defines the engineering safety rules that follow the team baseline. The baseline in `~/.agents/AGENTS.md` reserves destructive actions for the owner; this file adds the operational red-line command list, the recovery package, worktree isolation and history detail.
 
 Scope is `global` unless a row says otherwise. Sources are lesson IDs from the corrected session reports under `evidence/sessions/`.
 
@@ -15,7 +15,7 @@ Scope is `global` unless a row says otherwise. Sources are lesson IDs from the c
 rules:
   - id: GIT-001
     scope: global
-    rule: "The red-line list in the team baseline applies: force push, reset --hard, clean -fdx, gc --prune=now and unaudited bulk delete. Each one needs explicit owner authorization and a recovery plan."
+    rule: "The team baseline owns destructive-command approval (`~/.agents/AGENTS.md` section 一.6); this bundle adds the operational red line, where force push, reset --hard, clean -fdx, gc --prune=now and unaudited bulk delete each need a named owner approval and a checked recovery plan."
     source: [L-24ae2-07, L-24b91-16, L-250fe-20, L-24b91-06]
     rationale: "These commands can destroy work that no later step can reconstruct."
 
@@ -52,6 +52,7 @@ rules:
 
 ## Source notes
 
+- GIT-001: the baseline owns destructive-command approval; the named red-line commands and the checked recovery plan are the bundle addition.
 - GIT-002: `L-253a6-20` is project-scoped; the worktree form generalizes its physical-isolation statement and contains no project facts. `L-24705-08` is the global lesson for mechanical file ownership.
 - GIT-005: the corrected reports directly evidence explicit path staging and evidence-only archive commits in `L-25081-21` and `L-25081-23`. The broader one-commit-one-purpose form is `unverified` in the corrected reports; do not cite it as measured evidence.
 - GIT-006: `L-24ae2-07` records the no-force-push and no-history-rewrite boundary; `L-253a6-02` and `L-24b91-03` record that a repair gets a new commit and a new SHA review.

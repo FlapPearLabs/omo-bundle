@@ -8,6 +8,12 @@ description: Authority order, scope definitions and update procedure for the bun
 
 `preferences/` holds defaults that the owner can override. A preference is not a hard gate and never overrides a rule or the team baseline.
 
+## Layer status
+
+Status: `provisional` pending the Owner's exact-text approval (design review N7). The implementer does not self-approve this layer.
+
+The team baseline in `~/.agents/AGENTS.md` owns language, approval classes, evidence honesty, scope honesty, reviewer independence and destructive-command approval. This directory adds only bundle-specific defaults and operational detail: model-routing authority, narrow approval scope, project-fact isolation, delivery-first sequencing, real-platform evidence and the milestone stop. On overlap, the baseline wins.
+
 ## Authority order
 
 1. The owner's current instruction in the session.
@@ -36,7 +42,7 @@ If a preference and a rule disagree, follow the rule. If two preferences disagre
 
 1. Proposal: state the preference ID, scope, exact text, and the behavior it should change.
 2. Evidence: cite a direct owner statement or at least one corrected lesson ID from `evidence/sessions/`. An agent suggestion, a rejected option or a single observation is not an owner preference.
-3. Owner approval: the owner approves the exact text in the current session. Record the approval in the commit message or a decision note. The implementer does not self-approve a preference.
+3. Owner approval: the owner approves the exact text in the current session. Record the approval in the commit message or a decision note. The implementer does not self-approve a preference, and this layer stays `provisional` until the approval is recorded.
 4. Scope: use `transient` for a one-off model, quota or provider state. Use `project_specific` for a project fact. Use `long_term` only when the preference is meant to survive the project.
 5. Override: write how the owner can override the preference. If there is no override, say so and explain why.
 6. Update: keep the ID stable. When a preference is replaced, mark the old entry `obsolete` with the date and the replacement.
@@ -45,7 +51,7 @@ If a preference and a rule disagree, follow the rule. If two preferences disagre
 
 ## What does not belong here
 
-- A hard boundary, a destructive-action gate or a secrets rule. Those live in the team baseline and in [rules/](../rules/README.md).
+- A hard boundary, a language rule, a destructive-action gate or a secrets rule. Those live in the team baseline; this directory adds only the bundle-specific default or points to [rules/](../rules/README.md) for operational detail.
 - A model list or a provider name. The owner's current table is the source of truth; see [model-routing.md](model-routing.md).
 - A project fact presented as a global default.
 - A one-off state presented as a long-term preference.

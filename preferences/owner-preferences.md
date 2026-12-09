@@ -14,10 +14,10 @@ Scope values: `long_term`, `project_specific`, `transient`, `obsolete`. A prefer
 preferences:
   - id: PREF-001
     scope: long_term
-    preference: "Reply in Simplified Chinese, with plain language and no em dash or en dash."
+    preference: "The team baseline owns reply language (`~/.agents/AGENTS.md` section 一.1); this bundle adds only plain owner-facing wording without em dash or en dash characters."
     source: []
     status: unverified
-    source_note: "No corrected session lesson directly covers language or punctuation. Taken from the existing team baseline in `~/.agents/AGENTS.md`; keep it unverified in this bundle."
+    source_note: "No corrected session lesson covers language or punctuation. The baseline owns the rule; this entry only points to it and stays unverified."
     override: "The owner may ask for another language or style in the current session."
 
   - id: PREF-002
@@ -44,9 +44,9 @@ preferences:
 
   - id: PREF-005
     scope: long_term
-    preference: "Ask before an irreversible or destructive action, a production or credential change, a public release, or a paid call. A narrow approval covers only the named items."
+    preference: "The team baseline owns the approval classes (`~/.agents/AGENTS.md` section 一.6); this bundle adds only that a narrow approval covers the named items and a new batch needs a new approval."
     source: [L-25081-14, L-24b91-16, L-250fe-20, L-250fe-18, L-25650-09]
-    source_note: "The destructive and owner-gated parts are directly sourced. Paid, public and credential authorization is in the team baseline, not in the seven corrected reports."
+    source_note: "The approval classes are baseline-owned and are not claimed as session evidence. The narrow-approval scope is the bundle addition supported by the corrected reports."
     override: "The owner may authorize a named action explicitly. A new batch needs a new approval."
 
   - id: PREF-006
@@ -63,9 +63,10 @@ preferences:
 
   - id: PREF-008
     scope: long_term
-    preference: "Evidence over assertion. Separate a missing feature from missing verification, and mark the missing part UNVERIFIED."
+    preference: "The team baseline owns evidence honesty (`~/.agents/AGENTS.md` section 一.3); this bundle adds only the split between a missing feature and missing verification, with the missing part marked UNVERIFIED."
     source: [L-24b91-12, L-250fe-21, L-250fe-08, L-24ae2-21, L-25650-08]
-    override: "None. This is an honesty requirement, not a style default."
+    source_note: "The baseline owns the honesty rule. The feature-versus-verification split is the bundle addition supported by the corrected reports."
+    override: "None. This is a baseline honesty requirement, not a style default."
 
   - id: PREF-009
     scope: long_term
@@ -75,8 +76,9 @@ preferences:
 
   - id: PREF-010
     scope: long_term
-    preference: "Stop at the authorized milestone. Do not start an unrequested phase, re-review or refactor after the goal is complete."
+    preference: "The team baseline owns scope honesty (`~/.agents/AGENTS.md` section 一.4); this bundle adds only the milestone stop, with no unrequested phase, re-review or refactor after the goal is complete."
     source: [L-24705-01, L-24705-17, L-24b91-14, L-25650-06]
+    source_note: "The baseline owns scope honesty. The milestone stop is the bundle addition supported by the corrected reports."
     override: "The owner may open the next phase explicitly."
 
   - id: PREF-011
@@ -88,7 +90,7 @@ preferences:
 
 ## Notes on the sources
 
-- PREF-001 and PREF-003 are marked `unverified` because no corrected session lesson directly supports them. They are included only because they already exist in the team baseline or in the bundle research, and they must not be used as evidence that the bundle passed a review.
+- PREF-001 and PREF-003 are marked `unverified` because no corrected session lesson directly supports them. PREF-001 points to the baseline language rule; PREF-003 points to bundle research. Neither is evidence that the bundle passed a review.
 - PREF-002 is a long-term preference about authority, not a model list. The model identifiers in the source lessons are transient and do not appear here.
-- PREF-005 covers destructive and owner-gated actions from the corrected reports. The paid, public and credential parts come from the team baseline and are not claimed as session evidence.
+- PREF-005 points to the baseline approval classes and keeps only the narrow-approval addition; the classes themselves are not claimed as session evidence.
 - PREF-011 is the explicit project-scope boundary. It contains no project name or measured value.

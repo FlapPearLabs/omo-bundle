@@ -15,9 +15,9 @@ Scope is `global` unless a row says otherwise. Sources are lesson IDs from the c
 rules:
   - id: QUAL-001
     scope: global
-    rule: "For a behavior change, write a failing test first when the repository keeps tests for that behavior. The red must fail on the behavior, not only on a missing symbol; a compile error alone is not behavioral red."
+    rule: "The team baseline owns evidence honesty (`~/.agents/AGENTS.md` section 一.3); this gate adds the acceptance evidence standard: for a behavior change, write a failing test first when the repository keeps tests for that behavior, and make the red fail on the behavior rather than on a missing symbol. A compile error alone is not behavioral red, and a green test alone is not acceptance evidence."
     source: [L-24b91-04, L-25650-01, L-253a6-24]
-    rationale: "A test that never reached the failure branch cannot prove the fix."
+    rationale: "A test that never reached the failure branch cannot prove the fix; acceptance evidence needs the behavioral red and the green result."
 
   - id: QUAL-002
     scope: global
@@ -45,9 +45,9 @@ rules:
 
   - id: QUAL-006
     scope: global
-    rule: "The implementer is not the reviewer. Use an independent reviewer. A reviewer that is blocked, quota-limited or silent is pending, not PASS."
+    rule: "The team baseline owns implementer not reviewer (`~/.agents/AGENTS.md` section 一.5); this gate adds only the independent reviewer's review package and exact SHA binding, and a reviewer that is blocked, quota-limited or silent is pending, not PASS."
     source: [L-24ae2-08, L-24705-02, L-24ae2-25]
-    rationale: "Independence and a real verdict are the point of the gate; an unavailable reviewer leaves the gate open."
+    rationale: "Independence and a real verdict are the point of the gate; the package binds the verdict to the exact SHA, and an unavailable reviewer leaves the gate open."
 
   - id: QUAL-007
     scope: global
@@ -58,7 +58,7 @@ rules:
 
 ## Source notes
 
-- QUAL-001: `L-24b91-04` records the failing-test-first and mutation-proof practice; `L-253a6-24` is the lesson that a compile-only red is not enough.
+- QUAL-001: the baseline owns evidence honesty; the failing-test-first practice is the bundle addition. `L-24b91-04` records the practice; `L-253a6-24` is the lesson that a compile-only red is not enough.
 - QUAL-003: `L-25650-02` is the real-platform execution lesson; `L-25650-05` and `L-250fe-05` cover the substitution and scope boundaries.
-- QUAL-006: `L-24705-02` records that a missing verdict cannot be written as PASS; `L-24ae2-25` records that self-review under a stall is a compromise, not a gate.
+- QUAL-006: the baseline owns implementer not reviewer; the exact-SHA review package and pending status are the bundle additions. `L-24705-02` records that a missing verdict cannot be written as PASS; `L-24ae2-25` records that self-review under a stall is a compromise, not a gate.
 - QUAL-007: `L-UNKNOWN-01` records unknown over guess and the boundary against global tuning from one anomaly; `tests/scenarios/02-retry-budget.md` is the replay case for the delivery state and retry budget.
