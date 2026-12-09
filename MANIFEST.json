@@ -4,7 +4,7 @@
   "bundle": "omo-bundle",
   "version": "0.1.0",
   "description": "Portable OmO Native engineering-experience bundle",
-  "created_at": "2026-12-09T07:06:39.143Z",
+  "created_at": "2026-12-09T07:09:55.310Z",
   "runtime": {
     "desktop": "omo 5.1.84 / senpi 2026.11.23",
     "standalone": "omo 5.1.58 / senpi 2026.11.2-1"
@@ -36,7 +36,7 @@
     {
       "path": "evidence/ACCEPTANCE-REPORT.md",
       "kind": "evidence",
-      "sha256": "1de00dbdb2df48e0b8081a76f45fd23097ec1eab26a1b9b26ab44df0d37189a3"
+      "sha256": "df1b1ed0fa427b4cb3c1df5fb9609fcbb1bb7ff3fa430a4ff3619bf3642b1409"
     },
     {
       "path": "evidence/CONFLICT-RESOLUTION.md",
