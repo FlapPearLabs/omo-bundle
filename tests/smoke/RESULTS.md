@@ -51,6 +51,22 @@ memory repository, `livescreen-v3` or `agent-engineering-governance`.
 | `node tests/smoke/check-links.mjs --bundle .` | 0 | `78 Markdown file(s), 0 broken link(s)` |
 | `node tests/smoke/check-secrets.mjs --bundle .` | 0 | `97 text file(s) scanned, 0 finding(s)` |
 
+### Latest final checks (content after `dcb671b`, before final manifest regeneration)
+
+| Command | Exit | Key output |
+| --- | --- | --- |
+| `node tests/smoke/check-jsonc.mjs --bundle .` | 0 | `1/1 JSONC files parsed` |
+| `node tests/smoke/check-tokens.mjs --bundle .` | 0 | `AGENTS.md token estimate: 1483` (budget 1000..2000) |
+| `node tests/smoke/check-duplicates.mjs --bundle .` | 0 | `6 skill(s), 4 rule(s), 0 duplicate(s)` |
+| `node tests/smoke/check-json.mjs --bundle .` | 0 | `1/1 JSON files parsed` |
+| `node tests/smoke/check-links.mjs --bundle .` | 0 | `85 Markdown file(s), 0 broken link(s)` |
+| `node tests/smoke/check-secrets.mjs --bundle .` | 0 | `105 text file(s) scanned, 0 finding(s)` |
+| `node tests/smoke/check-structure.mjs --bundle .` | 0 | `2 pass, 0 warn, 0 error`; manifest parsed with 41 file(s) |
+
+The earlier rows in this file are the smoke run at `760c02d`. The manifest is stale while the
+final content and evidence land; `node tools/build-manifest.mjs` must be rerun before packaging,
+and the final counts in the first table will change.
+
 ## Round-trip
 
 Command: `tests/smoke/test-install-roundtrip.sh`

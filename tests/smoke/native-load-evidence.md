@@ -431,7 +431,7 @@ release-and-recovery
 review-repair-acceptance
 ```
 
-At the start commit `c6a215f` four skills were committed: `engineering-delivery`, `native-platform-validation`, `parallel-implementation` and `review-repair-acceptance`. The other four now in the repository have no native load evidence in this document. They are PENDING, not failed. `release-and-recovery` and `engineering-retrospective` were added while this test was running and were never copied into the temp project.
+At the start commit `c6a215f` four skills were committed: `engineering-delivery`, `native-platform-validation`, `parallel-implementation` and `review-repair-acceptance`. The other two now in the repository have no native load evidence in this document. They are PENDING, not failed. `release-and-recovery` and `engineering-retrospective` were added while this test was running and were never copied into the temp project.
 
 Final MANIFEST: the manifest changed while the test was running. At `fac404a` it had 48 file entries and no content install entries. At `760c02d` it was regenerated to 96 entries with content kinds:
 
@@ -462,7 +462,7 @@ rm -rf /tmp/omo-bundle-native-load-20261209T053135Z /tmp/omo-bundle-native-load-
 - The model calls used the local magpie proxy (`magpie/auto/gpt-6.2-sol`), not the desktop default model chain. The app-bundle binary composed and sent the requests, and a real model answered. The default `daily-normal` profile was not exercised because the isolated agent dir has no upstream credentials.
 - The TUI evidence is a screen capture from a PTY, not a raw terminal log file. The TUI session id is `01a2594d-4bdd-7585-889b-93d69b27bfe3`; no JSONL is present in `sessions-tui` after the TUI exited. The headless captures and model outputs are the durable artifacts.
 - The rules result is a real finding: the committed rules are not injected. It was not fixed in this task. The bundle owner must decide between static injection (`alwaysApply: true`) and an explicit on-demand reading policy.
-- The memory seed and the four additional skills were not exercised. The final MANIFEST now has content entries at `760c02d`, but its install plan was not exercised. These are pending, not failed.
+- The memory seed and the two additional skills were not exercised. The final MANIFEST now has content entries at `760c02d`, but its install plan was not exercised. These are pending, not failed.
 
 ## Appendix: JSONC parser source
 

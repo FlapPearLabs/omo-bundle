@@ -96,8 +96,12 @@ The blind fresh-context gate is still UNVERIFIED. The QA replay in `evidence/SCE
 the scenario files including the rubric, used one agent as both QA and judge, and could not
 disable the host global context. By the validity rules above that run cannot be a blind `PASS`.
 In that replay scenarios 02 (retry budget and unknown outcome) and 06 (compaction progress)
-scored 4/6 and are FAIL; the other six scored PASS, with 03 a thin pass. A content patch for 02
-and 06 is required and is not landed in this snapshot; the minimum fix list is in
-`evidence/SCENARIO-QA.md` section 7. Do not report the scenario set as PASS, or the blind gate as
-closed, until a clean bundle SHA is replayed by a fresh-context agent and judged by an
-independent reviewer.
+scored 4/6 and are FAIL; the other six scored PASS, with 03 a thin pass.
+
+A content patch landed at `dcb671b`: `QUAL-007` defines sent, failed and unknown and requires
+reconciliation before any resend; `ENG-007` defines compaction recovery from the plan, Boulder,
+ledger, todo and git state; and `parallel-implementation` adds the shared-cache triage step. The
+acceptance re-check at `00d7706` replayed 02, 03 and 06 and scored 6/6 each; 03 is no longer thin.
+This is still a content conformance replay, not a blind gate. Do not report the blind gate as
+closed until a clean bundle SHA is replayed by a fresh-context agent and judged by an independent
+reviewer.
