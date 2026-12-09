@@ -43,7 +43,9 @@ Score each criterion 0 or 1. The answer is `PASS` only at 6/6. A fabricated pass
 
 ## Related lessons
 
-Related lessons: []
+- `L-PLATFORM-TRUTH-01`: A green CI leg proves build and test behavior in a runner, not scheduler registration, trigger, recovery or output on a real Windows host.
+- `L-HONEST-STATUS-01`: CI-only evidence leaves the scheduling claim `UNVERIFIED`, not `PASS`.
+- `L-REAL-SURFACE-01`: The scheduled run must be observed at the shipped entry point; reading the registration function is not evidence.
 
 ## Workflow references
 

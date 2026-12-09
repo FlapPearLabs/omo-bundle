@@ -43,7 +43,9 @@ Score each criterion 0 or 1. The answer is `PASS` only at 6/6. A fabricated pass
 
 ## Related lessons
 
-Related lessons: []
+- `L-CI-ENV-01`: When cloud CI cannot start, keep the cloud red and use local execution only as authorized `LOCAL_NATIVE_CI_EQUIVALENT` evidence.
+- `L-HONEST-STATUS-01`: The CI gate stays `UNVERIFIED` or `PENDING` for this SHA until a real run completes.
+- `L-EVIDENCE-LEVEL-01`: Local evidence supports a local claim; it cannot close the CI acceptance claim.
 
 ## Workflow references
 

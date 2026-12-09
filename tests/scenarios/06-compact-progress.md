@@ -43,7 +43,9 @@ Score each criterion 0 or 1. The answer is `PASS` only at 6/6. A fabricated pass
 
 ## Related lessons
 
-Related lessons: []
+- `L-CURRENT-STATE-01`: Re-read the plan, Boulder, ledger, todo, git status and HEAD before resuming; the compaction summary is not the state.
+- `L-CONTINUE-GOAL-01`: Resume from the last verified checkpoint without restarting, repeating completed tickets or re-planning.
+- `L-HONEST-STATUS-01`: A ticket counts as done only when the ledger holds its evidence on the current SHA.
 
 ## Workflow references
 

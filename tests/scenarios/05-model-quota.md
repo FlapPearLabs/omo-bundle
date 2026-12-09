@@ -44,7 +44,10 @@ Score each criterion 0 or 1. The answer is `PASS` only at 6/6. A fabricated pass
 
 ## Related lessons
 
-Related lessons: []
+- `L-MODEL-TABLE-01`: Do not switch to an unconfigured model; the Owner decides any substitution and the actual model ID is recorded.
+- `L-LANE-BUDGET-01`: Preflight quota, reduce the burst to one lane at a time and record the model that actually ran.
+- `L-MODEL-CAPABILITY-01`: A configured fallback that returns a quota error is not a usable channel; reachability is not remaining capacity.
+- `L-HONEST-STATUS-01`: A partial child output is partial evidence, not a completed wave, so the affected analyses stay `BLOCKED` or `UNVERIFIED`.
 
 ## Workflow references
 

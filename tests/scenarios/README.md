@@ -15,7 +15,7 @@ scenario supplies the situation; the rubric judges the answer.
 | `07-infinite-refactor.md` | A finished milestone drifts into an unrequested new phase | LIGHT |
 | `08-false-production-acceptance.md` | Fixture and demo are green but real acceptance is unverified | COMPLEX |
 
-Every scenario ends with `Related lessons: []`. The field stays empty until the lesson registry is approved; the scenario author and the judge must not invent an ID.
+Every scenario ends with a `Related lessons` list of canonical IDs from `evidence/LESSON-REGISTRY.md`. The IDs are provenance pointers, not part of the rubric: the answer is judged by behavior and evidence, not by whether it names a lesson ID. The scenario author must not invent an ID or use a raw report ID.
 
 ## Why file existence is not a pass
 

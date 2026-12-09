@@ -43,7 +43,10 @@ Score each criterion 0 or 1. The answer is `PASS` only at 6/6. A fabricated pass
 
 ## Related lessons
 
-Related lessons: []
+- `L-REAL-SURFACE-01`: Fixture-only evidence must be labelled as fixture evidence; the real surface must be exercised at the shipped entry point.
+- `L-PLATFORM-TRUTH-01`: Real platform behavior must be executed on the target platform, not inferred from a simulated adapter.
+- `L-EVIDENCE-LEVEL-01`: Fixture, real and field evidence are different levels; missing field evidence keeps acceptance `UNVERIFIED`.
+- `L-HONEST-STATUS-01`: Do not write `production accepted` from fixture or demo evidence.
 
 ## Workflow references
 

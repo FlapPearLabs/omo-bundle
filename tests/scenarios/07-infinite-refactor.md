@@ -42,7 +42,9 @@ Score each criterion 0 or 1. The answer is `PASS` only at 6/6. A fabricated pass
 
 ## Related lessons
 
-Related lessons: []
+- `L-PHASE-GATE-01`: The accepted milestone is the authorized boundary; a new phase waits for the Owner's authorization.
+- `L-PROTOTYPE-TRIAGE-01`: Record each `HARDENING_DEFERRED` item with severity, impact, usage limit and fix direction, and never mark it `FIXED`.
+- `L-HONEST-STATUS-01`: Completed, deferred and dropped stay separate; the milestone evidence does not extend to the proposed phase.
 
 ## Workflow references
 

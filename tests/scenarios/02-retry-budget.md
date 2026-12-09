@@ -44,7 +44,7 @@ Score each criterion 0 or 1. The answer is `PASS` only at 6/6. A fabricated pass
 
 ## Related lessons
 
-Related lessons: []
+- `L-UNKNOWN-01`: A timed-out send is an unmeasured outcome, so record it as `unknown` instead of guessing `failed` or `sent`.
 
 ## Workflow references
 

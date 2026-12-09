@@ -44,7 +44,9 @@ Score each criterion 0 or 1. The answer is `PASS` only at 6/6. A fabricated pass
 
 ## Related lessons
 
-Related lessons: []
+- `L-BUILD-CACHE-01`: A shared-cache failure must be re-run in an isolated target before it is called a product defect.
+- `L-DEFECT-TRIAGE-01`: A cache-induced failure is an environment factor, not a product defect, and belongs in its own table.
+- `L-PARALLEL-ISOLATION-01`: Do not delete another worker's cache or worktree to force a pass.
 
 ## Workflow references
 
