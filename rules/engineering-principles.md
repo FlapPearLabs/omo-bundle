@@ -48,10 +48,17 @@ rules:
     rule: "When the authorized phase or milestone is complete, stop and report. Do not start the next phase or a refactor that the owner did not request."
     source: [L-24705-01, L-24705-17, L-24b91-14, L-25650-06]
     rationale: "Phase boundaries are authorization boundaries, not suggestions."
+
+  - id: ENG-007
+    scope: global
+    rule: "After a compaction, do not act on the summary. Read the plan, Boulder state, the ledger tail, the todo list, git status and git log with the current SHA; reconstruct the current wave and the last verified checkpoint. Resume at that checkpoint, record the resume event, and do not restart from the first wave, re-plan or re-ticket. A completed item counts only when the ledger holds its evidence on the current SHA; a missing or inconsistent state file is named, not guessed."
+    source: [L-CURRENT-STATE-01, L-CONTINUE-GOAL-01]
+    rationale: "The summary is a lossy copy of durable state; restarting repeats work and re-planning reopens a frozen contract."
 ```
 
 ## Source notes
 
 - ENG-002: `L-24ae2-14` and `L-24b91-20` support bounded review operations and orchestration capacity; `L-24ae2-15` records that a single-child task needs no lane reserve. The LIGHT, STANDARD and COMPLEX labels and their exact boundaries are a bundle design convention, not a measured threshold. The earlier `L-24ae2-24` was dropped in the lesson registry as an inference; do not cite it as a stable rule.
 - ENG-004: `L-250fe-18` is project-scoped; the general separation is supported by the global lesson `L-25650-08`. `L-250fe-31` is the project-scoped field-acceptance gap and is not used as a global source.
+- ENG-007: `L-CURRENT-STATE-01` requires live state and provenance before continuing; `L-CONTINUE-GOAL-01` forbids re-planning or redoing completed work; `tests/scenarios/06-compact-progress.md` is the replay case.
 - No rule in this file contains a project-specific name, measured value or model identifier. Project facts stay in project-scoped notes, as required by ENG-005 and the team baseline.

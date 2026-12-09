@@ -48,6 +48,12 @@ rules:
     rule: "The implementer is not the reviewer. Use an independent reviewer. A reviewer that is blocked, quota-limited or silent is pending, not PASS."
     source: [L-24ae2-08, L-24705-02, L-24ae2-25]
     rationale: "Independence and a real verdict are the point of the gate; an unavailable reviewer leaves the gate open."
+
+  - id: QUAL-007
+    scope: global
+    rule: "A delivery outcome is sent only when a receipt or status query confirms acceptance, failed only when it is confirmed not sent and safe to retry later, and unknown when a timeout or lost response left it unmeasured. Never record a timeout or lost response as failed or sent. Reconcile an unknown delivery with a status query, a receipt or an idempotency key before any resend; if reconciliation is impossible, keep it unknown and escalate. Bound retries per delivery and per round, and preserve at least one attempt for the next scheduled round. Record the error class, attempt number, budget before and after, and the idempotency key or receipt token."
+    source: [L-UNKNOWN-01]
+    rationale: "A blind resend can duplicate a delivery the receiver already accepted, while calling it failed hides that risk; an unbounded shared budget lets one error starve the next round."
 ```
 
 ## Source notes
@@ -55,3 +61,4 @@ rules:
 - QUAL-001: `L-24b91-04` records the failing-test-first and mutation-proof practice; `L-253a6-24` is the lesson that a compile-only red is not enough.
 - QUAL-003: `L-25650-02` is the real-platform execution lesson; `L-25650-05` and `L-250fe-05` cover the substitution and scope boundaries.
 - QUAL-006: `L-24705-02` records that a missing verdict cannot be written as PASS; `L-24ae2-25` records that self-review under a stall is a compromise, not a gate.
+- QUAL-007: `L-UNKNOWN-01` records unknown over guess and the boundary against global tuning from one anomaly; `tests/scenarios/02-retry-budget.md` is the replay case for the delivery state and retry budget.

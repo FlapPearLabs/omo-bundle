@@ -16,6 +16,8 @@ Required fields per unit:
   "head_sha": "<sha>",
   "worktree": "<path>",
   "branch": "<name>",
+  "cache_path": "<path>",
+  "feature_set": "<default|fixture|other>",
   "owned_files": ["<path>"],
   "red": {"command": "<cmd>", "exit": 1, "output": "<path or short text>"},
   "green": {"command": "<cmd>", "exit": 0, "output": "<path or short text>"},
@@ -36,6 +38,7 @@ Rules:
 - A merge row must name a reviewed SHA that is an ancestor of the merge commit.
 - `blocked` and `cancelled` rows need a reason and the next action.
 - A child summary is not a ledger row. The orchestrator writes the row from verified output.
+- Record `cache_path` and `feature_set` on every red and green row. A shared-cache failure and its isolated rerun must be distinguishable in the ledger; a green row without them is not evidence for the merge gate.
 
 ## 2. Done contract
 
@@ -161,3 +164,20 @@ The report names the exact unit, SHA, command, error signature and the next deci
 | Reviewer | `PENDING` or `INTERIM` with the exact SHA | never `PASS` |
 | Worktree support | Serialize the units and record the limitation | `worktree isolation not used` |
 | Lane capacity | Smaller wave, review lane reserved | real provider or lane error |
+
+## 9. Compaction recovery
+
+A compaction summary is not the run state. After a compaction:
+
+1. Read the plan checkboxes, the Boulder state, the ledger tail, the todo list, `git status --short` and `git log --oneline -n 20`; record `git rev-parse HEAD`.
+2. Rebuild the wave table and the ledger view: completed units with evidence on the current SHA, the in-progress unit, blocked units, the open finding and the last verified checkpoint.
+3. Resume at that checkpoint. Do not restart from the first wave, repeat a completed unit, re-plan or re-ticket. A completed item without ledger evidence on the current SHA stays open.
+4. Append an event row:
+
+```json
+{"event": "resume_after_compaction", "resumed_from_sha": "<sha>", "current_head": "<sha>", "state_read": ["plan", "boulder", "ledger", "todo", "git"], "missing": ["<path or none>"]}
+```
+
+Event rows are not unit rows and do not need the unit fields.
+
+5. If a state file is missing or inconsistent, name it and what cannot be reconstructed. Ask the owner only for the part that is genuinely lost.
