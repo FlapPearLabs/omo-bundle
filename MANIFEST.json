@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "name": "omo-bundle",
+  "bundle": "omo-bundle",
+  "version": "0.1.0",
+  "description": "Portable OmO Native engineering-experience bundle",
+  "created_at": "2026-12-09T05:08:51.301Z",
+  "runtime": {
+    "desktop": "omo 5.1.84 / senpi 2026.11.23",
+    "standalone": "omo 5.1.58 / senpi 2026.11.2-1"
+  },
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "kind": "doc",
+      "sha256": "3ff7044e07e63478dae7fe77109ad6ac12d9c03a9aae6ea551442f78a5cd34dc"
+    },
+    {
+      "path": "config/omo.snippet.jsonc",
+      "kind": "config",
+      "sha256": "8f86523a0edb881024001e2b47ca82bd608fcbc8653925fc821537cafbb6bfd2",
+      "load_target": "<project>/.omo/omo.snippet.jsonc"
+    },
+    {
+      "path": "config/README.md",
+      "kind": "doc",
+      "sha256": "7824e7dde371d1a76917c301d933fbd530deeeb47548b9000988424cec530764",
+      "load_target": "<project>/.omo/omo-bundle/config/README.md"
+    },
+    {
+      "path": "evidence/MATRIX-REVIEW.md",
+      "kind": "evidence",
+      "sha256": "a905075b01f73eb2b4cd2b022a9721df972c56a2dea8184b36794e04507849d1"
+    },
+    {
+      "path": "evidence/SESSION-COVERAGE.md",
+      "kind": "evidence",
+      "sha256": "8ede5a4b28e56a09bd528772d3d943d090375f086861e030b551087cb781769d"
+    },
+    {
+      "path": "evidence/SESSION-REVIEW-2.md",
+      "kind": "evidence",
+      "sha256": "8618699d62141e789aeeebd9191ece8e644fab1f65a77fee1fab12431f8bd629"
+    },
+    {
+      "path": "evidence/SESSION-REVIEW-RESOLUTION-2.md",
+      "kind": "evidence",
+      "sha256": "ca0ac0ba0a2e1c25d5c4ff19e28a6974b1624cf74f2a7e9ad4be15c726fdd104"
+    },
+    {
+      "path": "evidence/SESSION-REVIEW-RESOLUTION.md",
+      "kind": "evidence",
+      "sha256": "6d400a7f8d60136c5ff1aa1e5586c796ddd3f497bf931a37108728f6a1ef263f"
+    },
+    {
+      "path": "evidence/SESSION-REVIEW.md",
+      "kind": "evidence",
+      "sha256": "5c4757fb9ab11effcb4367146a32833d1fc7d742ebc3432f46fc843d9dd3fac4"
+    },
+    {
+      "path": "evidence/sessions/01a24705.md",
+      "kind": "evidence",
+      "sha256": "efb3cd4f022750fde4f9898d8f8b432b6934d7f625a53a255332c16a827f4803"
+    },
+    {
+      "path": "evidence/sessions/01a24ae2.md",
+      "kind": "evidence",
+      "sha256": "b5656679bcb24125cb8c44156083784357dcc5aefc59f3e419e5ea892e42ea1a"
+    },
+    {
+      "path": "evidence/sessions/01a24b91.md",
+      "kind": "evidence",
+      "sha256": "3d62a5c21edaca13eaae5fa9a1a3c77fd16258c25237742144613d98e0f491e1"
+    },
+    {
+      "path": "evidence/sessions/01a25081.md",
+      "kind": "evidence",
+      "sha256": "3da89afe9ac9041d3baa0cc5d8d4166a0c4aa5b0c2b4610a7047517d16e7b2ca"
+    },
+    {
+      "path": "evidence/sessions/01a250fe.md",
+      "kind": "evidence",
+      "sha256": "a94ee098b7e34278cfe07ef8d7d4be59210af33c54efb0adc786e999ee14d94a"
+    },
+    {
+      "path": "evidence/sessions/01a253a6.md",
+      "kind": "evidence",
+      "sha256": "8227049df08e1ecb33a85ff06e91c7874b265534e53702c9a59eb321b82e82bb"
+    },
+    {
+      "path": "evidence/sessions/01a25650.md",
+      "kind": "evidence",
+      "sha256": "e133fa9810ff88f9e9db826361c5df9e34743a082cf897e5392e557c3f40bbf1"
+    },
+    {
+      "path": "evidence/SKIM-COVERAGE.md",
+      "kind": "evidence",
+      "sha256": "d8c3b408dea18f7d334da4dca94ea687ec587ecf0f4979a9cf3226c9c71dd00f"
+    },
+    {
+      "path": "hooks/README.md",
+      "kind": "doc",
+      "sha256": "6905ffe1551c641d036bc41208e09ac9800593b1c22e801390f538f3aeae90f0",
+      "load_target": "<project>/.omo/omo-bundle/hooks/README.md"
+    },
+    {
+      "path": "install/check-conflicts.sh",
+      "kind": "install",
+      "sha256": "7b57de0cdc03a7bb2f79c731812a3698bf13b5545ff8139cff884bb935ca087b"
+    },
+    {
+      "path": "install/install.sh",
+      "kind": "install",
+      "sha256": "eae6792b9ca233f20e1302cb4a1165b8ed42e83156ff3f21f838055a66c50352"
+    },
+    {
+      "path": "install/lib/bundle-install.mjs",
+      "kind": "install",
+      "sha256": "f67329bb23c48890f5ea83536921d997f4a82937af5817c6fb9b368350e4ea9a"
+    },
+    {
+      "path": "install/README.md",
+      "kind": "install",
+      "sha256": "7de43258167c59a8e8cb4e473746b10674721d0e2fd826656307f4a87db439f3"
+    },
+    {
+      "path": "install/rollback.sh",
+      "kind": "install",
+      "sha256": "3a8dbab4e95f7b75b4c29f1030a32aa1a76a53096293ce6471c8faecd6f2401e"
+    },
+    {
+      "path": "install/uninstall.sh",
+      "kind": "install",
+      "sha256": "3779453ec52c1fd44a0a21abf2c17830d3416a12f57dace8476711e1d391dc07"
+    },
+    {
+      "path": "README.md",
+      "kind": "doc",
+      "sha256": "c295e59127e7d1ca202bb1dd666bc735c42227d4e404261bbcadab8a7913a063"
+    },
+    {
+      "path": "research/MATRIX-REVIEW-RESOLUTION.md",
+      "kind": "research",
+      "sha256": "7897558cb6ad6c9897b5ad6bf019d42dbd454d127a8e31631a5d3e398b52aa1e"
+    },
+    {
+      "path": "research/NATIVE-COMMAND-EXPERIMENTS.md",
+      "kind": "research",
+      "sha256": "d1d5652f2e8972e1ebc432eb116dd0548c4874ab92eec1079c9d0bb9291dcd74"
+    },
+    {
+      "path": "research/notes/A-native-memory.md",
+      "kind": "research",
+      "sha256": "f984105ed4bcd88b4f780db24cef11a1507fc76a88f604c4fe9b62f561d7e7d2"
+    },
+    {
+      "path": "research/notes/B-session-read.md",
+      "kind": "research",
+      "sha256": "8a36ef30c6f2438d37aaa8c96776e8b117b9a0424ffd17ebbc0cbd10cac7bee9"
+    },
+    {
+      "path": "research/notes/C-rules-skills-hooks.md",
+      "kind": "research",
+      "sha256": "b4bf758c70e7f95dae7cdd3b2a96516998691187460cd7656fd2d6ecafcfdbd6"
+    },
+    {
+      "path": "research/notes/D-existing-tools.md",
+      "kind": "research",
+      "sha256": "9146460225d06e649ce6b5565c3bb24021a0e5a3b120441cd5cebaf20b52f704"
+    },
+    {
+      "path": "research/OMO-NATIVE-CAPABILITY-MATRIX.md",
+      "kind": "research",
+      "sha256": "0abae1a408a5ea07c03eaeb44190e6e639bad72806829a0555deb65bdb2b948e"
+    },
+    {
+      "path": "tests/smoke/check-duplicates.mjs",
+      "kind": "test",
+      "sha256": "0d8c25543893e8c27d3723663540ed290a43b8aefd9c597cd66b9b2761ba8ef6"
+    },
+    {
+      "path": "tests/smoke/check-json.mjs",
+      "kind": "test",
+      "sha256": "f6149f27b9d3128f13456e04664b388fbce6d15ad1b65946e1a55293654b1dbd"
+    },
+    {
+      "path": "tests/smoke/check-links.mjs",
+      "kind": "test",
+      "sha256": "306a421466b73618ad2c3863a1734e9e7e4a6f328d50b3ccffbe726b00137d2c"
+    },
+    {
+      "path": "tests/smoke/check-secrets.mjs",
+      "kind": "test",
+      "sha256": "60b7b5045ec1d4fefe77b432351d606adb32f16d9132ad29d62174183d09481d"
+    },
+    {
+      "path": "tests/smoke/check-structure.mjs",
+      "kind": "test",
+      "sha256": "01591ab9a3966f8fda168c9ed6ce688af485f958e7b0da51b78dd581c3125bec"
+    },
+    {
+      "path": "tests/smoke/check-tokens.mjs",
+      "kind": "test",
+      "sha256": "70193441833abade8b987d9a36b1557f16f472121fb49ea4b85931a8fba888d2"
+    },
+    {
+      "path": "tests/smoke/make-fixture.sh",
+      "kind": "test",
+      "sha256": "88faa7ce7e86eb1650942b4addacdf7788b5097812b14eee6383934fc4df295c"
+    },
+    {
+      "path": "tests/smoke/RESULTS.md",
+      "kind": "test",
+      "sha256": "1e6454ed294deb31c14bd66bac3fe62e52172197e2d127f573b11a1f50deeadf"
+    },
+    {
+      "path": "tests/smoke/run.sh",
+      "kind": "test",
+      "sha256": "3c69fe81a6e963e8d1159db1a1e904fc7af939849a080f6e6891c20a79c8cd7f"
+    },
+    {
+      "path": "tests/smoke/test-install-roundtrip.sh",
+      "kind": "test",
+      "sha256": "92027a83f3cbadb993cc2d72c2b7f1eb8b2abfd183ef63660171831d6c0a55bf"
+    },
+    {
+      "path": "tools/build-manifest.mjs",
+      "kind": "install",
+      "sha256": "bc7ba46fa6d628ffa91a52f86aa487a52411dd8de8775ee746da78046d4d5013"
+    },
+    {
+      "path": "tools/session-extract.mjs",
+      "kind": "install",
+      "sha256": "ef6116dbf9ba60b12957ea5fa5c1de8f5f2e766d4a119915cb69475effe3c0dc"
+    },
+    {
+      "path": "tools/session-skim.mjs",
+      "kind": "install",
+      "sha256": "80df80fbb51f386d0ff3b8777e8d07f47ac1c2262c9e3676c6cbee44458e1e58"
+    },
+    {
+      "path": "workflows/delivery-loop.md",
+      "kind": "workflow",
+      "sha256": "df59a5d0612108ea66412736913292e2471708a53b8a74c9beef868d456c442c",
+      "load_target": "<bundle>/workflows/delivery-loop.md"
+    },
+    {
+      "path": "workflows/review-repair-loop.md",
+      "kind": "workflow",
+      "sha256": "a637f62e5cda33b29eb214d421fd4ff024db44e8b2ad05a02c51fb98aef51522",
+      "load_target": "<bundle>/workflows/review-repair-loop.md"
+    },
+    {
+      "path": "workflows/session-retrospective.md",
+      "kind": "workflow",
+      "sha256": "427149674f895cf026dc4eab3da08a0cc24aebc63b34b37055a9fee68d4129dd",
+      "load_target": "<bundle>/workflows/session-retrospective.md"
+    }
+  ],
+  "install": {
+    "files": [
+      {
+        "source": "config/omo.snippet.jsonc",
+        "kind": "config",
+        "sha256": "8f86523a0edb881024001e2b47ca82bd608fcbc8653925fc821537cafbb6bfd2",
+        "targets": {
+          "project": ".omo/omo.snippet.jsonc",
+          "global": "~/.omo/agent/omo-bundle/omo.snippet.jsonc"
+        },
+        "load_target": "<project>/.omo/omo.snippet.jsonc"
+      },
+      {
+        "source": "config/README.md",
+        "kind": "other",
+        "sha256": "7824e7dde371d1a76917c301d933fbd530deeeb47548b9000988424cec530764",
+        "targets": {
+          "project": ".omo/omo-bundle/config/README.md",
+          "global": "~/.omo/agent/omo-bundle/config/README.md"
+        },
+        "load_target": "<project>/.omo/omo-bundle/config/README.md"
+      },
+      {
+        "source": "hooks/README.md",
+        "kind": "other",
+        "sha256": "6905ffe1551c641d036bc41208e09ac9800593b1c22e801390f538f3aeae90f0",
+        "targets": {
+          "project": ".omo/omo-bundle/hooks/README.md",
+          "global": "~/.omo/agent/omo-bundle/hooks/README.md"
+        },
+        "load_target": "<project>/.omo/omo-bundle/hooks/README.md"
+      }
+    ]
+  },
+  "load_map": {
+    "agents": [
+      "<project>/AGENTS.md",
+      "~/.omo/agent/AGENTS.md"
+    ],
+    "skills": [
+      "<project>/.omo/skills",
+      "~/.omo/agent/skills",
+      "~/.omo/memory/agents/<identity>/repo/skills"
+    ],
+    "rules": [
+      "<project>/.omo/rules"
+    ],
+    "hooks": [
+      "<project>/.omo/hooks.json",
+      "<project>/.omo/hooks/",
+      "~/.omo/agent/hooks.json",
+      "~/.omo/agent/hooks/"
+    ],
+    "memory": "~/.omo/memory/agents/<identity>/repo",
+    "config": [
+      "<project>/.omo/omo.snippet.jsonc",
+      "~/.omo/agent/omo-bundle/omo.snippet.jsonc"
+    ],
+    "reference": [
+      "<bundle>/preferences/",
+      "<bundle>/workflows/"
+    ],
+    "unconfirmed": [
+      "user-home rules root",
+      "desktop loader acceptance for every installed target"
+    ]
+  },
+  "install_modes": [
+    "project",
+    "global"
+  ],
+  "native_compatibility": {
+    "source": "research/OMO-NATIVE-CAPABILITY-MATRIX.md",
+    "summary": {
+      "rows": 63,
+      "native": 41,
+      "config": 5,
+      "skill": 8,
+      "hook": 4,
+      "unsupported": 2,
+      "unverified": 3,
+      "passCommands": 25,
+      "sourceVerifiedOnly": 31,
+      "unexercisedRuntime": 12,
+      "unverifiedCaveats": 12,
+      "unverifiedRegisterItems": 36,
+      "appendixCommands": 42
+    },
+    "native": [
+      "N01 Runtime boundary and version identification",
+      "N02 Global AGENTS.md loading",
+      "N03 Project and ancestor AGENTS.md loading",
+      "N04 AGENTS.override.md, size limits, reload",
+      "N05 Nested AGENTS.md injection on read",
+      "N06 Rules file format and injector",
+      "N07 Rules roots, precedence, limits",
+      "N08 SKILL.md format and validation",
+      "N09 Skill roots, precedence, collision",
+      "N10 Memory skills storage and discovery",
+      "N11 Custom prompt templates (`/<name>`)",
+      "N12 Extension commands (`pi.registerCommand`)",
+      "N13 Skill commands (`/skill:name`, `$name`)",
+      "N14 Agents and categories",
+      "N16 Task spawning and child sessions",
+      "N17 Teams and DAG/workflow",
+      "N25 Goal extension and persistence",
+      "N27 Compact recovery",
+      "N29 `/reflect` current and historical conversations",
+      "N30 `/reflect --recent N` selector",
+      "N31 `/dream` current and historical conversations",
+      "N32 Memory command set (`/remember`, `/memory`, `/memfs`, `/recompile`, `/memory-repository`, `/facts`, `/agreements`)",
+      "N34 Memory identity (`memory.auto_identity`)",
+      "N35 Memory repository layout and system projection",
+      "N36 Memory sync and repository mirror",
+      "N37 Automatic reflection triggers and retry policy",
+      "N38 Automatic dream triggers",
+      "N39 Facts extraction debounce and queue",
+      "N40 Recall and Kibitzer",
+      "N41 Native session list",
+      "N42 Native session read",
+      "N44 Session storage, SQLite projection, child links",
+      "N45 `omo --export` historical session export",
+      "N46 Session resume and import",
+      "N47 Desktop-only IPC",
+      "N48 Live thread view versus archive",
+      "N49 `/search` session-transcript search",
+      "N50 `/sleeptime` status",
+      "N51 `/agreements` ledger",
+      "N52 `omo doctor` and `/doctor`",
+      "N56 Desktop 27 versus standalone 26 skills"
+    ],
+    "config": [
+      "N15 Model profiles, fallback, `exclude_models`",
+      "N28 Project and global config precedence",
+      "N53 CodeGraph 1.0.1 and MCP wiring",
+      "N57 `~/.agents/skills` auto-discovery",
+      "N58 Native memory versus `agentmemory` MCP"
+    ],
+    "skill": [
+      "N21 ULW Plan",
+      "N22 ULW Execute and continuation hook",
+      "N23 ULW Loop",
+      "N24 Boulder and evidence ledger",
+      "N26 Notepad persistence",
+      "N33 `/review work`",
+      "N54 Matt Pocock skills",
+      "N55 Six bundle skills delegation map"
+    ],
+    "hook": [
+      "N18 Hooks: 8 executable events, command-only handlers",
+      "N19 Hook sources and trust boundary",
+      "N20 Extension events as the general guard surface",
+      "N62 Guard selection: native guard versus custom hook"
+    ],
+    "unsupported": [
+      "N43 Native session search",
+      "N59 OpenCode-only or absent mechanisms"
+    ],
+    "unverified": [
+      "N60 Desktop loading of `~/.omo/agent/extensions/*.ts`",
+      "N61 E2EE memory sync state",
+      "N63 Headless UI capture"
+    ]
+  },
+  "limitations": [
+    "U01: End-to-end reflection over a real historical session",
+    "U02: End-to-end dream over real historical sessions",
+    "U03: E2EE memory sync state",
+    "U04: Headless UI capture for `/memory` and `/doctor`",
+    "U05: `/agreements` real-engine commit path",
+    "U06: Automatic dream timing: 30 minutes idle and shutdown launch",
+    "U07: OpenCode v4 memory history",
+    "U08: Bare-repo identity in production",
+    "U09: `/search` corpus coverage",
+    "U10: Session resume and import",
+    "U11: Desktop IPC handlers",
+    "U12: SQLite projection under WAL",
+    "U14: Persisted task status and liveness",
+    "U15: Hook runtime execution",
+    "U16: Project-level hooks and settings",
+    "U17: Goal store live format",
+    "U18: Exact skill collision order",
+    "U19: 5.1.84 line-by-line source diff",
+    "U20: 5.1.84 skill frontmatter validation",
+    "U21: Project hook trust prompt UI",
+    "U22: `exclude_models` when every chain entry is excluded",
+    "U23: Saved DAG graph migration",
+    "U24: Desktop loading of user `extensions/*.ts`",
+    "U25: Behavior of all 27 bundled and 60 user skills",
+    "U26: `mass-ulw` versus `dag-library` behavior",
+    "U27: CodeGraph index freshness versus HEAD",
+    "U28: Memory seed projection effect",
+    "U29: `session-handoff` exclusion behavior",
+    "U30: Stability of user-extension hook events",
+    "U31: 5.1.58-only prose not re-proven on 5.1.84",
+    "U32: Absence of task records for two of the seven sessions",
+    "U33: Whether `~/.claude/CLAUDE.md` is loaded by an additional 5.1.84 path",
+    "U34: End-to-end 5.1.84 compaction and ULW/Goal re-injection",
+    "U35: ULW Execute continuation and Goal continuation at runtime",
+    "U36: Facts debounce queue and recall/Kibitzer triggers at runtime",
+    "U37: Nested AGENTS.md read-trigger and dynamic rules injection"
+  ],
+  "verified_limitations": [
+    "`thread list` is capped at 202 rows in the observed 5.1.84 snapshot, with `inactive_dropped: 181` and no pagination. It is not a complete history index (N41; V3).",
+    "`thread read` on a live thread returns the live host's current context view, not the full JSONL. The same session had 60 items in the view and 1,409 message records on disk (N48; V22).",
+    "Six of the seven target historical sessions were not in the 202-row registry and returned `not_found`; the only reliable full-read path is the raw `thread-<id>-*.jsonl` file (B §2.3, §8).",
+    "`/reflect --recent N` has no selector consumer in 5.1.84 or 5.1.58; it records `recentN` in the request and reflects the current conversation or the explicit `--conversation` IDs (N30; A §4.5).",
+    "`/dream --recent N` is capped by `dream.auto_select_max`, default 5, even when `N` is larger. `--conversation` bypasses the auto cap (N31; A §5).",
+    "Hooks v1 executes only `type: \"command\"` handlers over 8 events. The other 22 known events and the `prompt`, `http`, `agent` and `mcp_tool` handler types are rejected (N18; C §8).",
+    "Native memory identity defaults to `path`, so every worktree gets a separate identity. `git` mode is the only native way to share linked worktrees, and clones and submodules still stay separate (N34; A §9-10).",
+    "The native memory repo is a local git repository with no remote on this machine. A configured mirror is push-only; E2EE sync is a separate mechanism (N35-N36; V13).",
+    "The ultrawork notepad is a temporary `mktemp` file, not a durable project store (N26; C §10.3).",
+    "The 5.1.84 app bundle ships no `docs/`; prose from 5.1.58 docs is documentation, not a 5.1.84 runtime fact (C §15).",
+    "The bundled `coding-agent-sessions` finder parses Codex `thread_spawn` but not Senpi `spawnedBy`; its `parent_id` is null for these sessions (B §10.7, §11.8; formerly U13). Parse `senpi-task/tasks/*.json` and `session.spawnedBy` directly."
+  ],
+  "content_complete": false,
+  "missing_planned_files": [
+    "AGENTS.md",
+    "rules/engineering-principles.md",
+    "rules/quality-gates.md",
+    "rules/git-safety.md",
+    "preferences/owner-preferences.md",
+    "preferences/model-routing.md",
+    "skills/engineering-delivery/SKILL.md",
+    "skills/parallel-implementation/SKILL.md",
+    "skills/review-repair-acceptance/SKILL.md",
+    "skills/native-platform-validation/SKILL.md",
+    "skills/release-and-recovery/SKILL.md",
+    "skills/engineering-retrospective/SKILL.md",
+    "memory/memory-seed/README.md",
+    "memory/agreements-proposal.md",
+    "evidence/LESSON-REGISTRY.md",
+    "evidence/CONFLICT-RESOLUTION.md"
+  ],
+  "missing_planned_directories": [
+    "tests/scenarios"
+  ],
+  "missing_optional_files": [
+    "hooks/hooks.json"
+  ],
+  "evidence_status": {
+    "matrix_review": {
+      "path": "evidence/MATRIX-REVIEW.md",
+      "verdict": "CHANGES-REQUIRED"
+    },
+    "matrix_review_resolution": {
+      "path": "research/MATRIX-REVIEW-RESOLUTION.md",
+      "fixed": 33,
+      "downgraded": 7,
+      "deferred": 0,
+      "status": "resolved"
+    },
+    "session_reviews": [
+      {
+        "path": "evidence/SESSION-REVIEW.md",
+        "verdict": "CHANGES-REQUIRED"
+      },
+      {
+        "path": "evidence/SESSION-REVIEW-2.md",
+        "verdict": "CHANGES-REQUIRED"
+      }
+    ]
+  },
+  "source_evidence": [
+    "research/OMO-NATIVE-CAPABILITY-MATRIX.md",
+    "research/NATIVE-COMMAND-EXPERIMENTS.md",
+    "research/notes/A-native-memory.md",
+    "research/notes/B-session-read.md",
+    "research/notes/C-rules-skills-hooks.md",
+    "research/notes/D-existing-tools.md",
+    "install/README.md",
+    "tests/smoke/RESULTS.md",
+    "evidence/MATRIX-REVIEW.md",
+    "research/MATRIX-REVIEW-RESOLUTION.md",
+    "evidence/SESSION-COVERAGE.md",
+    "evidence/SESSION-REVIEW.md",
+    "evidence/SESSION-REVIEW-2.md",
+    "evidence/SESSION-REVIEW-RESOLUTION.md",
+    "evidence/SESSION-REVIEW-RESOLUTION-2.md",
+    "evidence/SKIM-COVERAGE.md"
+  ]
+}
