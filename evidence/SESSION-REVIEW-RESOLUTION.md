@@ -142,6 +142,36 @@ OK: no A_ALWAYS at assistant text and no sampled summary-only E1 at assistant te
 
 The script reads each lesson's primary `message_index` from the YAML block and resolves its `role`/`content_type` through `/tmp/omo-bundle-sessions/<session>/index.json`. It fails if any `A_ALWAYS` is not `E1_DIRECT`, if any `A_ALWAYS` primary locator is `role=assistant`, or if any sampled summary-only lesson still has `E1_DIRECT` on an assistant message.
 
+## Round-1 verification follow-up
+
+`evidence/SESSION-REPAIR-VERIFY.md` returned CHANGES-REQUIRED with five locator defects in changed lessons. All five are corrected here; no other content changed.
+
+| Lesson | File | Fix | Source check |
+| --- | --- | --- | --- |
+| L-24ae2-02 | `evidence/sessions/01a24ae2.md` | Quote replaced with the exact #1483 line. | `grep -n` in `chunk-0019.md` returns line 2137: `rows not equal to RC02 short-name list (NEW rule rejects): 101`. The `#001483` header gives `role=toolResult`, `content_type=tool_result`, `timestamp=2026-12-06T16:25:45.136Z`. |
+| L-24ae2-17 | `evidence/sessions/01a24ae2.md` | Quote changed from `零产出` to `没有产出`; the locator stays #1650. | #1650 is an assistant text block that reads `六个任务全部中断且**没有产出**`; `grep -n 没有产出` in `chunk-0020.md` returns line 2386. `零产出` only appears at #1653, which says five tasks, so the #1650 locator matches the six-task statement. |
+| L-25081-06 | `evidence/sessions/01a25081.md` | `content_type` changed from `text` to `thinking`. | The `#000287` thinking block contains `overwrites last_tick`; the source header at `chunk-0007.md:1539` records `content_type=thinking`. |
+| L-25081-07 | `evidence/sessions/01a25081.md` | `content_type` changed from `text` to `thinking`. | The `#000206` thinking block contains `Each consumes tokens`; the source header at `chunk-0005.md:3035` records `content_type=thinking`. |
+| L-25081-18 | `evidence/sessions/01a25081.md` | `content_type` changed from `text` to `thinking`. | The `#001497` thinking block contains `自动重复检测未验证` (the `edit` tool_call also contains it); the source header at `chunk-0024.md:1942` records `content_type=thinking`. |
+
+Commands and results:
+
+```bash
+grep -n 'rows not equal to RC02 short-name list (NEW rule rejects): 101' /tmp/omo-bundle-sessions/01a24ae2-fab1-7000-b023-0feea5c83a8f/full/chunk-0019.md
+# 2137:rows not equal to RC02 short-name list (NEW rule rejects): 101
+
+grep -n '没有产出' /tmp/omo-bundle-sessions/01a24ae2-fab1-7000-b023-0feea5c83a8f/full/chunk-0020.md
+# 2386:六个任务全部中断且**没有产出**：证据目录里只有 RC02 的审查报告，其余五份审查和 RC15 实现都没落盘。先确认没有半成品残留。
+
+grep -n 'content_type: thinking' evidence/sessions/01a25081.md
+# 529:    content_type: thinking
+# 558:    content_type: thinking
+# 798:    content_type: thinking
+
+git diff --check
+# exit 0, no output
+```
+
 ## Deferred and gaps
 
 | Item | Reason | What would close it |
