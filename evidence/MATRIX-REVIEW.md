@@ -1,4 +1,4 @@
-# OmO Native Capability Matrix — Independent Review
+# OmO Native Capability Matrix: Independent Review
 
 Status: independent review, 2026-12-09. Reviewer did not write the matrix.
 Scope: `research/OMO-NATIVE-CAPABILITY-MATRIX.md` (matrix), `research/notes/A-native-memory.md`, `B-session-read.md`, `C-rules-skills-hooks.md`, `D-existing-tools.md`, and the installed files those notes cite.
@@ -39,7 +39,7 @@ Only this file and `/tmp/omo-bundle-matrix-review/` were written. The matrix, no
 
 ## 3. Appendix audit (40 entries)
 
-The appendix has 40 rows, V1–V40, each with an `Exit` value. I re-ran or re-read the safe rows and found no fabricated command output. The following are the exceptions.
+The appendix has 40 rows, V1 to V40, each with an `Exit` value. I re-ran or re-read the safe rows and found no fabricated command output. The following are the exceptions.
 
 ### 3.1 Command/output mismatch
 
@@ -61,9 +61,9 @@ The appendix has 40 rows, V1–V40, each with an `Exit` value. I re-ran or re-re
 
 ### 3.4 Entries that reproduce
 
-The quoted key output matches the live run or the named note for V1–V14, V16, V19, V20, V22, V23, V30–V32, V35, V39 and V40 at the level cited. V21/V36 match B §10.3; V24/V25/V26/V27/V28/V29 match A §12; V33 matches B §10.2; V37/V38 match B §10.2. V20 is correctly labeled standalone. This confirms the outputs, not the command format issues listed in 3.3.
+The quoted key output matches the live run or the named note for V1 to V14, V16, V19, V20, V22, V23, V30 to V32, V35, V39 and V40 at the level cited. V21/V36 match B §10.3; V24/V25/V26/V27/V28/V29 match A §12; V33 matches B §10.2; V37/V38 match B §10.2. V20 is correctly labeled standalone. This confirms the outputs, not the command format issues listed in 3.3.
 
-**Appendix verdict:** `needs-fix` — no invented output, but V15 is a real command/output mismatch, V34/V35 are not executable commands, several entries are grouped probes, and V17/V18/V34 need snapshot labels.
+**Appendix verdict:** `needs-fix`: no invented output, but V15 is a real command/output mismatch, V34/V35 are not executable commands, several entries are grouped probes, and V17/V18/V34 need snapshot labels.
 
 ## 4. UNVERIFIED register audit (33 items)
 
@@ -86,7 +86,7 @@ U14 says "An old task record can still say `running` after the process is gone."
 
 ### 4.4 Important missing items
 
-The register covers A–D's explicit gaps, but four core runtime paths the bundle relies on are only labeled in row text and never registered:
+The register covers A to D's explicit gaps, but four core runtime paths the bundle relies on are only labeled in row text and never registered:
 
 1. **ULW Execute continuation and Goal continuation at runtime** (N22, N25). N22 says execution was not run; U17 covers only the Goal store format, not pause/resume/continuation caps. Add one item: run a real `.omo/plans` continuation and a Goal pause/resume, verify the hidden continuation and the 8/60 caps.
 2. **Compaction recovery end to end on 5.1.84** (N27). U31 covers docs-only prose, but not a real compaction followed by plan/Boulder/ledger/Goal re-injection.
@@ -102,7 +102,7 @@ The tag is applied correctly to N27's exact compaction layout, but it is applied
 - **N14/N52** (`omo doctor` categories/agents): V20 is standalone 5.1.58, presented as `both`, no tag.
 - **N27** is the only row that uses the literal tag. The matrix's own rule says a finding proven only against 5.1.58 carries it; at least N11 and N46 need it, and N14/N52 need a split or a desktop-specific anchor.
 
-**UNVERIFIED verdict:** `needs-fix` — U13 is misclassified, U14 is overstated, U01/U05 are stale, four core runtime gaps are missing, and the version boundary is inconsistent.
+**UNVERIFIED verdict:** `needs-fix`: U13 is misclassified, U14 is overstated, U01/U05 are stale, four core runtime gaps are missing, and the version boundary is inconsistent.
 
 ## 5. Must-not-rebuild and must-add audit
 
@@ -119,12 +119,12 @@ Most of §7 is faithful to D §8 and C/D: CodeGraph, Matt skills, native memory,
 
 The selector, six skills, short AGENTS overlay, install/uninstall/rollback, cross-runtime probe, evidence classification, bundle self-acceptance and owner/model-routing rows map to D §7.4. Three rows exceed or omit the notes:
 
-- **Replay scenarios**: D §7.4 says "8 类历史失败回放" but does not name the eight classes. The matrix's list (skipped TDD, false PASS, scope creep, unreviewed merge, stale SHA, fixture-as-real, destructive git, missing handoff) appears nowhere in A–D; it is a synthesis proposal. Label it "proposed classes" or cite the plan that defines them.
-- **Release and recovery checklist**: D §2.4/§7.4 support ZIP/SHA256 and a protection-tag strategy; "recovery refs" is not in A–D. Either cite the owner/governance source or mark it as a proposal.
+- **Replay scenarios**: D §7.4 says "8 类历史失败回放" but does not name the eight classes. The matrix's list (skipped TDD, false PASS, scope creep, unreviewed merge, stale SHA, fixture-as-real, destructive git, missing handoff) appears nowhere in A to D; it is a synthesis proposal. Label it "proposed classes" or cite the plan that defines them.
+- **Release and recovery checklist**: D §2.4/§7.4 support ZIP/SHA256 and a protection-tag strategy; "recovery refs" is not in A to D. Either cite the owner/governance source or mark it as a proposal.
 - **Session evidence recipe**: B §8.2 contains a read-only recipe, but D §7.4 does not list it as a required bundle deliverable. Cite B §8.2 and mark it optional/proposed, or drop it from "must add."
 - **Missing from the seed row**: D §5.4 item 4 and D §8 require LiveScreen-specific facts (`system/project.md`, `reference/projects/livescreen-*`) and business data to stay out of the general seed. The matrix's portable-seed row does not say this. This is the most important omission in §8.
 
-**Must-not/must-add verdict:** `needs-fix` — the reuse boundary is substantially correct, but Device Service, the no-resident-service rule and the LiveScreen-specific data exclusion are missing; the replay-class list, recovery refs and session recipe are unsourced or over-scoped.
+**Must-not/must-add verdict:** `needs-fix`: the reuse boundary is substantially correct, but Device Service, the no-resident-service rule and the LiveScreen-specific data exclusion are missing; the replay-class list, recovery refs and session recipe are unsourced or over-scoped.
 
 ## 6. `/search` conflict resolution
 
