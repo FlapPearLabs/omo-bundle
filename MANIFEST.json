@@ -4,7 +4,7 @@
   "bundle": "omo-bundle",
   "version": "0.1.0",
   "description": "Portable OmO Native engineering-experience bundle",
-  "created_at": "2026-12-09T06:40:18.492Z",
+  "created_at": "2026-12-09T07:06:39.143Z",
   "runtime": {
     "desktop": "omo 5.1.84 / senpi 2026.11.23",
     "standalone": "omo 5.1.58 / senpi 2026.11.2-1"
@@ -19,7 +19,7 @@
     {
       "path": "CHANGELOG.md",
       "kind": "doc",
-      "sha256": "5e37d402899a60ed692a6572c7ec3d62f2d2e38575edf78abfd40a0e42064f7c"
+      "sha256": "82fab85670205379d536817a6b950982923c054102b9fc24434a6e11e5604d2c"
     },
     {
       "path": "config/omo.snippet.jsonc",
@@ -36,12 +36,17 @@
     {
       "path": "evidence/ACCEPTANCE-REPORT.md",
       "kind": "evidence",
-      "sha256": "29a85f3a8f216df82d0c41e363a6b31ecd04e1bdce94f5cc95aa50215865259b"
+      "sha256": "1de00dbdb2df48e0b8081a76f45fd23097ec1eab26a1b9b26ab44df0d37189a3"
     },
     {
       "path": "evidence/CONFLICT-RESOLUTION.md",
       "kind": "evidence",
       "sha256": "61917f379cf8f6df732b8029f51cdd15c65ccff4d679c84c913f1859f3b63936"
+    },
+    {
+      "path": "evidence/DESIGN-REVIEW-RESOLUTION.md",
+      "kind": "evidence",
+      "sha256": "da6597349006599b2af3fb62315a4290941cce7c2c667d93936d40565c8bf402"
     },
     {
       "path": "evidence/DESIGN-REVIEW.md",
@@ -51,7 +56,7 @@
     {
       "path": "evidence/LESSON-REGISTRY.md",
       "kind": "evidence",
-      "sha256": "8a532b0be0de79280573cda143d362141c900d3a0c5e3162712454b853673eac"
+      "sha256": "bf02363b39eb01dfd2dd259056e61b520eeab805bf206ac1cd622a71005c6294"
     },
     {
       "path": "evidence/MATRIX-REVIEW.md",
@@ -258,7 +263,7 @@
     {
       "path": "README.md",
       "kind": "doc",
-      "sha256": "cf89f8f71b4a5c03cee6560de61bce7b096bff429c6b30f8460fb6e138d39558"
+      "sha256": "74f668d0644a8abe59f11d15794419ec261cbd905e1fc75d6395bb043d638188"
     },
     {
       "path": "research/MATRIX-REVIEW-RESOLUTION.md",
