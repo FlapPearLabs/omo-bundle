@@ -3,30 +3,47 @@
 - Date (UTC): 2026-12-09
 - Bundle: `/Users/songshiyao/projects/omo-bundle-wt/omo-bundle`
 - Branch: `feat/omo-bundle-v0.1.0`
-- Acceptance content HEAD: `58d649315b27b4bbcdca008c71cbc70d327c6c22`
+- Prior gate HEAD: `58d649315b27b4bbcdca008c71cbc70d327c6c22`
+- Final closure HEAD: `eb29ddf8c06c413d9ae5f73aaa0efbc8a6ae9937`
 - Report revision: this commit (the report is a documentation artifact, not part of the accepted content)
 - Runtime: `omo 5.1.84 (engine: senpi 2026.11.23) [account-adopt=omo-account-v1]`
 - Model used for native probes: `magpie/auto/gpt-6.2-sol` through the local test proxy
 - Scratch root: `/tmp/omo-bundle-final-acceptance-58d6493/`
 - Post-acceptance review: `evidence/DESIGN-REVIEW-RESOLUTION.md` at `2906407` returned `APPROVE` with residuals. It is not part of the `58d6493` content tree.
 
-This is the final 17-point gate at `58d6493`. Every changed item was re-checked against the committed
-tree. Commands that could write used a temporary `HOME`, a temporary project, or an isolated
-`OMO_MEMORY_HOME`. No bundle content was edited by this run. The only bundle file written is this
-report.
+This report records the 17-point gate at `58d6493` and the final closure at `eb29ddf`. Every
+changed item was re-checked against the committed tree. Commands that could write used a temporary
+`HOME`, a temporary project, or an isolated `OMO_MEMORY_HOME`. No bundle content was edited by this
+run. The only bundle file written is this report.
 
-## Summary
+## Final closure at `eb29ddf`
+
+Final verdict: **READY**.
+
+| Closure check | Result |
+| --- | --- |
+| Item 2 carrier closure | PASS. 79 lessons, 79 unique IDs, 73 active; carriers AGENTS 6 / rules 3 / skill 8 / memory 26 / agreement 15 / hook 3 / none 12; `missing_carrier_note=[]`; the eight flagged entries are corrected; no unsupported carrier remains. |
+| B3 manifest inventory | PASS. `MANIFEST.json` lists 107 files and 41 install entries; 0 missing planned files or directories; 107/107 file SHA256 values match the `eb29ddf` tree; the only tree file outside the inventory is `MANIFEST.json` itself. |
+| Installable content hash | PASS. `AGENTS.md`, `rules/`, `skills/`, `workflows/`, `preferences/`, `config/` and `memory/memory-seed/` are byte-identical between `58d6493` and `eb29ddf`. |
+| Prior PASS items 3-17 | Carried by exact hash. The installable content did not change, so the `58d6493` native load, config, scenario, install, governance and secret results still apply. |
+| Final static checks | PASS. `check-structure` 2 pass / 0 warn / 0 error; `check-links` 88 Markdown files / 0 broken; `check-secrets` 108 text files / 0 findings; `check-tokens` 1483; `check-json` 1/1; `check-jsonc` 1/1. |
+
+The `58d6493` summary and matrix below are the prior gate. The closure above supersedes item 2 and
+B3. The report's own commit will change its SHA256; the final manifest is regenerated once after
+the report, so the report file is intentionally outside the B3 comparison below.
+
+## Prior gate summary at `58d6493`
 
 | PASS | FAIL | UNVERIFIED |
 | ---: | ---: | ---: |
 | 16 | 1 | 0 |
 
-Final verdict: **NOT-READY**.
+Prior gate verdict: **NOT-READY**. The final closure at `eb29ddf` is READY.
 
-The 17-item FAIL is item 2: the registry counts and locators are correct, and the 9 `none`
-entries are explicit, but the carrier audit still contains false or unsupported carrier claims.
-The additional B3 manifest check also fails: `MANIFEST.json` has two stale documentation SHA256
-values at the acceptance HEAD.
+Historical at `58d6493`: the 17-item FAIL was item 2. The registry counts and locators were
+correct, and the 9 `none` entries were explicit, but the carrier audit still contained false or
+unsupported carrier claims. The additional B3 manifest check also failed: `MANIFEST.json` had two
+stale documentation SHA256 values at that HEAD. Both are closed at `37e6a95` and `eb29ddf`.
 
 `READY` is not allowed while item 2 or B3 remains unresolved.
 
@@ -35,7 +52,7 @@ values at the acceptance HEAD.
 | # | Requirement | Method | Evidence | Verdict | Notes |
 | ---: | --- | --- | --- | --- | --- |
 | 1 | Seven sessions read in full, or explicit unreadable gaps | Re-ran the coverage manifest check, re-hashed the seven source JSONL files, and checked the registry locator index | `evidence/SESSION-COVERAGE.md`; `artifacts/coverage.out`; `artifacts/registry-locators.out` | PASS | 7/7 readable, 0 unknown record types, 0 unparsed lines, source SHA256 unchanged. The registry has 0 role mismatches in 127 message-level records. |
-| 2 | Every lesson has a source | Ran the registry validator and independent carrier and locator checks at `70dc5b2`; read the committed carrier summary | `artifacts/registry-validate.out`; `artifacts/registry-carriers.out`; `artifacts/registry-locators.out` | FAIL | 79 lessons, 79 unique IDs, 73 active, A12/B24/C19/D15/E3/F5/G1; carriers AGENTS 6 / rules 3 / skill 7 / memory 30 / agreement 15 / hook 3 / none 9. The 9 `none` entries are explicit. But 8 active memory carriers have no `carrier_note`, and four of them have no matching shipped source. `L-EVIDENCE-INTEGRITY-01` is `none` even though its rule is in a shipped skill reference. |
+| 2 | Every lesson has a source | Ran the registry validator and independent carrier and locator checks at `70dc5b2`, then re-ran the validator at `37e6a95`/`eb29ddf` | `artifacts/registry-validate.out`; `artifacts/registry-validate-closure.out`; `artifacts/registry-eight-closure.out` | PASS | FAIL at `58d6493`. Closed at `37e6a95`: 79 lessons, 79 unique IDs, 73 active, carriers AGENTS 6 / rules 3 / skill 8 / memory 26 / agreement 15 / hook 3 / none 12; `missing_carrier_note=[]`. `L-EVIDENCE-INTEGRITY-01` is `skill`; the four unsupported claims are `none` with the v0.2.0 note; the four seed-backed entries have exact path/line notes. |
 | 3 | AGENTS.md loads | Installed the final bundle into an isolated project and ran a fresh native session with a context capture | `artifacts/ctx-final.json`; `artifacts/model-load.out` | PASS | `contextFiles` contains only the project `AGENTS.md`; the section 2 heading and business-loop marker are present; `userInstructionsHeading` is false; the model answered `## 2. 业务价值优先`. |
 | 4 | Skills are recognized | Read the composed prompt and the project skill roots from the same native load | `artifacts/ctx-final.json`; `artifacts/ctx-final.json.prompt.txt` | PASS | All six skills appear with name, description and `r0` path; the model listed all six. |
 | 5 | Rules load | Installed the final rules into a fresh project and ran the rules-load recipe at `58d6493` | `artifacts/ctx-final.json`; `artifacts/ctx-final.json.prompt.txt`; `tests/smoke/rules-load-evidence.md` | PASS | The native probe exits 0. The composed prompt contains all 24 IDs: ENG-001..007, QUAL-001..010 and GIT-001..007. `QUAL-008`, `QUAL-009`, `QUAL-010` and `GIT-007` are present, as are the three original markers. `/rules paths` lists the three rule files plus `AGENTS.md`. |
@@ -52,9 +69,11 @@ values at the acceptance HEAD.
 | 16 | No modification of agent-engineering-governance | Compared protected hashes before and after; checked governance repo HEAD and recent writes | `artifacts/governance-before.sha256`; `artifacts/governance-after.sha256`; governance `git status` | PASS | Hashes unchanged. Governance HEAD stays `6ebde952...`. No governance file was written. |
 | 17 | No credentials, tokens or private data leaked | Ran `check-secrets` on the bundle and evidence; ran a manual pattern scan; checked for raw JSONL | `logs/check-secrets.out`; manual grep | PASS | 107 text files scanned, 0 findings; 24 evidence files scanned, 0 findings. No AWS key, GitHub token, private key, bearer token or credential assignment. No raw session JSONL. |
 
-## Item 2 carrier finding
+## Item 2 carrier finding (historical at `58d6493`)
 
-The counts and locators are correct, but the carrier audit has residual false or unsupported claims:
+The following finding was fixed at `37e6a95`. It is kept as the prior-gate record:
+
+The counts and locators were correct, but the carrier audit had residual false or unsupported claims:
 
 - `L-EVIDENCE-INTEGRITY-01` at `evidence/LESSON-REGISTRY.md:272-273` declares
   `native_carrier: none`, but its rule is present in the shipped skill reference
@@ -231,9 +250,12 @@ hashes, not for the install plan.
 | Install receipt and rollback receipt | PASS: install receipt, uninstall report, round-trip rollback reports | `logs/install.out`, `logs/roundtrip2.out` |
 | Final GitHub PR is OPEN | UNVERIFIED: `gh pr list -R FlapPearLabs/omo-bundle` returned `[]` | `gh pr list` |
 | Packaged ZIP SHA256 | UNVERIFIED: no candidate ZIP or tag exists | workspace search |
-| Design review resolution | APPROVE at `2906407` with residuals: carrier corrections, manifest regeneration, projection, Owner approval | `evidence/DESIGN-REVIEW-RESOLUTION.md` |
+| Design review resolution | APPROVE at `2906407`. The carrier corrections and manifest regeneration are closed at `37e6a95`/`eb29ddf`; projection and Owner approval remain open | `evidence/DESIGN-REVIEW-RESOLUTION.md` |
 
-## Blockers and minimum fix list
+## Prior blockers and closure
+
+Both blockers below were closed at `37e6a95` (carriers) and `eb29ddf` (manifest). The list is kept
+as the prior fix record.
 
 1. Correct the registry carrier claims. Set `L-EVIDENCE-INTEGRITY-01` to `native_carrier: skill`
    with `skills/engineering-delivery/references/scale-and-evidence.md:80,95-96`. For
@@ -246,14 +268,92 @@ hashes, not for the install plan.
 3. Re-run the final acceptance at the new SHA after these two fixes. The 15 other items and the
    41-entry install contract are already verified.
 
+## Final closure evidence at `eb29ddf`
+
+Registry validator:
+
+```text
+records=79
+unique_ids=79
+duplicates=[]
+active=73
+statuses={"active"=>73, "obsolete"=>5, "deferred"=>1}
+carriers={"skill"=>8, "agreement"=>15, "memory"=>26, "AGENTS"=>6, "none"=>12, "hook"=>3, "rules"=>3}
+missing_carrier_note=[]
+```
+
+The eight corrected entries:
+
+```text
+L-EVIDENCE-INTEGRITY-01  carrier=skill   note=skills/engineering-delivery/references/scale-and-evidence.md:80,95-96
+L-OBSERVE-MODE-01        carrier=none    note=No shipped carrier; registry-only evidence; deferred to v0.2.0
+L-OBSERVE-ONLY-01        carrier=none    note=No shipped carrier; registry-only evidence; deferred to v0.2.0
+L-PRESERVE-EVIDENCE-01   carrier=none    note=No shipped carrier; registry-only evidence; deferred to v0.2.0
+L-MONOTONIC-ID-01        carrier=none    note=No shipped carrier; registry-only evidence; deferred to v0.2.0
+L-EFFECTIVE-ROUTING-01   carrier=memory  note=memory/memory-seed/notes/engineering/context-and-orchestration.md line 37
+L-REAL-PLATFORM-01       carrier=memory  note=memory/memory-seed/notes/engineering/platform-validation.md line 20
+L-ONE-QUESTION-01        carrier=memory  note=memory/memory-seed/notes/engineering/context-and-orchestration.md line 31
+L-PUSH-RECOVERY-01       carrier=memory  note=memory/memory-seed/notes/engineering/git-and-recovery.md line 26
+```
+
+Each memory note line was read and contains its lesson ID. The skill reference lines were read and
+support `L-EVIDENCE-INTEGRITY-01`.
+
+Manifest check at `eb29ddf`:
+
+```text
+manifest_files=107
+tree_files=108
+install_entries=41
+content_complete=true
+missing_planned_files=[]
+missing_planned_dirs=[]
+missing_from_manifest=["MANIFEST.json"]
+manifest_not_in_tree=[]
+sha256_mismatch=[]
+```
+
+`MANIFEST.json` is the only tree file outside the inventory, which is expected. `check-structure`
+prints `2 pass, 0 warn, 0 error` and `41 file(s)`.
+
+Installable content hash comparison:
+
+```text
+MATCH AGENTS.md
+MATCH rules
+MATCH skills
+MATCH workflows
+MATCH preferences
+MATCH config
+MATCH memory/memory-seed
+```
+
+`git diff --name-status 58d6493..eb29ddf` over those paths is empty. The prior PASses for items 3
+through 17 therefore carry by exact hash. The only changes between `58d6493` and `eb29ddf` are the
+registry, the manifest, the design review resolution and this report.
+
+Final static checks at `eb29ddf`:
+
+```text
+check-links: 88 Markdown file(s), 0 broken link(s)
+check-secrets: 108 text file(s) scanned, 0 finding(s)
+check-tokens: AGENTS.md token estimate 1483 (budget 1000..2000)
+check-json: 1/1 JSON files parsed
+check-jsonc: 1/1 JSONC files parsed
+```
+
+Final verdict: **READY**.
+
 ## Residual risks
 
-1. Carrier risk: an active lesson can point to a carrier that does not contain it, or point to
-   `none` while a shipped skill holds the rule. A consumer may trust the wrong source.
-2. Inventory risk: the manifest has stale documentation hashes and does not inventory later
-   evidence files. A packaging step that trusts the manifest can ship stale hashes.
-3. Verification limits: memory projection and recall, hook runtime, the blind scenario gate, the
-   final PR and the packaged ZIP remain UNVERIFIED. The rules and preferences layer is
+1. Carrier risk is closed for v0.1.0: the validator reports no missing carrier note, the nine
+   `none` entries are explicit deferrals, and the eight flagged entries are corrected. The
+   registry relies on exact file and line notes, so a future note edit must re-run the validator.
+2. Inventory risk is closed at `eb29ddf`: 107/107 files match. The report's own commit will change
+   one hash, and the final manifest must be regenerated once after the report. That is expected
+   and is not a B3 failure.
+3. Verification limits remain: memory projection and recall, hook runtime, the blind scenario
+   gate, the final PR and the packaged ZIP are UNVERIFIED. The rules and preferences layer is
    provisional pending Owner exact-text approval.
 
 ## Limits
@@ -261,5 +361,6 @@ hashes, not for the install plan.
 - The final native probes used the local magpie test proxy, not a production model profile.
 - The project install was trusted with `defaultProjectTrust: always` in the isolated agent dir.
 - The scenario re-answers are content conformance, not the blind fresh-context gate.
-- The B3 comparison is against the `58d6493` tree. The post-acceptance design review resolution
-  at `2906407` is a documentation artifact outside that content tree.
+- The B3 comparison is against the `eb29ddf` tree, before this report edit. The report commit
+  changes only this file; the final manifest is regenerated once after the report, as the caller
+  specified.
