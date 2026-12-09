@@ -33,7 +33,7 @@ Sources read in full:
       strength: E1_DIRECT | E2_REPEATED | E3_INFERRED
   counter_evidence: <opposite evidence or "none found">
   native_carrier: AGENTS | rules | skill | memory | agreement | hook
-  carrier_note: <only when the matrix marks the carrier unverified or when the carrier is project memory>
+  carrier_note: <skill name or skill-category, or the matrix caveat for an unverified carrier, or "project memory only">
   review_disposition: confirmed | corrected | downgraded | dropped
   review_note: <round and resolution detail>
   status: active | deferred | obsolete
@@ -79,6 +79,8 @@ Carrier caution from the matrix:
 - `/agreements` isolated commit is verified (`57be98e`), but the durable identity commit path is `UNVERIFIED` (matrix U05). Agreement-carried lessons also stay in `AGENTS` or `rules`.
 - Native memory is verified for the local identity, but `memory.auto_identity` defaults to `path`, so worktrees get separate identities. Memory-carried lessons must name the identity root instead of assuming one shared store.
 
+All 25 `skill` entries now carry a `carrier_note`. Eleven name the bundle skill that owns the rule: `native-platform-validation`, `review-repair-acceptance`, `engineering-delivery`, `parallel-implementation` or `release-and-recovery`. Fourteen say `skill-category` because no single bundle skill owns the rule. Matrix N55 still applies: the six skills exist in the worktree but were not exercised in these sessions.
+
 ## 3. Replay-scenario coverage
 
 The eight replay classes come from the matrix's proposed list. Each class needs at least one registry entry that states the wrong move and the correct moderate move.
@@ -121,8 +123,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: A pure library change with no user surface does not need a CLI check. The rule is about delivered behavior, not about every internal function.
   native_carrier: skill
+  carrier_note: "Named skill: native-platform-validation. N55: the six bundle skills exist in the worktree but were not exercised in these sessions."
   review_disposition: corrected
-  review_note: "Round 1 moved L-253a6-01/03-style assistant anchors to tool results. Round 2 moved L-24b91-01 from #659 to #704 and kept E1. L-24ae2-13 was folded in as the production-build case."
+  review_note: "Round 1 moved L-253a6-01/03-style assistant anchors to tool results. Round 2 moved L-24b91-01 from #659 to #704 and kept E1. L-24ae2-13 was folded in as the production-build case. Synthesis review: carrier named."
   status: active
 
 - id: L-REVIEW-SHA-01
@@ -182,12 +185,13 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       message_index: 1483
       timestamp: 2026-12-06T16:25:45.136Z
       role: toolResult
-      quote: "NEW rule rejects: 101"
+      quote: "(NEW rule rejects): 101"
       strength: E1_DIRECT
   counter_evidence: A test can be generated as long as its oracle is independent. The issue is the oracle and reachability, not the fixture mechanism.
   native_carrier: skill
+  carrier_note: "Named skill: review-repair-acceptance. Rule 5 requires a test that can fail and a mutate-or-revert check. N55: the six bundle skills were not exercised in these sessions."
   review_disposition: corrected
-  review_note: Round 1 fixed L-24ae2-02 primary locator. Round 2 fixed L-250fe-04, L-25650-01 and L-250fe-12-style anchors. L-25081-18 was folded in as the idempotence caveat.
+  review_note: "Round 1 fixed L-24ae2-02 primary locator. Round 2 fixed L-250fe-04, L-25650-01 and L-250fe-12-style anchors. L-25081-18 was folded in as the idempotence caveat. Synthesis review: #1483 quote corrected to the full parenthesized token; carrier named."
   status: active
 
 - id: L-MERGE-GATE-01
@@ -213,13 +217,19 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
     - session: 01a253a6-b64d-7000-ba20-069b4344f1e7
       message_index: 891
       timestamp: 2026-12-08T07:13:57.379Z
-      role: toolResult
+      role: custom
       quote: "fixture passed=810 failed=7"
+      strength: E1_DIRECT
+    - session: 01a250fe-2416-7000-83b4-43bbaffe12aa
+      message_index: 2773
+      timestamp: 2026-12-08T01:32:45.138Z
+      role: toolResult
+      quote: "struct RoundCmd"
       strength: E1_DIRECT
   counter_evidence: A docs-only merge can skip the product suite, but still needs a clean tree and a docs check.
   native_carrier: rules
   review_disposition: corrected
-  review_note: "Round 2 moved L-250fe-01 from #2034 to #2033 and L-250fe-02 to #2773. L-24ae2-05 was demoted from A to B for the partial-merge trigger; its full-merge part folded here. L-253a6-06 folded in as the dual-channel case."
+  review_note: "Round 2 moved L-250fe-01 from #2034 to #2033 and L-250fe-02 to #2773. L-24ae2-05 was demoted from A to B for the partial-merge trigger; its full-merge part folded here. L-253a6-06 folded in as the dual-channel case. Synthesis review: #891 role corrected to custom and #2773 added to the evidence block."
   status: active
 
 - id: L-EVIDENCE-INTEGRITY-01
@@ -239,7 +249,7 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
     - session: 01a253a6-b64d-7000-ba20-069b4344f1e7
       message_index: 238
       timestamp: 2026-12-08T06:31:59.058Z
-      role: toolResult
+      role: custom
       quote: "could not compile"
       strength: E1_DIRECT
     - session: 01a250fe-2416-7000-83b4-43bbaffe12aa
@@ -248,10 +258,16 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       role: toolResult
       quote: "误把已门控路径纳入的文本扫描"
       strength: E1_DIRECT
+    - session: 01a24ae2-fab1-7000-b023-0feea5c83a8f
+      message_index: 4021
+      timestamp: 2026-12-07T01:41:53.409Z
+      role: toolResult
+      quote: "CREATE TABLE"
+      strength: E1_DIRECT
   counter_evidence: A declared sample is acceptable when the full input cannot be read. The label must say sample, not absence.
   native_carrier: rules
   review_disposition: corrected
-  review_note: "Round 1 fixed L-24ae2-09 by adding #4021. Round 1 fixed L-25081-02 by moving it to #1043. Round 2 fixed L-250fe-06 by moving it to #3753. L-253a6-05 folded in as the exit-code case."
+  review_note: "Round 1 fixed L-24ae2-09 by adding #4021. Round 1 fixed L-25081-02 by moving it to #1043. Round 2 fixed L-250fe-06 by moving it to #3753. L-253a6-05 folded in as the exit-code case. Synthesis review: #4021 is now in the evidence block and #238 role corrected to custom."
   status: active
 
 - id: L-GATES-FIXED-01
@@ -410,8 +426,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: A pure compile check is useful for syntax. It is not evidence that the platform path runs correctly.
   native_carrier: skill
+  carrier_note: "Named skill: native-platform-validation. N55: the six bundle skills exist in the worktree but were not exercised in these sessions."
   review_disposition: corrected
-  review_note: "Round 1 moved L-25650-02 from assistant #247 to the Windows probe #249. Round 2 moved L-250fe-05 to #4070 and L-250fe-13 to #4720. L-250fe-26 folded in as the Windows API fact set."
+  review_note: "Round 1 moved L-25650-02 from assistant #247 to the Windows probe #249. Round 2 moved L-250fe-05 to #4070 and L-250fe-13 to #4720. L-250fe-26 folded in as the Windows API fact set. Synthesis review: carrier named."
   status: active
 
 - id: L-CURRENT-STATE-01
@@ -494,15 +511,15 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
   aliases: [L-24ae2-11]
   evidence:
     - session: 01a24ae2-fab1-7000-b023-0feea5c83a8f
-      message_index: 2338
-      timestamp: 2026-12-06T19:41:20.530Z
-      role: toolResult
-      quote: "一次探测有两次 HTTP"
+      message_index: 2331
+      timestamp: 2026-12-06T19:40:49.089Z
+      role: custom
+      quote: "一次探测有两次 HTTP 调用"
       strength: E2_REPEATED
   counter_evidence: If the probe is a process flag and one call handles one endpoint, a shared pipeline can be safe. That invariant must be tested before relying on it.
   native_carrier: rules
-  review_disposition: confirmed
-  review_note: The report already labels this B_CONDITIONAL with E2. No review finding touched it.
+  review_disposition: corrected
+  review_note: "The report already labels this B_CONDITIONAL with E2. No round-1 or round-2 review touched it. Synthesis review: #2338 changed to #2331, role corrected to custom, and the quote completed to \"一次探测有两次 HTTP 调用\"."
   status: active
 
 - id: L-SCRIPTED-MERGE-01
@@ -516,13 +533,14 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
     - session: 01a24ae2-fab1-7000-b023-0feea5c83a8f
       message_index: 2641
       timestamp: 2026-12-06T20:32:54.019Z
-      role: toolResult
+      role: assistant
       quote: "脚本解冲突后必须编译验证"
       strength: E2_REPEATED
   counter_evidence: A pure text merge with no code semantics can skip the full test suite. It still needs a diff check.
   native_carrier: skill
+  carrier_note: "skill-category: no single bundle skill names scripted conflict resolution; N55 says the six skills were not exercised in these sessions."
   review_disposition: confirmed
-  review_note: No review finding. Kept at B_CONDITIONAL.
+  review_note: "No review finding. Kept at B_CONDITIONAL. Synthesis review: role corrected to assistant; carrier marked as skill-category."
   status: active
 
 - id: L-REVIEW-OPS-01
@@ -547,8 +565,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E2_REPEATED
   counter_evidence: A security review of a large diff may need more than 15 minutes. Split it by attack surface instead of removing the time box.
   native_carrier: skill
+  carrier_note: "skill-category: the time-box and non-empty-verdict rule spans review-repair-acceptance and parallel-implementation; N55 says the six skills were not exercised in these sessions."
   review_disposition: downgraded
-  review_note: Round 1 downgraded L-253a6-09 to B_CONDITIONAL/E3 because its source was an assistant summary. The synthesis merged it with the stronger L-25650-12 tool result and kept the class at B.
+  review_note: "Round 1 downgraded L-253a6-09 to B_CONDITIONAL/E3 because its source was an assistant summary. The synthesis merged it with the stronger L-25650-12 tool result and kept the class at B. Synthesis review: carrier marked as skill-category."
   status: active
 
 - id: L-LANE-BUDGET-01
@@ -626,8 +645,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: If only system-level totals matter, process-level empty columns do not change the conclusion. Say so explicitly.
   native_carrier: skill
+  carrier_note: "skill-category: no bundle skill owns sampling-period design; N55 says the six skills were not exercised in these sessions."
   review_disposition: downgraded
-  review_note: "Round 1 downgraded L-25081-10 to B/E3 and added the raw sample #1266. No further change."
+  review_note: "Round 1 downgraded L-25081-10 to B/E3 and added the raw sample #1266. No further change. Synthesis review: carrier marked as skill-category."
   status: active
 
 - id: L-OBSERVE-MODE-01
@@ -666,8 +686,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: Some systems have no errors[] and only expose status. Then label the conclusion as based on the outer status.
   native_carrier: skill
+  carrier_note: "skill-category: no bundle skill owns structured-error field priority; N55 says the six skills were not exercised in these sessions."
   review_disposition: corrected
-  review_note: "Round 1 moved the primary locator from assistant #1046 to the parsed output #1043."
+  review_note: "Round 1 moved the primary locator from assistant #1046 to the parsed output #1043. Synthesis review: carrier marked as skill-category."
   status: active
 
 - id: L-MEASUREMENT-01
@@ -696,10 +717,16 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       role: user
       quote: "产品自身 runway 不得直接使用整个磁盘卷的增长率"
       strength: E1_DIRECT
+    - session: 01a25081-1323-7000-b278-e10b4c70febf
+      message_index: 1319
+      timestamp: 2026-12-08T03:01:51.313Z
+      role: toolResult
+      quote: "0.024 GB/day"
+      strength: E1_DIRECT
   counter_evidence: A whole-volume capacity warning is still useful for operations. The error is using it as the product's own runway.
   native_carrier: rules
   review_disposition: corrected
-  review_note: Round 1 fixed L-25081-03 and L-25081-04 locators and L-25081-13. L-25081-17 stayed E3 and was folded in as the independent-check step. L-253a6-10 folded in as the domain rule.
+  review_note: "Round 1 fixed L-25081-03 and L-25081-04 locators and L-25081-13. L-25081-17 stayed E3 and was folded in as the independent-check step. L-253a6-10 folded in as the domain rule. Synthesis review: #1319 added as the measured runway example."
   status: active
 
 - id: L-REAL-PARAM-01
@@ -724,8 +751,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E2_REPEATED
   counter_evidence: A small stable payload may need one round. The rule triggers on variable large responses and external latency.
   native_carrier: skill
+  carrier_note: "skill-category: no bundle skill owns real-platform budget measurement; N55 says the six skills were not exercised in these sessions."
   review_disposition: corrected
-  review_note: "Round 2 moved L-24b91-09 from #2371 to #2407 and simplified the L-24b91-08 quote. L-25081-19 stays E3 and was folded in as the repeat-success rule."
+  review_note: "Round 2 moved L-24b91-09 from #2371 to #2407 and simplified the L-24b91-08 quote. L-25081-19 stays E3 and was folded in as the repeat-success rule. Synthesis review: carrier marked as skill-category."
   status: active
 
 - id: L-FIXTURE-SHAPE-01
@@ -750,8 +778,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: An internal protocol with a stable version can use a generated fixture. It still needs a shape contract.
   native_carrier: skill
+  carrier_note: "skill-category: native-platform-validation covers the fixture boundary but not payload shape; N55 says the six skills were not exercised in these sessions."
   review_disposition: corrected
-  review_note: "Round 1 moved L-25081-05 from assistant #928 to the source grep #921. L-253a6-07 folded in as the optional-field case."
+  review_note: "Round 1 moved L-25081-05 from assistant #928 to the source grep #921. L-253a6-07 folded in as the optional-field case. Synthesis review: carrier marked as skill-category."
   status: active
 
 - id: L-PLATFORM-CONST-01
@@ -770,8 +799,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: Logic constants that are not platform-dependent do not need cfg tests.
   native_carrier: skill
+  carrier_note: "Named skill: native-platform-validation. N55: the six bundle skills exist in the worktree but were not exercised in these sessions."
   review_disposition: confirmed
-  review_note: No review finding touched this lesson. It stays B/E1.
+  review_note: "No review finding touched this lesson. It stays B/E1. Synthesis review: carrier named."
   status: active
 
 - id: L-MODEL-CAPABILITY-01
@@ -791,13 +821,14 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
     - session: 01a253a6-b64d-7000-ba20-069b4344f1e7
       message_index: 109
       timestamp: 2026-12-08T03:32:09.878Z
-      role: toolResult
+      role: custom
       quote: "duration:3.52s tools:0"
       strength: E1_DIRECT
   counter_evidence: A local deterministic tool does not need a model smoke. A real output can still be a quota-limited success; record the window.
   native_carrier: skill
+  carrier_note: "skill-category: no bundle skill owns model-capability probing; N55 says the six skills were not exercised in these sessions."
   review_disposition: corrected
-  review_note: "Round 2 moved L-250fe-10 from assistant #91 to #89. Round 1 fixed L-253a6-11. The synthesis folded the availability-probe lesson into this one."
+  review_note: "Round 2 moved L-250fe-10 from assistant #91 to #89. Round 1 fixed L-253a6-11. The synthesis folded the availability-probe lesson into this one. Synthesis review: #109 role corrected to custom; carrier marked as skill-category."
   status: active
 
 - id: L-BUILD-CACHE-01
@@ -808,23 +839,23 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
   rule_or_guidance: Use one fixed CARGO_TARGET_DIR for the default channel and one for the fixture channel. Do not create a new target per ticket. Run tests in one channel serially. If a shared-cache run fails, re-run the same worktree in an isolated target before calling it a code defect. A shared cache also needs a space budget.
   aliases: [L-250fe-09, L-24b91-22, L-25650-03]
   evidence:
-    - session: 01a25650-994d-7000-a122-0343ae6b0604
-      message_index: 570
-      timestamp: 2026-12-08T17:19:05.824Z
-      role: toolResult
-      quote: "旧 `livescreen` 库污染"
-      strength: E1_DIRECT
     - session: 01a250fe-2416-7000-83b4-43bbaffe12aa
       message_index: 1371
       timestamp: 2026-12-07T19:03:17.981Z
       role: toolResult
       quote: "122 failed"
       strength: E1_DIRECT
+    - session: 01a25650-994d-7000-a122-0343ae6b0604
+      message_index: 570
+      timestamp: 2026-12-08T17:19:05.824Z
+      role: assistant
+      quote: "旧 `livescreen` 库污染"
+      strength: E3_INFERRED
   counter_evidence: A single-channel project needs only one directory. A shared cache is acceptable for one feature set.
   native_carrier: hook
   carrier_note: Hook runtime execution is UNVERIFIED (matrix U15); keep this rule in rules and AGENTS as well.
   review_disposition: corrected
-  review_note: Round 1 fixed L-24b91-22. Round 2 fixed L-250fe-09. L-25650-03 folded in as the false-red acceptance case. The enforcement hook is proposed, not exercised.
+  review_note: "Round 1 fixed L-24b91-22. Round 2 fixed L-250fe-09. L-25650-03 folded in as the false-red acceptance case. The enforcement hook is proposed, not exercised. Synthesis review: #1371 is now the primary E1 and assistant #570 is E3."
   status: active
 
 - id: L-CI-ENV-01
@@ -896,13 +927,14 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
     - session: 01a25650-994d-7000-a122-0343ae6b0604
       message_index: 1018
       timestamp: 2026-12-08T18:14:03.003Z
-      role: toolResult
+      role: assistant
       quote: "SPEC 已核对"
-      strength: E1_DIRECT
+      strength: E3_INFERRED
   counter_evidence: If the ticket is the newer Owner decision, it can supersede the old contract. That requires a recorded Owner decision, not an implementer choice.
   native_carrier: skill
-  review_disposition: confirmed
-  review_note: No review finding. Kept at B/E1.
+  carrier_note: "Named skill: engineering-delivery. N55: the six bundle skills exist in the worktree but were not exercised in these sessions."
+  review_disposition: corrected
+  review_note: "No round-1 or round-2 finding. Synthesis review: the only locator is assistant text, so the evidence is downgraded to E3; no SPEC-check tool result exists in the entry. Carrier named."
   status: active
 
 - id: L-DATA-REPAIR-01
@@ -927,8 +959,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: A repair with no replayable evidence can only re-collect or stay unfixed. It must not invent a backfill.
   native_carrier: skill
+  carrier_note: "skill-category: no bundle skill owns data-repair procedure; N55 says the six skills were not exercised in these sessions."
   review_disposition: corrected
-  review_note: "Round 1 fixed L-253a6-04 to the review verdict #714. L-253a6-13 and L-253a6-22 had no review finding and were merged in."
+  review_note: "Round 1 fixed L-253a6-04 to the review verdict #714. L-253a6-13 and L-253a6-22 had no review finding and were merged in. Synthesis review: carrier marked as skill-category."
   status: active
 
 - id: L-REHEARSAL-01
@@ -947,8 +980,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: A single ticket does not need a rehearsal branch. A rehearsal without the unfinished tickets is not final proof.
   native_carrier: skill
+  carrier_note: "Named skill: parallel-implementation. Its when-to-use list names a merge rehearsal. N55: the six bundle skills were not exercised in these sessions."
   review_disposition: confirmed
-  review_note: No review finding. Kept at B/E1.
+  review_note: "No review finding. Kept at B/E1. Synthesis review: carrier named."
   status: active
 
 - id: L-EFFECTIVE-ROUTING-01
@@ -968,7 +1002,7 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
   counter_evidence: A one-off model substitution can be legitimate when the Owner approves it. It remains transient and must be recorded with its cost to review independence.
   native_carrier: memory
   review_disposition: confirmed
-  review_note: Added during synthesis from the matrix review and the reflection run 156 record. No session review covered it because it postdates the session reports. It is recorded in CONFLICT-RESOLUTION CR-23.
+  review_note: Added after the synthesis verification; reviewed in this repair (2026-12-09). It postdates the session reports, so no round-1 or round-2 session review covered it. This repair checked the file locator and quote in research/NATIVE-COMMAND-EXPERIMENTS.md sections 5.2-5.3, the B_CONDITIONAL class, the tool scope and the memory carrier in memory/memory-seed/notes/engineering/context-and-orchestration.md. It is recorded in CONFLICT-RESOLUTION CR-23.
   status: active
 
 - id: L-KIND-SEPARATION-01
@@ -1052,8 +1086,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E2_REPEATED
   counter_evidence: A delta review covers only the cited findings. A cross-cutting change still needs the full graph check.
   native_carrier: skill
+  carrier_note: "Named skill: review-repair-acceptance. Hard rule 1 covers delta review on a new SHA. N55: the six skills were not exercised in these sessions."
   review_disposition: confirmed
-  review_note: "Round 1 confirmed both locators (#729 and #1086)."
+  review_note: "Round 1 confirmed both locators (#729 and #1086). Synthesis review: carrier named."
   status: active
 
 - id: L-REVIEW-PROVENANCE-01
@@ -1156,11 +1191,17 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       role: user
       quote: "CONFIRMED-05"
       strength: E1_DIRECT
+    - session: 01a253a6-b64d-7000-ba20-069b4344f1e7
+      message_index: 671
+      timestamp: 2026-12-08T07:01:28.247Z
+      role: assistant
+      quote: "保留给 Owner 决定"
+      strength: E3_INFERRED
   counter_evidence: A one-line status request in a small task does not need a full table.
   native_carrier: agreement
   carrier_note: Agreement commit path on a durable identity is UNVERIFIED (matrix U05); keep the rule in AGENTS as well.
   review_disposition: corrected
-  review_note: "Round 1 rewrote L-253a6-23 as an explicit disposition and added #671. Round 2 confirmed L-250fe-28 and L-24b91-13. The synthesis merged the three near-duplicates."
+  review_note: "Round 1 rewrote L-253a6-23 as an explicit disposition and added #671. Round 2 confirmed L-250fe-28 and L-24b91-13. The synthesis merged the three near-duplicates. Synthesis review: #671 is now in the evidence block as an assistant E3 locator."
   status: active
 
 - id: L-NO-IDLE-01
@@ -1299,8 +1340,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: A report with one rate still needs its numerator and denominator written out.
   native_carrier: skill
+  carrier_note: "skill-category: no bundle skill owns success-rate denominator reporting; N55 says the six skills were not exercised in these sessions."
   review_disposition: confirmed
-  review_note: Round 1 confirmed the quote.
+  review_note: "Round 1 confirmed the quote. Synthesis review: carrier marked as skill-category."
   status: active
 
 - id: L-ARCHIVE-CLEANUP-01
@@ -1491,13 +1533,14 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
     - session: 01a24705-c544-7000-8d43-d2ef1ee1a6a7
       message_index: 321
       timestamp: 2026-12-05T17:10:44.517Z
-      role: toolResult
+      role: custom
       quote: "claim is false"
       strength: E2_REPEATED
   counter_evidence: A frozen contract document can serve as an interface without a HARD edge. The graph must not add edges it cannot justify.
   native_carrier: skill
+  carrier_note: "Named skill: engineering-delivery. Step 5 merges HARD, INTERFACE, FILE and ACCEPTANCE edges. N55: the six skills were not exercised in these sessions."
   review_disposition: corrected
-  review_note: Round 1 confirmed L-24705-07 and L-24705-08 and fixed the second locator. The three near-duplicates were merged.
+  review_note: "Round 1 confirmed L-24705-07 and L-24705-08 and fixed the second locator. The three near-duplicates were merged. Synthesis review: #321 role corrected to custom; carrier named."
   status: active
 
 - id: L-APPROVAL-STATE-01
@@ -1511,13 +1554,13 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
     - session: 01a24705-c544-7000-8d43-d2ef1ee1a6a7
       message_index: 318
       timestamp: 2026-12-05T17:09:04.973Z
-      role: toolResult
+      role: custom
       quote: "SPEC is not approved"
       strength: E1_DIRECT
   counter_evidence: If the frozen document can be edited and the Owner authorizes a revision, issue a new revision instead of an addendum.
   native_carrier: rules
-  review_disposition: confirmed
-  review_note: Round 1 confirmed the locator.
+  review_disposition: corrected
+  review_note: "Round 1 confirmed the locator. Synthesis review: #318 role corrected to custom."
   status: active
 
 - id: L-DERIVE-LEDGER-01
@@ -1536,8 +1579,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: If the platform provides no reliable plan or OS log, a minimal persistent opportunity record may be necessary. State the exception.
   native_carrier: skill
+  carrier_note: "skill-category: no bundle skill owns opportunity-ledger derivation; N55 says the six skills were not exercised in these sessions."
   review_disposition: corrected
-  review_note: L-24705-06 is the obsolete first design; it is preserved as L-OBSOLETE-OPPORTUNITY-LEDGER-01 and is not loaded. L-24705-05 stays active as the replacement rule.
+  review_note: "L-24705-06 is the obsolete first design; it is preserved as L-OBSOLETE-OPPORTUNITY-LEDGER-01 and is not loaded. L-24705-05 stays active as the replacement rule. Synthesis review: carrier marked as skill-category."
   status: active
 
 - id: L-ONE-MODEL-01
@@ -1562,8 +1606,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E2_REPEATED
   counter_evidence: A three-file one-off change does not need a generator.
   native_carrier: skill
+  carrier_note: "skill-category: no bundle skill owns document generation from one data model; N55 says the six skills were not exercised in these sessions."
   review_disposition: confirmed
-  review_note: Round 1 confirmed L-24705-16. L-24705-13 was merged in as the script-file case.
+  review_note: "Round 1 confirmed L-24705-16. L-24705-13 was merged in as the script-file case. Synthesis review: carrier marked as skill-category."
   status: active
 
 - id: L-WAIT-NOTIFY-01
@@ -1577,13 +1622,13 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
     - session: 01a24705-c544-7000-8d43-d2ef1ee1a6a7
       message_index: 472
       timestamp: 2026-12-05T17:21:11.846Z
-      role: toolResult
+      role: custom
       quote: "NEAR-IDENTICAL TOOL CALLS"
       strength: E2_REPEATED
     - session: 01a253a6-b64d-7000-ba20-069b4344f1e7
       message_index: 544
       timestamp: 2026-12-08T06:45:34.463Z
-      role: toolResult
+      role: custom
       quote: "IDENTICAL TOOL CALLS"
       strength: E2_REPEATED
     - session: 01a25650-994d-7000-a122-0343ae6b0604
@@ -1595,7 +1640,7 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
   counter_evidence: A tool without completion notifications needs bounded polling with a changed parameter or backoff.
   native_carrier: AGENTS
   review_disposition: corrected
-  review_note: Round 1 confirmed L-24705-11. L-253a6-12 and L-25650-19 were merged in. Round 2 moved L-250fe-12 but that is a different lesson.
+  review_note: "Round 1 confirmed L-24705-11. L-253a6-12 and L-25650-19 were merged in. Round 2 moved L-250fe-12 but that is a different lesson. Synthesis review: #472 and #544 roles corrected to custom."
   status: active
 
 - id: L-DELEGATE-PREFLIGHT-01
@@ -1614,8 +1659,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: A static reviewer can still find traceability defects. It cannot replace the only execution evidence.
   native_carrier: skill
+  carrier_note: "skill-category: no bundle skill owns delegate execution preflight; N55 says the six skills were not exercised in these sessions."
   review_disposition: confirmed
-  review_note: Round 1 confirmed the locator.
+  review_note: "Round 1 confirmed the locator. Synthesis review: carrier marked as skill-category."
   status: active
 
 - id: L-HOOK-BYPASS-01
@@ -1655,8 +1701,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: An intentionally separate recompute path can use different keys. It must have a named reader.
   native_carrier: skill
+  carrier_note: "skill-category: no bundle skill owns producer-consumer identity keys; N55 says the six skills were not exercised in these sessions."
   review_disposition: corrected
-  review_note: "Round 2 moved L-250fe-23 from assistant #3369 to the memory-save tool result #3434 and recorded the gate verdict #3063 F2 as the stronger source."
+  review_note: "Round 2 moved L-250fe-23 from assistant #3369 to the memory-save tool result #3434 and recorded the gate verdict #3063 F2 as the stronger source. Synthesis review: carrier marked as skill-category."
   status: active
 
 - id: L-TEST-COUNT-01
@@ -1675,8 +1722,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: A commit that explicitly deletes tests is different. The rule is for an unexplained count change.
   native_carrier: skill
+  carrier_note: "Named skill: review-repair-acceptance. Rule 5 governs test deletion and weakening; N55 says the six skills were not exercised in these sessions."
   review_disposition: corrected
-  review_note: "Round 2 moved L-250fe-24 from assistant #749 to the tool result #748."
+  review_note: "Round 2 moved L-250fe-24 from assistant #749 to the tool result #748. Synthesis review: carrier named."
   status: active
 
 - id: L-ONE-QUESTION-01
@@ -1690,13 +1738,13 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
     - session: 01a250fe-2416-7000-83b4-43bbaffe12aa
       message_index: 4559
       timestamp: 2026-12-08T09:38:52.162Z
-      role: toolResult
+      role: user
       quote: "是用户名"
       strength: E1_DIRECT
   counter_evidence: A batch cleanup needs a numbered list. The rule is about a single missing fact, not every message.
   native_carrier: memory
   review_disposition: corrected
-  review_note: No review finding. The locator was already direct. Kept as D.
+  review_note: "No review finding. The locator was already direct. Synthesis review: #4559 role corrected to user."
   status: active
 
 - id: L-WINDOWS-API-01
@@ -1715,8 +1763,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: Not every Win32 API takes a directory. These are specific API facts and may change across versions; verify on the target.
   native_carrier: skill
+  carrier_note: "Named skill: native-platform-validation. The platform-specific behavior table covers Windows path, process and error-code facts. N55: the six skills were not exercised in these sessions."
   review_disposition: corrected
-  review_note: "Round 2 moved L-250fe-26 from assistant #4842 to the tool result #4835."
+  review_note: "Round 2 moved L-250fe-26 from assistant #4842 to the tool result #4835. Synthesis review: carrier named."
   status: active
 
 - id: L-NAMED-SKILL-GATE-01
@@ -1735,8 +1784,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: The Owner can explicitly waive the gate. Quote that waiver. The skill is never above the Owner.
   native_carrier: skill
+  carrier_note: "Named skill: release-and-recovery. Steps 8-9 require a read-only inventory and explicit itemized authorization; N55 says the six skills were not exercised in these sessions."
   review_disposition: confirmed
-  review_note: No review finding. The session itself did not complete the gate; this is recorded as an open question in CONFLICT-RESOLUTION CR-29.
+  review_note: "No review finding. The session itself did not complete the gate; this is recorded as an open question in CONFLICT-RESOLUTION CR-29. Synthesis review: carrier named."
   status: active
 
 - id: L-DEFECT-TRIAGE-01
@@ -1755,8 +1805,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E3_INFERRED
   counter_evidence: Some failures have both product and environment causes. Split them instead of forcing one category.
   native_carrier: skill
+  carrier_note: "skill-category: no bundle skill owns product/tool/environment triage; N55 says the six skills were not exercised in these sessions."
   review_disposition: downgraded
-  review_note: Round 1 downgraded L-25081-25 to D_LESSON/E3. No further change.
+  review_note: "Round 1 downgraded L-25081-25 to D_LESSON/E3. No further change. Synthesis review: carrier marked as skill-category."
   status: active
 
 - id: L-PUSH-RECOVERY-01
@@ -1809,7 +1860,7 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
   scope: project
   trigger: Work touches LiveScreen V3 or V3.1 branches, tags, tickets or phase names.
   rule_or_guidance: Keep the branch names, tag names, ticket IDs, SHAs and phase labels in LiveScreen project memory only. Do not put them in a global AGENTS file or the portable seed. T08 remains a separate authorized milestone. Real field acceptance stays unverified until the Owner performs it.
-  aliases: [L-24705-17, L-24ae2-26, L-24b91-19, L-250fe-29, L-250fe-31]
+  aliases: [L-24705-17, L-24ae2-26, L-24b91-19, L-250fe-29]
   evidence:
     - session: 01a250fe-2416-7000-83b4-43bbaffe12aa
       message_index: 4947
@@ -1827,7 +1878,7 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
   native_carrier: memory
   carrier_note: Project memory only. Exclude from the portable seed, per matrix D section 5.4 item 4 and section 8.
   review_disposition: corrected
-  review_note: "Round 2 moved L-250fe-31 to #5088. The other project-status lessons were merged by meaning."
+  review_note: "Round 2 moved L-250fe-31 to #5088. Synthesis review: the L-250fe-31 alias now belongs to L-LIVESCREEN-OPEN-GAPS-01 (G), and its #5088 locator is in that entry. The other project-status lessons were merged by meaning."
   status: active
 
 - id: L-LIVESCREEN-DATA-01
@@ -1835,26 +1886,44 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
   class: E_PROJECT_ONLY
   scope: project
   trigger: Work touches LiveScreen sessions, history, capacity, runway or capability output.
-  rule_or_guidance: "Record the confirmed defects in the project record: started_at is silently dropped for all 79 rows, capacity stop leaves no collection_runs row, runway uses whole-volume growth, and null_payload and Empty take different branches. Do not promote these to global rules. Fix them only in a LiveScreen-authorized task."
+  rule_or_guidance: "Record the confirmed findings in the project record: started_at is silently dropped for all 79 rows, capacity stop leaves no collection_runs row, and runway uses whole-volume growth. The null_payload and Empty branch difference is a design tradeoff, not a defect. Do not promote these to global rules. Fix the defects only in a LiveScreen-authorized task."
   aliases: [L-25081-26, L-25081-27, L-25081-28, L-25081-29, L-253a6-25]
   evidence:
     - session: 01a25081-1323-7000-b278-e10b4c70febf
-      message_index: 915
-      timestamp: 2026-12-08T01:51:07.360Z
+      message_index: 1090
+      timestamp: 2026-12-08T02:19:25.944Z
+      role: assistant
+      quote: "79 行全 NULL"
+      strength: E3_INFERRED
+    - session: 01a25081-1323-7000-b278-e10b4c70febf
+      message_index: 1539
+      timestamp: 2026-12-08T06:33:42.986Z
+      role: assistant
+      quote: "五项确认缺陷"
+      strength: E3_INFERRED
+    - session: 01a25081-1323-7000-b278-e10b4c70febf
+      message_index: 1319
+      timestamp: 2026-12-08T03:01:51.313Z
       role: toolResult
-      quote: "started_at 非空 0 行"
+      quote: "0.024 GB/day"
       strength: E1_DIRECT
     - session: 01a25081-1323-7000-b278-e10b4c70febf
-      message_index: 1122
-      timestamp: 2026-12-08T02:22:33.044Z
-      role: toolResult
-      quote: "完全无痕"
-      strength: E1_DIRECT
+      message_index: 1320
+      timestamp: 2026-12-08T03:01:57.033Z
+      role: assistant
+      quote: "22.8GB/天"
+      strength: E3_INFERRED
+    - session: 01a25081-1323-7000-b278-e10b4c70febf
+      message_index: 1158
+      timestamp: 2026-12-08T02:28:57.282Z
+      role: assistant
+      quote: "两种不同状态"
+      strength: E3_INFERRED
   counter_evidence: The generic prevention (production payload fixtures, measurement domain, error reason) is global and lives in B lessons.
   native_carrier: memory
   carrier_note: Project memory only. Exclude from the portable seed.
-  review_disposition: confirmed
-  review_note: No review finding on the project-only classification. The four defects are kept as one project record.
+  review_disposition: corrected
+  review_note: "No round-1 or round-2 finding on the project-only classification. Synthesis review: assistant #915 and #1122 were replaced by #1090, #1539, #1320 and #1158 (E3), with the real tool result #1319 (E1) for the runway number. The four defects stay as one project record."
   status: active
 
 - id: L-LIVESCREEN-WINDOWS-01
@@ -1866,22 +1935,22 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
   aliases: [L-25650-21, L-25650-22]
   evidence:
     - session: 01a25650-994d-7000-a122-0343ae6b0604
-      message_index: 247
-      timestamp: 2026-12-08T16:17:52.852Z
+      message_index: 249
+      timestamp: 2026-12-08T16:17:56.744Z
       role: toolResult
-      quote: "IsEnabled=False"
+      quote: "\"IsEnabled\":false"
       strength: E1_DIRECT
     - session: 01a25650-994d-7000-a122-0343ae6b0604
-      message_index: 1018
-      timestamp: 2026-12-08T18:14:03.003Z
+      message_index: 1017
+      timestamp: 2026-12-08T18:13:42.605Z
       role: toolResult
-      quote: "network_error -> exit 6"
+      quote: "`network_error`/timeout (6)"
       strength: E1_DIRECT
   counter_evidence: The generic rules (platform truth, fail-closed guards, frozen contract) are global and live in A and B lessons.
   native_carrier: memory
   carrier_note: Project memory only. Exclude from the portable seed.
-  review_disposition: confirmed
-  review_note: No review finding. Kept as one project record.
+  review_disposition: corrected
+  review_note: "No round-1 or round-2 finding. Synthesis review: assistant #247 and #1018 were replaced by the Windows probe #249 and the SPEC grep #1017. Both are tool results."
   status: active
 ```
 
@@ -1919,15 +1988,15 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
   evidence:
     - session: 01a24ae2-fab1-7000-b023-0feea5c83a8f
       message_index: 675
-      timestamp: 2026-12-06T13:39:07.103Z
-      role: toolResult
+      timestamp: 2026-12-06T13:39:07.099Z
+      role: custom
       quote: "usage limit"
       strength: E1_DIRECT
   counter_evidence: The provider limit was real at that time. The routing choice is still transient.
   native_carrier: memory
   carrier_note: History only. Do not load.
-  review_disposition: confirmed
-  review_note: The report already marks it F_OBSOLETE and transient.
+  review_disposition: corrected
+  review_note: "The report already marks it F_OBSOLETE and transient. Synthesis review: #675 role corrected to custom and timestamp corrected from .103Z to .099Z."
   status: obsolete
 
 - id: L-OBSOLETE-CAPACITY-SILENT-01
@@ -1939,22 +2008,22 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
   aliases: [L-25081-30, L-25081-31]
   evidence:
     - session: 01a25081-1323-7000-b278-e10b4c70febf
-      message_index: 1042
-      timestamp: 2026-12-08T02:14:26.994Z
+      message_index: 1044
+      timestamp: 2026-12-08T02:14:36.206Z
       role: assistant
-      quote: "只读文件尾部"
-      strength: E1_DIRECT
+      quote: "我先前只读文件尾部就下了「完全静默」的结论"
+      strength: E3_INFERRED
     - session: 01a25081-1323-7000-b278-e10b4c70febf
       message_index: 1046
       timestamp: 2026-12-08T02:14:44.718Z
       role: assistant
-      quote: "那是 slot_reason 字段"
-      strength: E1_DIRECT
+      quote: "那是 `slot_reason` 字段"
+      strength: E3_INFERRED
   counter_evidence: The structured error evidence is in L-ERROR-REASON-01 and L-EVIDENCE-INTEGRITY-01.
   native_carrier: memory
   carrier_note: History only. Do not load.
   review_disposition: corrected
-  review_note: Both claims were retracted by later full enumeration. The replacement lessons are active.
+  review_note: "Both claims were retracted by later full enumeration. The replacement lessons are active. Synthesis review: #1042 changed to #1044 and both assistant records are E3."
   status: obsolete
 
 - id: L-OBSOLETE-MODEL-QUOTA-01
@@ -1968,14 +2037,14 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
     - session: 01a253a6-b64d-7000-ba20-069b4344f1e7
       message_index: 167
       timestamp: 2026-12-08T03:36:45.637Z
-      role: toolResult
+      role: custom
       quote: "tokens:2023599"
       strength: E1_DIRECT
   counter_evidence: The quota state did affect that session's decisions. It belongs in the field record, not the long-term rule.
   native_carrier: memory
   carrier_note: History only. Do not load.
-  review_disposition: confirmed
-  review_note: The report already marks it F_OBSOLETE and transient.
+  review_disposition: corrected
+  review_note: "The report already marks it F_OBSOLETE and transient. Synthesis review: #167 role corrected to custom."
   status: obsolete
 
 - id: L-OBSOLETE-CARBON-NEON-01
@@ -2009,20 +2078,26 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
   scope: project
   trigger: A status report claims LiveScreen V3.1 is fully accepted or fully covered.
   rule_or_guidance: "Keep these items unverified: the Owner's real scan and one real 30-minute slot, Windows W-L4 and W-L5, a live stream crossing midnight, automatic repeat detection of a close, the 2026-09 null_payload semantics, the 13-versus-8 changed-file reconciliation, the Windows ENOSPC branch, the 58 and 83 test-count differences between macOS and Windows, and the final cleanup GOAL that was not executed. Each needs its own closing probe."
-  aliases: [L-25081-32, L-25081-33, L-25081-34, L-253a6-27, L-253a6-28, L-25650-15, L-25650-16, L-24b91-23]
+  aliases: [L-25081-32, L-25081-33, L-25081-34, L-253a6-27, L-253a6-28, L-25650-15, L-25650-16, L-24b91-23, L-250fe-31]
   evidence:
+    - session: 01a250fe-2416-7000-83b4-43bbaffe12aa
+      message_index: 5088
+      timestamp: 2026-12-08T12:53:00.613Z
+      role: toolResult
+      quote: "open boxes"
+      strength: E1_DIRECT
     - session: 01a25081-1323-7000-b278-e10b4c70febf
       message_index: 1240
       timestamp: 2026-12-08T02:51:02.110Z
       role: assistant
       quote: "两场都不跨日"
-      strength: E1_DIRECT
+      strength: E3_INFERRED
     - session: 01a25081-1323-7000-b278-e10b4c70febf
       message_index: 1351
       timestamp: 2026-12-08T03:07:07.649Z
       role: assistant
       quote: "只能验到「同输入幂等」"
-      strength: E1_DIRECT
+      strength: E3_INFERRED
     - session: 01a25650-994d-7000-a122-0343ae6b0604
       message_index: 1525
       timestamp: 2026-12-09T03:04:08.202Z
@@ -2039,7 +2114,7 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
   native_carrier: memory
   carrier_note: Deferred project record. Do not load as a rule.
   review_disposition: downgraded
-  review_note: Round 1 downgraded several of these to E3 or kept them unverified. The synthesis merged them into one deferred entry so they cannot be mistaken for active rules.
+  review_note: "Round 1 downgraded several of these to E3 or kept them unverified. The synthesis merged them into one deferred entry so they cannot be mistaken for active rules. Synthesis review: L-250fe-31 moved here with its #5088 tool result; #1240 and #1351 corrected to E3."
   status: deferred
 ```
 
@@ -2158,7 +2233,7 @@ The alias field on each entry is authoritative. This table gives a quick lookup 
 | L-250fe-28 | L-STATUS-REPORT-01 |
 | L-250fe-29 | L-LIVESCREEN-RELEASE-01 |
 | L-250fe-30 | L-OBSOLETE-CARBON-NEON-01 |
-| L-250fe-31 | L-LIVESCREEN-RELEASE-01 and L-LIVESCREEN-OPEN-GAPS-01 |
+| L-250fe-31 | L-LIVESCREEN-OPEN-GAPS-01 |
 | L-253a6-01 | L-CURRENT-STATE-01 |
 | L-253a6-02 | L-REVIEW-SHA-01 |
 | L-253a6-03 | L-REAL-SURFACE-01 |
@@ -2192,7 +2267,8 @@ The alias field on each entry is authoritative. This table gives a quick lookup 
 | L-25650-06 | L-CONTINUE-GOAL-01 |
 | L-25650-07 | L-NO-IDLE-01 |
 | L-25650-08 | L-HONEST-STATUS-01 |
-| L-25650-09, -10 | L-ARCHIVE-CLEANUP-01 and L-IRREVERSIBLE-SAFETY-01 |
+| L-25650-09 | L-ARCHIVE-CLEANUP-01 |
+| L-25650-10 | L-IRREVERSIBLE-SAFETY-01 |
 | L-25650-11 | L-FROZEN-CONTRACT-01 |
 | L-25650-12, -13 | L-REVIEW-OPS-01 |
 | L-25650-14 | L-NAMED-SKILL-GATE-01 |

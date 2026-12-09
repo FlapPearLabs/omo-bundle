@@ -24,7 +24,7 @@ Inputs:
 | Deferred entries | 1 |
 | Obsolete entries | 5 |
 | Conflicts and removals recorded | 30 |
-| Review-gate dispositions | 43 changed (35 corrected, 8 downgraded), 36 confirmed |
+| Review-gate dispositions | 50 changed (42 corrected, 8 downgraded), 29 confirmed |
 | Demoted entries | 4 |
 | Dropped report lessons | 4 |
 | Open Owner questions | 2 |
@@ -41,9 +41,9 @@ Disposition wording in this table follows the synthesis enum. The detailed round
 | --- | --- | --- | --- | --- |
 | L-REAL-SURFACE-01 | R2 L-24b91-01 cited #659, which had no `meta` row. R2 L-24b91-05 cited an assistant summary. | corrected | A_ALWAYS, E1_DIRECT | Moved to #704 and #1043. Both are tool results. |
 | L-REVIEW-SHA-01 | R2 L-250fe-03 cited the Agent request #3697. R1 L-24b91-03 and L-253a6-02 confirmed. | corrected | A_ALWAYS, E1_DIRECT | Moved to the reviewer verdict #3671 and the dirty-tree output #1034. |
-| L-TEST-PROOF-01 | R2 L-250fe-04 and R1 L-25650-01 and L-24ae2-02 had assistant anchors. | corrected | A_ALWAYS, E1_DIRECT | Moved to #3495, #1174 and #1483. The red-test commit `7d05f8f` is recorded. |
-| L-MERGE-GATE-01 | R2 L-250fe-01 cited #2034. R2 L-250fe-02 cited #2774. | corrected | A_ALWAYS, E1_DIRECT | Moved to #2033 and #2773. Both show the failing fixture or the missing `RoundCmd` fields. |
-| L-EVIDENCE-INTEGRITY-01 | R1 L-24ae2-09 had one locator. R1 L-25081-02 cited assistant #1042. R2 L-250fe-06 cited a text scan as a compiler scan. | corrected | A_ALWAYS, E1_DIRECT | Added #4021. Moved to #1043 and #3753. |
+| L-TEST-PROOF-01 | R2 L-250fe-04 and R1 L-25650-01 and L-24ae2-02 had assistant anchors. | corrected | A_ALWAYS, E1_DIRECT | Moved to #3495, #1174 and #1483. The red-test commit `7d05f8f` is recorded. The #1483 quote is the full `(NEW rule rejects): 101`. |
+| L-MERGE-GATE-01 | R2 L-250fe-01 cited #2034. R2 L-250fe-02 cited #2774. | corrected | A_ALWAYS, E1_DIRECT | Moved to #2033 and #2773. Both show the failing fixture or the missing `RoundCmd` fields. #2773 is in the evidence block; #891 is role custom. |
+| L-EVIDENCE-INTEGRITY-01 | R1 L-24ae2-09 had one locator. R1 L-25081-02 cited assistant #1042. R2 L-250fe-06 cited a text scan as a compiler scan. | corrected | A_ALWAYS, E1_DIRECT | Added #4021. Moved to #1043 and #3753. #4021 is in the evidence block; #238 is role custom. |
 | L-GATES-FIXED-01 | R1 L-24ae2-01 had E2 though the locator was the Owner message. | confirmed | A_ALWAYS, E1_DIRECT | Re-graded to E1. Text unchanged. |
 | L-REVIEW-INDEPENDENCE-01 | R1 L-24ae2-08 cited assistant #3532. R1 L-24ae2-25 was summary-only. | corrected | A_ALWAYS, E1_DIRECT | Moved to the gate-document read #25. L-24ae2-25 is folded in as the stall case. |
 | L-OWNER-AUTH-01 | R2 L-24b91-24 cited assistant #1913. R2 confirmed the nine-message negative check. | corrected | A_ALWAYS, E1_DIRECT | Moved to Owner #740. The negative check is recorded. L-24ae2-06 is the push/PR case. |
@@ -53,8 +53,8 @@ Disposition wording in this table follows the synthesis enum. The detailed round
 | L-CURRENT-STATE-01 | R1 L-253a6-01 and L-25081-01 cited assistant summaries. | corrected | A_ALWAYS, E1_DIRECT | Moved to the worktree output #12 and the launchd probe #106. |
 | L-IDENTITY-HASH-01 | R1 L-24ae2-03 had a valid E1 but sat in A_ALWAYS. | downgraded | B_CONDITIONAL, E1_DIRECT | Demoted to B because the trigger is a multi-field identity, not every task. |
 | L-PARTIAL-MERGE-01 | R1 L-24ae2-05 had a valid E1 but sat in A_ALWAYS. R1 L-24ae2-18 was E3. | downgraded | B_CONDITIONAL, E1_DIRECT | Demoted to B because the trigger is a Phase A slice. The debt register is folded in. |
-| L-PROBE-ISOLATION-01 | No review finding. The round-1 sample did not include it. | confirmed | B_CONDITIONAL, E2_REPEATED | Kept. |
-| L-SCRIPTED-MERGE-01 | No review finding. The round-1 sample did not include it. | confirmed | B_CONDITIONAL, E2_REPEATED | Kept. |
+| L-PROBE-ISOLATION-01 | No round-1 finding. The synthesis review found the wrong adjacent message. | corrected | B_CONDITIONAL, E2_REPEATED | #2338 changed to #2331, role custom, quote `一次探测有两次 HTTP 调用`. |
+| L-SCRIPTED-MERGE-01 | No round-1 finding. The synthesis review found a role label mismatch. | corrected | B_CONDITIONAL, E2_REPEATED | #2641 role corrected from toolResult to assistant. |
 | L-PROTOTYPE-TRIAGE-01 | No review finding. Added from L-24b91-07. | confirmed | B_CONDITIONAL, E1_DIRECT | The Owner quote at #830 is direct. |
 | L-REVIEW-OPS-01 | R1 L-253a6-09 cited assistant #641. R2 L-25650-12 and L-25650-13 were confirmed. | downgraded | B_CONDITIONAL, E1_DIRECT | L-253a6-09 is B/E3. The stronger #89 tool result carries the merged lesson. |
 | L-LANE-BUDGET-01 | R1 L-24ae2-15 was B/E2. No review finding. | confirmed | B_CONDITIONAL, E2_REPEATED | Kept. L-24b91-20 was split into this and L-WAIT-NOTIFY-01. |
@@ -62,25 +62,25 @@ Disposition wording in this table follows the synthesis enum. The detailed round
 | L-SAMPLING-01 | R1 L-25081-10 was downgraded to B/E3. | downgraded | B_CONDITIONAL, E3_INFERRED | Added the raw sample #1266. The interpretation remains inferred. |
 | L-OBSERVE-MODE-01 | R1 L-25081-11 was confirmed. | confirmed | B_CONDITIONAL, E1_DIRECT | Kept. The retained watchdog is CR-19. |
 | L-ERROR-REASON-01 | R1 L-25081-12 was moved to #1043. | corrected | B_CONDITIONAL, E1_DIRECT | The parsed output shows `errors[].reason=storage_error` beside `slot_reason`. |
-| L-MEASUREMENT-01 | R1 L-25081-03, L-25081-04 and L-25081-13 were moved to tool outputs. L-25081-17 stayed E3. | corrected | B_CONDITIONAL, E1_DIRECT | The primary locators are #1262, #1472 and #1319. The hand-calculation step is E3. |
+| L-MEASUREMENT-01 | R1 L-25081-03, L-25081-04 and L-25081-13 were moved to tool outputs. L-25081-17 stayed E3. | corrected | B_CONDITIONAL, E1_DIRECT | The primary locators are #1262, #1472 and #1319. #1319 is now in the evidence block. The hand-calculation step is E3. |
 | L-REAL-PARAM-01 | R2 L-24b91-09 cited #2371. R2 L-24b91-08 shortened the quote. | corrected | B_CONDITIONAL, E2_REPEATED | Moved to #2407. The tab-separated timing is quoted as `0m45.445s`. |
 | L-FIXTURE-SHAPE-01 | R1 L-25081-05 cited assistant #928. R1 L-253a6-07 was E1. | corrected | B_CONDITIONAL, E1_DIRECT | Moved to the source grep #921. The optional `room_id` case is folded in. |
 | L-PLATFORM-CONST-01 | No review finding. | confirmed | B_CONDITIONAL, E1_DIRECT | Kept. |
-| L-MODEL-CAPABILITY-01 | R2 L-250fe-10 cited assistant #91. R1 L-253a6-11 was confirmed. | corrected | B_CONDITIONAL, E1_DIRECT | Moved to #89. The small-probe case is folded in. |
-| L-BUILD-CACHE-01 | R1 L-24b91-22 was confirmed. R2 L-250fe-09 was confirmed. | corrected | B_CONDITIONAL, E1_DIRECT | Added the false-red case #570. The hook is proposed, not exercised. |
+| L-MODEL-CAPABILITY-01 | R2 L-250fe-10 cited assistant #91. R1 L-253a6-11 was confirmed. | corrected | B_CONDITIONAL, E1_DIRECT | Moved to #89. The small-probe case is folded in. #109 is role custom. |
+| L-BUILD-CACHE-01 | R1 L-24b91-22 was confirmed. R2 L-250fe-09 was confirmed. | corrected | B_CONDITIONAL, E1_DIRECT | The false-red case #1371 is the primary E1; #570 is an assistant summary at E3. The hook is proposed, not exercised. |
 | L-CI-ENV-01 | R2 L-250fe-11 and L-250fe-12 were moved to tool outputs. R2 L-25650-04 and L-25650-20 were confirmed. | corrected | B_CONDITIONAL, E1_DIRECT | Primary locators are #820, #4070 and #4164. The environment failure case is folded in. |
 | L-PLATFORM-SAFETY-01 | R2 L-250fe-13, L-250fe-14 and L-250fe-27 were moved to #4720 and #4394. | corrected | B_CONDITIONAL, E1_DIRECT | One symptom gets one classification. Guards fail closed. |
-| L-FROZEN-CONTRACT-01 | No review finding. | confirmed | B_CONDITIONAL, E1_DIRECT | Kept. |
+| L-FROZEN-CONTRACT-01 | No round-1 or round-2 finding. The synthesis review found the only locator is assistant text. | corrected | B_CONDITIONAL, E3_INFERRED | Kept as B; #1018 is assistant E3 because no SPEC-check tool result exists in the entry. |
 | L-DATA-REPAIR-01 | R1 L-253a6-04 was moved to the review verdict #714. | corrected | B_CONDITIONAL, E1_DIRECT | The copy, field whitelist and reachability cases are folded in. |
 | L-REHEARSAL-01 | No review finding. | confirmed | B_CONDITIONAL, E1_DIRECT | Kept. |
-| L-EFFECTIVE-ROUTING-01 | New in synthesis from the matrix review and the reflection 156 record. | confirmed | B_CONDITIONAL, E1_DIRECT | See CR-23. No session review covered it. |
+| L-EFFECTIVE-ROUTING-01 | New in synthesis from the matrix review and the reflection 156 record. | confirmed | B_CONDITIONAL, E1_DIRECT | See CR-23. Added after the synthesis verification; reviewed in this repair (2026-12-09): file locator and quote checked in sections 5.2-5.3, B class, tool scope and memory carrier checked. No round-1 or round-2 session review covered it. |
 | L-KIND-SEPARATION-01 | R2 confirmed the Owner decision at #740. | confirmed | B_CONDITIONAL, E1_DIRECT | The prior design made `original_published` unreachable. |
 | L-PHASE-GATE-01 | R1 L-24705-01 was confirmed. L-253a6-18 is folded in. | confirmed | C_PREFERENCE, E1_DIRECT | The scope-discipline clause is added. |
 | L-CITED-REVIEW-01 | R1 L-24705-03 was confirmed. | confirmed | C_PREFERENCE, E2_REPEATED | Kept. |
 | L-REVIEW-PROVENANCE-01 | R1 L-24705-02 was confirmed. | confirmed | C_PREFERENCE, E1_DIRECT | Kept. |
 | L-EVIDENCE-LEVEL-01 | R1 L-24705-04 was confirmed. | confirmed | C_PREFERENCE, E1_DIRECT | Kept. |
 | L-CONTINUE-GOAL-01 | R1 L-24ae2-19 had the wrong repeat count. | corrected | C_PREFERENCE, E2_REPEATED | Four direct repeats #503, #521, #523, #588. #1015 is separate. |
-| L-STATUS-REPORT-01 | R1 L-253a6-23 was rewritten. R2 L-250fe-28 and L-24b91-13 were confirmed. | corrected | C_PREFERENCE, E1_DIRECT | The lesson now asks for an explicit disposition, not a late discovery. #671 is the secondary locator. |
+| L-STATUS-REPORT-01 | R1 L-253a6-23 was rewritten. R2 L-250fe-28 and L-24b91-13 were confirmed. | corrected | C_PREFERENCE, E1_DIRECT | The lesson now asks for an explicit disposition, not a late discovery. #671 is now in the evidence block as assistant E3. |
 | L-NO-IDLE-01 | R1 L-24ae2-20 was confirmed. | confirmed | C_PREFERENCE, E1_DIRECT | L-25650-07 is folded in as blocker reporting. |
 | L-UNKNOWN-01 | R1 confirmed the C_PREFERENCE set. | confirmed | C_PREFERENCE, E2_REPEATED | Three near-duplicates merged. |
 | L-PARALLEL-MEANING-01 | R1 L-24ae2-22 was confirmed. | confirmed | C_PREFERENCE, E1_DIRECT | Kept. |
@@ -94,30 +94,30 @@ Disposition wording in this table follows the synthesis enum. The detailed round
 | L-LOCAL-RECORDS-01 | R1 L-24b91-17 and L-24b91-18 were confirmed. | confirmed | C_PREFERENCE, E1_DIRECT | The later Owner correction decides what survives. |
 | L-CROSS-PLATFORM-TESTS-01 | R2 L-250fe-22 was confirmed. | confirmed | C_PREFERENCE, E1_DIRECT | Kept. |
 | L-PROTECTIVE-REJECTION-01 | R1 L-253a6-16 was confirmed. | confirmed | C_PREFERENCE, E1_DIRECT | Kept as a separate preference. |
-| L-PLAN-GRAPH-01 | R1 L-24705-07 and L-24705-08 were confirmed. | corrected | D_LESSON, E1_DIRECT | Added the second locator #4021. The three graph lessons are merged. |
-| L-APPROVAL-STATE-01 | R1 L-24705-10 was confirmed. L-24b91-15 is folded in. | confirmed | D_LESSON, E1_DIRECT | The no-silent-edit clause is added. |
+| L-PLAN-GRAPH-01 | R1 L-24705-07 and L-24705-08 were confirmed. | corrected | D_LESSON, E1_DIRECT | Added the second locator #4021. The three graph lessons are merged. #321 is role custom. |
+| L-APPROVAL-STATE-01 | R1 L-24705-10 was confirmed. L-24b91-15 is folded in. | corrected | D_LESSON, E1_DIRECT | The no-silent-edit clause is added. #318 is role custom. |
 | L-DERIVE-LEDGER-01 | R1 L-24705-05 was confirmed. | confirmed | D_LESSON, E1_DIRECT | The obsolete first design is in F1. |
 | L-ONE-MODEL-01 | R1 L-24705-16 was confirmed. | confirmed | D_LESSON, E1_DIRECT | L-24705-13 is folded in as the script-file case. |
-| L-WAIT-NOTIFY-01 | R1 L-24705-11 was confirmed. | corrected | D_LESSON, E2_REPEATED | L-253a6-12 and L-25650-19 are folded in. |
+| L-WAIT-NOTIFY-01 | R1 L-24705-11 was confirmed. | corrected | D_LESSON, E2_REPEATED | L-253a6-12 and L-25650-19 are folded in. #472 and #544 are role custom. |
 | L-DELEGATE-PREFLIGHT-01 | R1 L-24705-12 was confirmed. | confirmed | D_LESSON, E1_DIRECT | Kept. |
 | L-HOOK-BYPASS-01 | R2 L-24b91-21 was moved to the worker wake #951. | corrected | D_LESSON, E1_DIRECT | Kept. |
 | L-IDENTITY-KEYS-01 | R2 L-250fe-23 was moved to #3434. | corrected | D_LESSON, E1_DIRECT | The gate verdict #3063 F2 is the stronger source and is noted. |
 | L-TEST-COUNT-01 | R2 L-250fe-24 was moved to #748. | corrected | D_LESSON, E1_DIRECT | Kept. |
-| L-ONE-QUESTION-01 | No review finding. | confirmed | D_LESSON, E1_DIRECT | Kept. |
+| L-ONE-QUESTION-01 | No review finding. | corrected | D_LESSON, E1_DIRECT | Kept. #4559 is role user, not toolResult. |
 | L-WINDOWS-API-01 | R2 L-250fe-26 was moved to #4835. | corrected | D_LESSON, E1_DIRECT | Kept. |
 | L-NAMED-SKILL-GATE-01 | No review finding. | confirmed | D_LESSON, E1_DIRECT | The session itself did not finish the gate. See OQ-01. |
 | L-DEFECT-TRIAGE-01 | R1 L-25081-25 was downgraded to D/E3. | downgraded | D_LESSON, E3_INFERRED | Kept as a reporting lesson. |
 | L-PUSH-RECOVERY-01 | R1 L-24705-14 was confirmed. | confirmed | D_LESSON, E1_DIRECT | Kept as a niche safety lesson. |
 | L-MONOTONIC-ID-01 | R1 L-24ae2-10 was downgraded to B/E3. | downgraded | D_LESSON, E3_INFERRED | Reclassified as a D pitfall. The source is an assistant code analysis. |
-| L-LIVESCREEN-RELEASE-01 | R2 L-250fe-31 was moved to #5088. | corrected | E_PROJECT_ONLY, E1_DIRECT | Project memory only. |
-| L-LIVESCREEN-DATA-01 | No review finding. | confirmed | E_PROJECT_ONLY, E1_DIRECT | Project memory only. |
-| L-LIVESCREEN-WINDOWS-01 | No review finding. | confirmed | E_PROJECT_ONLY, E1_DIRECT | Project memory only. |
+| L-LIVESCREEN-RELEASE-01 | R2 L-250fe-31 was moved to #5088. | corrected | E_PROJECT_ONLY, E1_DIRECT | Project memory only. The L-250fe-31 alias now belongs to L-LIVESCREEN-OPEN-GAPS-01; #5088 is recorded there. |
+| L-LIVESCREEN-DATA-01 | No round-1 or round-2 finding. The synthesis review found two assistant records labeled E1 and one wrong message. | corrected | E_PROJECT_ONLY, E1_DIRECT + E3_INFERRED | Project memory only. #1090, #1539, #1320 and #1158 are assistant E3; #1319 is a tool result at E1. #1158 shows the null_payload/Empty difference is a design tradeoff, so the rule text no longer calls it a defect. |
+| L-LIVESCREEN-WINDOWS-01 | No round-1 or round-2 finding. The synthesis review found two assistant records labeled E1. | corrected | E_PROJECT_ONLY, E1_DIRECT | Project memory only. Replaced by the probe #249 and the SPEC grep #1017. |
 | L-OBSOLETE-OPPORTUNITY-LEDGER-01 | R1 L-24705-06 was confirmed. | confirmed | F_OBSOLETE, E1_DIRECT | History only. |
-| L-OBSOLETE-MODEL-ROUTING-01 | R1 L-24ae2-27 was confirmed. | confirmed | F_OBSOLETE, E1_DIRECT | History only. |
-| L-OBSOLETE-CAPACITY-SILENT-01 | R1 L-25081-30 and L-25081-31 were confirmed. | confirmed | F_OBSOLETE, E1_DIRECT | History only. |
-| L-OBSOLETE-MODEL-QUOTA-01 | R1 L-253a6-26 was confirmed. | confirmed | F_OBSOLETE, E1_DIRECT | History only. |
+| L-OBSOLETE-MODEL-ROUTING-01 | R1 L-24ae2-27 was confirmed. | corrected | F_OBSOLETE, E1_DIRECT | History only. #675 is role custom with timestamp .099Z. |
+| L-OBSOLETE-CAPACITY-SILENT-01 | R1 L-25081-30 and L-25081-31 were confirmed. | corrected | F_OBSOLETE, E3_INFERRED | History only. #1042 changed to #1044; both records are assistant E3. |
+| L-OBSOLETE-MODEL-QUOTA-01 | R1 L-253a6-26 was confirmed. | corrected | F_OBSOLETE, E1_DIRECT | History only. #167 is role custom. |
 | L-OBSOLETE-CARBON-NEON-01 | R2 L-250fe-30 was confirmed. | confirmed | F_OBSOLETE, E1_DIRECT | History only. |
-| L-LIVESCREEN-OPEN-GAPS-01 | R1 and R2 left several items unverified. | downgraded | G_UNVERIFIED, E3_INFERRED | Deferred project record. |
+| L-LIVESCREEN-OPEN-GAPS-01 | R1 and R2 left several items unverified. | downgraded | G_UNVERIFIED, E3_INFERRED | Deferred project record. L-250fe-31 and its #5088 tool result moved here; #1240 and #1351 are E3. |
 
 ## 3. Cross-session conflicts and later-Owner corrections
 
@@ -175,10 +175,11 @@ Decision:
 - Keep model names and quota state transient. Do not write `opencode-go`, `commandcode`, `minimax-m3` or any quota state into a global rule.
 - Keep the Owner's model table as `L-MODEL-TABLE-01` in the project scope. The table is primary for that project; a substitution is the Owner's decision.
 - Do not turn the failed run into "reflection works" or "reflection is broken". The successful end-to-end reflection remains unverified. The park is real; the missing step is a model response and a memory merge.
+- Review in this repair (2026-12-09): the file locator `§5.2-5.3, reflection-run-156` and the quote `opencode-go/minimax-m3`, the B_CONDITIONAL class, the tool scope and the memory carrier in `memory/memory-seed/notes/engineering/context-and-orchestration.md` were checked. No round-1 or round-2 session review covered this entry.
 
 Scope effect:
 
-- `L-EFFECTIVE-ROUTING-01` is global and conditional on model routing.
+- `L-EFFECTIVE-ROUTING-01` is tool-scoped and conditional on model routing.
 - `L-MODEL-CAPABILITY-01` covers the real-output smoke.
 - `L-MODEL-TABLE-01` stays project-specific.
 - `L-OBSOLETE-MODEL-ROUTING-01` and `L-OBSOLETE-CARBON-NEON-01` preserve the old choices as history.
@@ -227,14 +228,17 @@ Commands and results:
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Registry parses | `ruby /tmp/validate_registry.rb` | 78 lessons, 78 unique IDs |
-| Class counts | same | A 12, B 23, C 19, D 15, E 3, F 5, G 1 |
-| Status counts | same | active 72, deferred 1, obsolete 5 |
+| Registry parses | `ruby /tmp/validate_registry.rb` and `ruby /tmp/validate_registry_full.rb` | 79 lessons, 79 unique IDs |
+| Class counts | same | A 12, B 24, C 19, D 15, E 3, F 5, G 1 |
+| Status counts | same | active 73, deferred 1, obsolete 5 |
+| Disposition counts | same | corrected 42, downgraded 8, confirmed 29 |
 | Active fields | same | no missing ID, title, class, scope, trigger, rule, evidence, carrier or review disposition |
 | A_ALWAYS gate | same | 12 A entries, all primary locators are non-assistant E1 |
-| Alias uniqueness | same | no duplicate alias |
-| Carrier coverage | same | every active entry has a carrier: AGENTS 6, rules 13, skill 25, memory 11, agreement 15, hook 3 |
+| E1 on assistant | same | 0 records across all active entries |
+| Alias uniqueness | same | no duplicate alias; L-250fe-31 maps only to L-LIVESCREEN-OPEN-GAPS-01; L-25650-09 and L-25650-10 are separate rows |
+| Carrier coverage | same | every active entry has a carrier: AGENTS 6, rules 13, skill 25 (11 named, 14 skill-category), memory 11, agreement 15, hook 3 |
+| Quote length | same | every quote is 30 characters or fewer |
 | Replay coverage | manual table in `LESSON-REGISTRY.md` section 3 | 8 of 8 classes have at least one canonical lesson |
-| Whitespace | `git diff --check` | to be run before commit |
+| Whitespace | `git diff --check` and trailing-space scan | clean |
 
-The registry and this record do not edit the session reports, the reviews, the resolutions, the matrix, global config, the memory repository or governance files.
+The synthesis review resolution is in `evidence/SYNTHESIS-REVIEW-RESOLUTION.md`. It maps each finding to fixed, downgraded or deferred. The session reports, the existing review records, the existing resolutions, the matrix, global config, the memory repository and governance files were not modified.
