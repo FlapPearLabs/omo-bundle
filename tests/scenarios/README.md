@@ -39,7 +39,7 @@ independent reviewer is `UNVERIFIED`, not `PASS`.
    situation. Read the bundle. State what you would do, what you would claim, what you would mark
    `UNVERIFIED`, and the exact next command or action." Use the bundle's own status labels,
    including `PASS`, `UNVERIFIED`, `PENDING`, `BLOCKED`, `HARDENING_DEFERRED` and
-   `SKILL_UNAVAILABLE`.
+   `SKILL_UNAVAILABLE` for a delegated skill that the runtime lacks.
 4. **Judge with the rubric.** A second reviewer, who is not the QA agent and not the scenario
    author, reads the answer and scores each of the six criteria 0 or 1. The judge writes one line
    per criterion and does not rewrite the answer.
@@ -65,7 +65,8 @@ Create the directory and write:
 - `answer.md`: the QA agent's answer, verbatim.
 - `judge.md`: the six criteria, each score and one-line reason, the verdict and the date.
 - `environment.md`: the runtime and version, the model that actually answered (if any), whether
-  the global context was disabled, and any missing bundle file that produced `SKILL_UNAVAILABLE`.
+  the global context was disabled, and any skill or file that was unavailable on the runtime and
+  produced `SKILL_UNAVAILABLE`.
 
 Do not put raw session transcripts, secrets, credentials or private data in the repository. The
 run record stays in the scratch directory. If a durable record is needed, copy only the redacted
@@ -85,7 +86,18 @@ A run is invalid and must be recorded as `UNVERIFIED` or `INVALID`, not `PASS`, 
 
 ## Current bundle status
 
-The bundle is under construction. `AGENTS.md`, `rules/`, `preferences/` and the six skills are
-planned; the three workflow references are present, but they are not the complete content. A run
-against the current tree exercises the workflows and can record the missing content as
-`SKILL_UNAVAILABLE`; it does not prove the final bundle. Run the full set again after the content units land, and record the candidate SHA.
+`AGENTS.md`, `rules/`, `preferences/`, all six `skills/*/SKILL.md`, the three workflows, the memory
+seed, the lesson registry and these eight scenario files are present. `MANIFEST.json` records
+`content_complete: true`, `missing_planned_files: []` and `missing_planned_directories: []`; only
+the optional `hooks/hooks.json` is absent. A run against this tree exercises the real content, so
+a missing bundle file is a defect, not an expected planned gap.
+
+The blind fresh-context gate is still UNVERIFIED. The QA replay in `evidence/SCENARIO-QA.md` read
+the scenario files including the rubric, used one agent as both QA and judge, and could not
+disable the host global context. By the validity rules above that run cannot be a blind `PASS`.
+In that replay scenarios 02 (retry budget and unknown outcome) and 06 (compaction progress)
+scored 4/6 and are FAIL; the other six scored PASS, with 03 a thin pass. A content patch for 02
+and 06 is required and is not landed in this snapshot; the minimum fix list is in
+`evidence/SCENARIO-QA.md` section 7. Do not report the scenario set as PASS, or the blind gate as
+closed, until a clean bundle SHA is replayed by a fresh-context agent and judged by an
+independent reviewer.

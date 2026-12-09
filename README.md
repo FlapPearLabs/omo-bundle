@@ -2,7 +2,9 @@
 
 A portable OmO Native engineering-experience bundle. It routes work by scale, calls native memory and existing skills, and adds only the orchestration, install and acceptance layers that are missing.
 
-**Status of this snapshot:** `0.1.0` is still being assembled. Research, the install engine, the smoke tests, the evidence set and the manifest builder are present. The content files listed as planned in [Contents](#contents) are completed by other units. `README.md` and `MANIFEST.json` are updated again by the final packaging step. The current manifest is a valid inventory of the current tree, but it is not an installable release manifest because the content files are not here yet.
+**Status of this snapshot:** `0.1.0` content is complete. `MANIFEST.json` records `content_complete: true`, an empty `missing_planned_files` list and an empty `missing_planned_directories` list; the only absent file is the optional `hooks/hooks.json` in `missing_optional_files`. The final-bundle check in [tests/smoke/RESULTS.md](tests/smoke/RESULTS.md) installed all 35 entries into a temporary project and removed them on uninstall. This is not a release: no candidate ZIP, SHA256 or tag exists yet, and the native-load and scenario gates below are only partly verified.
+
+Load status from [tests/smoke/native-load-evidence.md](tests/smoke/native-load-evidence.md): `AGENTS.md` load PASS, skill discovery and load PASS for the two skills exercised, config syntax PASS and no default hook PASS. Rules activation is being fixed with `alwaysApply` frontmatter and has no PASS yet. Memory seed import, hook runtime and trust, and real reflection or dream are UNVERIFIED.
 
 ## What this is
 
@@ -45,7 +47,7 @@ Install modes:
 - **Project mode** writes into a project root. It is the default and the recommended first install.
 - **Global mode** writes into `~/.omo/agent` and the memory identity root. It is owner-only and needs explicit approval.
 
-The installer reproduces the documented native paths. It does not prove that the desktop loader accepts every path. That is a separate acceptance step. The confirmed user-home rules root is still open, so a global rule target is omitted unless a target map declares one explicitly.
+The installer reproduces the documented native paths. It does not prove that the desktop loader accepts every path. That is a separate acceptance step. Native-load evidence now covers `AGENTS.md`, two of the six skills and the config syntax in a throwaway project; the remaining paths are still unproven. The confirmed user-home rules root is still open, so a global rule target is omitted unless a target map declares one explicitly.
 
 Requirements for the shell entry points:
 
@@ -59,7 +61,7 @@ Model routing is local policy. The bundle does not pin a model name and does not
 
 ## Quick start
 
-The commands below are the real commands from [install/README.md](install/README.md). The current tree is not a complete bundle. `MANIFEST.json` currently lists only the config and hook reference files that exist, plus the config snippet. The `AGENTS.md`, rules, skills and memory content is still missing, so the installer would produce a partial reference copy rather than a working bundle. Do not install this snapshot into a real project or a global agent directory. The final packaging step re-runs `node tools/build-manifest.mjs` after the content units land; run the install only after `missing_planned_files` is empty.
+The commands below are the real commands from [install/README.md](install/README.md). `MANIFEST.json` declares 35 install entries for the complete content and `missing_planned_files` is empty. The final-bundle check recorded in [tests/smoke/RESULTS.md](tests/smoke/RESULTS.md) planned 35 creates, applied them and removed all 35 on uninstall in a temporary project. Project mode remains the recommended first install. Global mode stays owner-only, and a project install needs the project to be trusted before `.omo/skills` is discovered.
 
 ### 1. Preview a project install
 
@@ -117,7 +119,7 @@ Rollback verifies every backup hash before writing. If a target was modified aft
 
 ## Contents
 
-The bundle is more than one kind of file. The table separates what is in this snapshot from what other units still deliver. A planned file is not a promise that this snapshot contains it.
+The table is the current tree. Every content file is present; "Present" means the file is in the tree, and the load or behavior status is in [Verification](#verification). The only optional file not shipped is `hooks/hooks.json`.
 
 | Path | What it is | Status |
 | --- | --- | --- |
@@ -128,33 +130,33 @@ The bundle is more than one kind of file. The table separates what is in this sn
 | `tests/smoke/` | Structure, JSON, link, token, duplicate and secret checks, plus the install round trip. | Present |
 | `tools/session-extract.mjs`, `tools/session-skim.mjs` | Read-only session extraction and skimming tools. | Present |
 | `tools/build-manifest.mjs` | Scans the tree, hashes every shipped file, reads the matrix and writes `MANIFEST.json`. | Present |
-| `evidence/` | Session analyses, coverage tables, independent reviews, the session review resolutions, the matrix review and the matrix review resolution. | Present |
-| `evidence/LESSON-REGISTRY.md`, `evidence/CONFLICT-RESOLUTION.md` | Combined lesson registry and conflict decisions. | Planned |
+| `evidence/` | Session analyses, coverage tables, independent reviews, the session review resolutions, the matrix review, the matrix review resolution, the lesson registry, the conflict decisions and the scenario QA. | Present |
+| `evidence/LESSON-REGISTRY.md`, `evidence/CONFLICT-RESOLUTION.md` | Combined lesson registry and conflict decisions. | Present |
 | `README.md`, `CHANGELOG.md`, `MANIFEST.json` | Entry documentation and generated inventory. | Present |
-| `AGENTS.md` | Short overlay with principles, scale selection, skill routing, memory rules and stop conditions. | Planned |
-| `rules/engineering-principles.md` | Delivery, scope and evidence rules. | Planned |
-| `rules/quality-gates.md` | TDD, regression, review and SHA rules. | Planned |
-| `rules/git-safety.md` | Worktree, destructive command and history rules. | Planned |
-| `preferences/owner-preferences.md` | Long-term owner preferences with lesson sources. | Planned |
-| `preferences/model-routing.md` | Model routing policy without hardcoded model names. | Planned |
-| `skills/engineering-delivery/SKILL.md` | Requirement to verified delivery. | Planned |
-| `skills/parallel-implementation/SKILL.md` | Dependency graph, waves, worktrees and integration. | Planned |
-| `skills/review-repair-acceptance/SKILL.md` | Independent review, finding classification, TDD repair and frozen acceptance. | Planned |
-| `skills/native-platform-validation/SKILL.md` | Real device and real platform evidence, fixture boundaries. | Planned |
-| `skills/release-and-recovery/SKILL.md` | Candidate package, SHA, tags, archive, restore and cleanup. | Planned |
-| `skills/engineering-retrospective/SKILL.md` | Session reading, reflection, lesson extraction and update proposals. | Planned |
+| `AGENTS.md` | Short overlay with principles, scale selection, skill routing, memory rules and stop conditions. | Present |
+| `rules/engineering-principles.md` | Delivery, scope and evidence rules. | Present |
+| `rules/quality-gates.md` | TDD, regression, review and SHA rules. | Present |
+| `rules/git-safety.md` | Worktree, destructive command and history rules. | Present |
+| `preferences/owner-preferences.md` | Long-term owner preferences with lesson sources. | Present |
+| `preferences/model-routing.md` | Model routing policy without hardcoded model names. | Present |
+| `skills/engineering-delivery/SKILL.md` | Requirement to verified delivery. | Present |
+| `skills/parallel-implementation/SKILL.md` | Dependency graph, waves, worktrees and integration. | Present |
+| `skills/review-repair-acceptance/SKILL.md` | Independent review, finding classification, TDD repair and frozen acceptance. | Present |
+| `skills/native-platform-validation/SKILL.md` | Real device and real platform evidence, fixture boundaries. | Present |
+| `skills/release-and-recovery/SKILL.md` | Candidate package, SHA, tags, archive, restore and cleanup. | Present |
+| `skills/engineering-retrospective/SKILL.md` | Session reading, reflection, lesson extraction and update proposals. | Present |
 | `workflows/delivery-loop.md` | End-to-end delivery sequence. | Present |
 | `workflows/review-repair-loop.md` | Review, repair and re-review sequence. | Present |
 | `workflows/session-retrospective.md` | Session to lesson to proposal sequence. | Present |
-| `memory/memory-seed/` | Portable notes with YAML frontmatter and lesson sources. | Planned |
-| `memory/agreements-proposal.md` | Owner approval list and exact agreement commands. | Planned |
+| `memory/memory-seed/` | Portable notes with YAML frontmatter and lesson sources. | Present |
+| `memory/agreements-proposal.md` | Owner approval list and exact agreement commands. | Present |
 | `config/omo.snippet.jsonc` | Reference config snippet. It is never merged into `omo.jsonc`. | Present |
 | `config/README.md` | Merge rules and config precedence notes. | Present |
 | `hooks/README.md` | Hook surface documentation. v0.1.0 ships no active hook by default. | Present |
-| `hooks/hooks.json` | Optional active hook file. Not shipped by default. | Planned, optional |
-| `tests/scenarios/` | Eight replay scenarios with a decision rubric. | Planned |
+| `hooks/hooks.json` | Optional active hook file. Not shipped by default. | Not shipped; optional |
+| `tests/scenarios/` | Eight replay scenarios with a decision rubric. | Present |
 
-`MANIFEST.json` includes a `missing_planned_files` list and the builder prints the same list. That output is the fastest way to see which content units are still outstanding. The builder does not create placeholder files. A missing section stays missing until its unit writes it.
+`MANIFEST.json` records the inventory and the install plan. Its `content_complete` field is `true`; `missing_planned_files` and `missing_planned_directories` are empty; `missing_optional_files` contains only `hooks/hooks.json`. The builder does not create placeholder files.
 
 ## How to use
 
@@ -172,7 +174,7 @@ The judgment inputs are change scope, business risk, dependency complexity, plat
 
 ### Skill routing
 
-The six bundle skills are thin routers. Each one names the native or Matt skill it delegates to and what to do when that skill is unavailable. The table is the target contract; until the six `SKILL.md` files are present, call the named native or Matt skill directly.
+The six bundle skills are thin routers and all six are present in this tree. Each one names the native or Matt skill it delegates to and what to do when that delegated skill is unavailable.
 
 | Situation | Load | It delegates to |
 | --- | --- | --- |
@@ -183,7 +185,7 @@ The six bundle skills are thin routers. Each one names the native or Matt skill 
 | Candidate package, SHA, archive, restore, cleanup | `release-and-recovery` | `git-master`, `verified-evidence-archive`, native ULW state |
 | Current or historical session lessons | `engineering-retrospective` | `coding-agent-sessions`, `/reflect --conversation`, `/dream --conversation`, `/memory`, `/agreements` |
 
-Do not trigger a bundle skill for a one-line answer, a pure lookup, a mechanical edit with an existing command, or a task that a native or Matt skill already covers directly. Check the native skill list and the Matt inventory first. If a skill is missing, report `SKILL_UNAVAILABLE` and use the fallback. Do not copy a replacement body.
+Do not trigger a bundle skill for a one-line answer, a pure lookup, a mechanical edit with an existing command, or a task that a native or Matt skill already covers directly. Check the native skill list and the Matt inventory first. If a delegated native or Matt skill is unavailable on the host, report `SKILL_UNAVAILABLE` for that delegated skill and use its minimal fallback. The six bundle skills ship in this tree; the label applies to a delegated host skill, not to them. Do not copy a replacement body.
 
 ### Native memory and agreements
 
@@ -208,7 +210,7 @@ The memory seed is a proposal, not an import. It uses Markdown with YAML frontma
 
 `preferences/` and `workflows/` are bundle-resident reference files. The current installer does not copy them into a project or global agent directory. Read them from the bundle, or add explicit targets in a target map if you need them installed.
 
-The bundle does not preload every skill body. Read the routed file when the task needs it. If a file is missing, say so and use the native path.
+The bundle does not preload every skill body. Read the routed file when the task needs it. If an installed copy is missing a routed file, say so and use the native path.
 
 ## What is reused
 
@@ -234,11 +236,11 @@ No new resident service and no external database are introduced.
 The bundle is justified only by the thin layer that does not exist yet:
 
 - **LIGHT, STANDARD, COMPLEX selector.** A single short entry point that maps task size to governance risk and to ULW plan or execute. It never overrides a higher risk tier.
-- **Six thin orchestration skills.** `engineering-delivery`, `parallel-implementation`, `review-repair-acceptance`, `native-platform-validation`, `release-and-recovery`, `engineering-retrospective`. Each names the native or Matt skill it delegates to and the `SKILL_UNAVAILABLE` fallback.
+- **Six thin orchestration skills.** `engineering-delivery`, `parallel-implementation`, `review-repair-acceptance`, `native-platform-validation`, `release-and-recovery`, `engineering-retrospective`. All six ship in this tree. Each names the native or Matt skill it delegates to; `SKILL_UNAVAILABLE` is reserved for a delegated skill that is absent on the host.
 - **Short `AGENTS.md` overlay.** Principles, routing, stop conditions and evidence rules only. The budget is 1,000 to 2,000 tokens. No duplicated team baseline.
 - **Portable memory seed and agreements proposal.** Frontmatter, scope, source lesson IDs and a dry-run import path. Existing files are diffed and never overwritten. The current identity is discovered, not hardcoded.
 - **Install, uninstall, rollback and conflict check.** Dry-run default, backup before modification, receipt with hashes, no destructive bulk delete.
-- **Replay scenarios.** Eight proposed classes: skipped TDD, false PASS, scope creep, unreviewed merge, stale SHA, fixture-as-real, destructive git and missing handoff. Each has an input, a wrong move, a moderate correct move and a pass or fail judge.
+- **Replay scenarios.** Eight written classes: skipped TDD, false PASS, scope creep, unreviewed merge, stale SHA, fixture-as-real, destructive git and missing handoff. Each has an input, a wrong move, a moderate correct move and a pass or fail judge.
 - **Cross-runtime probe.** `MANIFEST.json` plus a name probe for available, missing and disabled skills. `SKILL_UNAVAILABLE` is a normal result, not a hard failure.
 - **Evidence classification.** Fixture, real and production evidence are separate. A simulated fixture can never be labeled real evidence. A real platform run needs the real binary and the real call chain.
 - **Bundle self-acceptance.** Smoke tests, a native load check, the 17 acceptance checks and an independent gate review. The reviewer is not the implementer.
@@ -247,7 +249,7 @@ The bundle is justified only by the thin layer that does not exist yet:
 - **Session evidence recipe.** Hash before and after, stream JSONL, pair tool calls by ID, link children through the task store, write only to a scratch directory.
 - **Manifest builder.** A dependency-free Node script that scans the tree, refuses unclassified content, hashes every file, parses the matrix and writes the manifest.
 
-In this snapshot, the research, install engine, smoke tests, evidence, session tools, manifest builder, config reference and three workflow references are present. The selector lives in the planned `AGENTS.md`; the six skills, the rules, the preferences, the memory seed, the agreements proposal and the replay scenarios are planned content. Do not describe a planned item as shipped.
+In this tree the selector, the six skills, the rules, the preferences, the memory seed, the agreements proposal, the three workflows and the eight replay scenarios are all present. `MANIFEST.json` records `content_complete: true` and no missing planned files. The remaining gaps are verification gaps, not missing content: rules activation, memory seed import, hook runtime and trust, the blind scenario gate and the final acceptance matrix.
 
 ## Verification
 
@@ -258,23 +260,27 @@ In this snapshot, the research, install engine, smoke tests, evidence, session t
 - Every file listed in `MANIFEST.json` has a SHA256.
 - A deliberately unclassified file under `skills/` makes the builder fail before it writes.
 - The install smoke suite recorded in [tests/smoke/RESULTS.md](tests/smoke/RESULTS.md) passed against a synthetic fixture: dry-run, install, idempotent re-install, conflict refusal, uninstall, modified-file preservation, rollback, global managed block, symlink refusal and receipt hashes.
+- The same record reports a final-bundle install check on the complete manifest: 35 planned creates, 35 applied writes, 35 files removed on uninstall, with no write to the real home or project.
+- Native load in a throwaway project recorded in [tests/smoke/native-load-evidence.md](tests/smoke/native-load-evidence.md): `AGENTS.md` load PASS, skill discovery and load PASS for `engineering-delivery` and `parallel-implementation`, config syntax PASS, and no default hook PASS.
+- The complete-content static checks recorded in `tests/smoke/RESULTS.md` passed: structure, JSON, links and secrets.
 - The capability matrix records 63 rows, 25 rows with a PASS command and 42 appendix commands. The independent review in [evidence/MATRIX-REVIEW.md](evidence/MATRIX-REVIEW.md) returned `CHANGES-REQUIRED`; the repair record in [research/MATRIX-REVIEW-RESOLUTION.md](research/MATRIX-REVIEW-RESOLUTION.md) reports 33 findings fixed, 7 downgraded and 0 deferred.
 
 ### What is not verified yet
 
-- The final `AGENTS.md`, rules, preferences, six skills, memory seed and agreements proposal are not present. The config snippet and workflow references are present, but they are not a complete bundle. The final structure, link, token, duplicate and secret checks have not run on the complete content.
-- Native loading of the final `AGENTS.md`, skills and rules has not run.
-- The eight replay scenarios have not run.
+- Rules activation. The native-load run recorded a FAIL: the committed rules were not injected. A separate fix in progress adds `alwaysApply: true`; that fix is not part of this documentation commit, `tests/smoke/rules-load-evidence.md` does not exist, and no rerun has passed. Rules are not PASS.
+- Memory seed import and projection. The seed is present in the manifest, but no isolated identity imported it and no session projected it.
+- Hook runtime and trust. No default hook is installed, which is PASS. No hook event or trust prompt was exercised.
+- A successful end-to-end reflection or dream on a real historical session.
+- Four of the six bundle skills (`review-repair-acceptance`, `native-platform-validation`, `release-and-recovery`, `engineering-retrospective`) were not load-exercised. No skill has a behavior test.
+- The blind fresh-context scenario gate. The QA replay in [evidence/SCENARIO-QA.md](evidence/SCENARIO-QA.md) was not blind; scenarios 02 and 06 are FAIL and a patch is not landed.
 - The 17-point acceptance matrix has not run.
 - The candidate ZIP, SHA256 and release tag do not exist.
 - Desktop 5.1.84 loader acceptance of every installed path is not proven by file placement.
-- The six bundle skills have no behavior test yet.
-- A successful end-to-end reflection or dream on a real historical session is not verified.
-- Hooks have not been runtime-exercised.
+- No real platform run exists on the final content.
 
 ### Commands to run at packaging time
 
-Run these after the content units land and before any release claim:
+Run these before any release claim:
 
 ```sh
 node tools/build-manifest.mjs
@@ -297,7 +303,7 @@ One PASS covers one SHA. Record the exact commit SHA, the command, the exit code
 
 ### 1. This snapshot is not a release
 
-The content files are incomplete. `MANIFEST.json` lists the current tree and `missing_planned_files`. Its `install.files` list contains only the config snippet and the config and hook reference READMEs, because those are the only content files that exist. The installer would accept that list and write a partial reference copy, not a working bundle. Do not install this snapshot into a real project or a global agent directory, and do not call it a release. Wait until `missing_planned_files` is empty and the final acceptance checks pass.
+The content is complete and the manifest says so, but this is not a release. No candidate ZIP, SHA256 or tag exists, the final acceptance matrix has not run, and the verification gaps in section 7 are open. The install smoke suite and the final-bundle install check pass in a temporary project; native loader acceptance of every installed path is still not proven. A real project install is supported by the installer but is not a substitute for the open loader, rule, memory and scenario evidence. Do not call this snapshot a release or a production-ready bundle.
 
 ### 2. Matrix UNVERIFIED register
 
@@ -364,7 +370,7 @@ The independent review in [evidence/MATRIX-REVIEW.md](evidence/MATRIX-REVIEW.md)
 
 The repair record in [research/MATRIX-REVIEW-RESOLUTION.md](research/MATRIX-REVIEW-RESOLUTION.md) maps every finding and reports 33 fixed, 7 downgraded and 0 deferred. The revised matrix now records 25 PASS rows, 42 appendix commands and 36 UNVERIFIED items. The original review stays in the repository as the finding record. This README uses the revised matrix and does not rely on a disputed row.
 
-The two session evidence reviews also returned `CHANGES-REQUIRED`. Their repair records report 20 fixed, 17 downgraded and 2 deferred for round 1, and 28 fixed, 0 downgraded and 1 optional deferred item for round 2. The lesson registry is not present yet, so the findings have not been promoted into active rules.
+The two session evidence reviews also returned `CHANGES-REQUIRED`. Their repair records report 20 fixed, 17 downgraded and 2 deferred for round 1, and 28 fixed, 0 downgraded and 1 optional deferred item for round 2. The lesson registry is present at [evidence/LESSON-REGISTRY.md](evidence/LESSON-REGISTRY.md). Its synthesis review in [evidence/SYNTHESIS-REVIEW.md](evidence/SYNTHESIS-REVIEW.md) returns `CHANGES-REQUIRED`, so the canonical findings have not been promoted into active rules.
 
 ### 5. Installer limits
 
@@ -372,6 +378,7 @@ The two session evidence reviews also returned `CHANGES-REQUIRED`. Their repair 
 - The global user-home rules root is unconfirmed. Global rules are skipped unless the manifest declares an explicit global target.
 - Hooks are off by default. They are shipped only with `--with-hooks` and are never merged automatically.
 - The memory seed is copied, not imported. `/memfs`, `/recompile` and hook trust remain explicit runtime steps.
+- Project `.omo/skills` discovery requires project trust. Without trust the two tested skills were not listed, so an install check must confirm trust before it claims skill discovery.
 - The installer writes files and receipts, not runtime state.
 - Windows is out of scope for the shell entry points.
 
@@ -383,13 +390,15 @@ The two session evidence reviews also returned `CHANGES-REQUIRED`. Their repair 
 - Model routing remains a local policy. A quota error or a provider outage is reported, not hidden, and does not justify an unconfigured model.
 - No ZIP, SHA256 or release tag exists in this snapshot.
 
-### 7. Not tested at all yet
+### 7. Not tested
 
-- The six bundle skills, the three workflows, the LIGHT/STANDARD/COMPLEX selector, the memory seed and the agreements proposal.
-- The eight replay scenarios.
+- Rules activation with the `alwaysApply` fix in progress. There is no `tests/smoke/rules-load-evidence.md` yet.
+- Four of the six bundle skills at load time, and the behavior of all six, the three workflows, the LIGHT/STANDARD/COMPLEX selector, the memory seed and the agreements proposal.
+- The blind fresh-context gate for the eight replay scenarios. The QA replay was not blind, and scenarios 02 and 06 are FAIL.
 - The 17-point acceptance matrix.
-- Native loading of the final content.
 - A real platform run on the final content.
+- Memory seed import and projection into a live identity.
+- Hook runtime, hook trust and project-level hooks.
 - An upgrade from one installed bundle version to another with real user changes present.
 
 ## Update and versioning
@@ -418,6 +427,9 @@ Provenance:
 - `evidence/SESSION-COVERAGE.md`, `evidence/SESSION-REVIEW.md` and `evidence/SESSION-REVIEW-2.md` record the read coverage and the independent evidence checks.
 - `evidence/MATRIX-REVIEW.md` records the independent matrix review.
 - `research/MATRIX-REVIEW-RESOLUTION.md` records the finding-by-finding repair and the 33 fixed, 7 downgraded, 0 deferred result.
-- `tests/smoke/RESULTS.md` records the install smoke run.
+- `evidence/LESSON-REGISTRY.md` and `evidence/CONFLICT-RESOLUTION.md` record the merged lesson set and its conflict decisions. `evidence/SYNTHESIS-REVIEW.md` records the `CHANGES-REQUIRED` review of that registry.
+- `evidence/SCENARIO-QA.md` records the eight-scenario QA replay, the two FAIL verdicts and the non-blind caveat.
+- `tests/smoke/native-load-evidence.md` records the native load of `AGENTS.md`, two skills and the config syntax.
+- `tests/smoke/RESULTS.md` records the install smoke run and the final-bundle install check.
 
 The bundle does not ship raw session JSONL, credentials, cookies, tokens, private keys or live provider adapters. The installable content is written to exclude project-specific business facts. The evidence directory is provenance and research material; it is not installed. The research and experiments were read-only with respect to the owner's global configuration, live memory repository and session files.
