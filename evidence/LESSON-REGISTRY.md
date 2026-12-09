@@ -32,8 +32,8 @@ Sources read in full:
       quote: <at most 30 characters>
       strength: E1_DIRECT | E2_REPEATED | E3_INFERRED
   counter_evidence: <opposite evidence or "none found">
-  native_carrier: AGENTS | rules | skill | memory | agreement | hook
-  carrier_note: <skill name or skill-category, or the matrix caveat for an unverified carrier, or "project memory only">
+  native_carrier: AGENTS | rules | skill | memory | agreement | hook | none
+  carrier_note: <skill path and section, rule ID or line, memory note path and line, the deferral sentence for none, "project memory only", or the matrix caveat for an unverified carrier>
   fallback_carrier: <AGENTS | rules | skill | memory | agreement | hook, optional>
   fallback_note: <the exact file and line or section that holds the rule, optional>
   review_disposition: confirmed | corrected | downgraded | dropped
@@ -69,11 +69,12 @@ The active set is capped at 12 `A_ALWAYS`. The final set has exactly 12. The mer
 | Carrier | Active lessons |
 | --- | ---: |
 | AGENTS | 6 |
-| rules | 13 |
-| skill | 21 |
-| memory | 15 |
+| rules | 4 |
+| skill | 11 |
+| memory | 29 |
 | agreement | 15 |
 | hook | 3 |
+| none | 5 |
 
 Carrier caution from the matrix:
 
@@ -81,7 +82,7 @@ Carrier caution from the matrix:
 - `/agreements` isolated commit is verified (`57be98e`), but the durable identity commit path is `UNVERIFIED` (matrix U05). Agreement-carried lessons also stay in `AGENTS` or `rules`.
 - Native memory is verified for the local identity, but `memory.auto_identity` defaults to `path`, so worktrees get separate identities. Memory-carried lessons must name the identity root instead of assuming one shared store.
 
-All 21 `skill` entries now carry a `carrier_note`. Eleven name the bundle skill that owns the rule: `native-platform-validation`, `review-repair-acceptance`, `engineering-delivery`, `parallel-implementation` or `release-and-recovery`. Ten say `skill-category` because no single bundle skill owns the rule. The four entries whose rule text lives in the memory seed now declare `native_carrier: memory` with the exact file and line. Matrix N55 still applies: the six skills exist in the worktree but were not exercised in these sessions.
+All 11 `skill` entries now carry a `carrier_note`. Seven name the bundle skill that owns the rule: `native-platform-validation`, `review-repair-acceptance`, `engineering-delivery` or `release-and-recovery`. Four say `skill-category` because no single bundle skill owns the rule. The carrier audit also resolved 19 previously over-claimed entries: 14 now declare `native_carrier: memory` with the exact note file and line, and 5 declare `native_carrier: none` and are deferred to v0.2.0 with the registry entry as the source. Matrix N55 still applies: the six skills exist in the worktree but were not exercised in these sessions.
 
 ## 3. Replay-scenario coverage
 
@@ -229,7 +230,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "struct RoundCmd"
       strength: E1_DIRECT
   counter_evidence: A docs-only merge can skip the product suite, but still needs a clean tree and a docs check.
-  native_carrier: rules
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/git-and-recovery.md line 19."
   review_disposition: corrected
   review_note: "Round 2 moved L-250fe-01 from #2034 to #2033 and L-250fe-02 to #2773. L-24ae2-05 was demoted from A to B for the partial-merge trigger; its full-merge part folded here. L-253a6-06 folded in as the dual-channel case. Synthesis review: #891 role corrected to custom and #2773 added to the evidence block."
   status: active
@@ -267,7 +269,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "CREATE TABLE"
       strength: E1_DIRECT
   counter_evidence: A declared sample is acceptable when the full input cannot be read. The label must say sample, not absence.
-  native_carrier: rules
+  native_carrier: none
+  carrier_note: "No shipped carrier; registry-only evidence; deferred to v0.2.0 with this entry as the source."
   review_disposition: corrected
   review_note: "Round 1 fixed L-24ae2-09 by adding #4021. Round 1 fixed L-25081-02 by moving it to #1043. Round 2 fixed L-250fe-06 by moving it to #3753. L-253a6-05 folded in as the exit-code case. Synthesis review: #4021 is now in the evidence block and #238 role corrected to custom."
   status: active
@@ -401,7 +404,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "不得把尚未完成的现场事项标为通过"
       strength: E1_DIRECT
   counter_evidence: An internal experiment can be called complete without field validation. The label must still say what it does not prove.
-  native_carrier: rules
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/delivery.md line 25 (counts and deferred/dropped); memory/memory-seed/notes/engineering/review-and-acceptance.md line 32 (verified/unverified and READY)."
   review_disposition: corrected
   review_note: "Round 2 moved L-250fe-08 and L-250fe-31 to #5088 and L-250fe-07 to #3890. L-24b91-12 and L-24ae2-23 folded in as the missing-evidence and partial-completion cases."
   status: active
@@ -478,7 +482,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "collision: True"
       strength: E1_DIRECT
   counter_evidence: A single-field key or a human-readable label does not need hashing.
-  native_carrier: rules
+  native_carrier: none
+  carrier_note: "No shipped carrier; registry-only evidence; deferred to v0.2.0 with this entry as the source."
   review_disposition: downgraded
   review_note: Round 1 fixed the locator. The synthesis demoted it from A_ALWAYS to B_CONDITIONAL because the rule only applies when an identity has multiple fields. This kept the A_ALWAYS set at 12.
   status: active
@@ -519,7 +524,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "一次探测有两次 HTTP 调用"
       strength: E2_REPEATED
   counter_evidence: If the probe is a process flag and one call handles one endpoint, a shared pipeline can be safe. That invariant must be tested before relying on it.
-  native_carrier: rules
+  native_carrier: none
+  carrier_note: "No shipped carrier; registry-only evidence; deferred to v0.2.0 with this entry as the source."
   review_disposition: corrected
   review_note: "The report already labels this B_CONDITIONAL with E2. No round-1 or round-2 review touched it. Synthesis review: #2338 changed to #2331, role corrected to custom, and the quote completed to \"一次探测有两次 HTTP 调用\"."
   status: active
@@ -539,8 +545,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "脚本解冲突后必须编译验证"
       strength: E2_REPEATED
   counter_evidence: A pure text merge with no code semantics can skip the full test suite. It still needs a diff check.
-  native_carrier: skill
-  carrier_note: "skill-category: no single bundle skill names scripted conflict resolution; N55 says the six skills were not exercised in these sessions."
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/git-and-recovery.md line 20."
   review_disposition: confirmed
   review_note: "No review finding. Kept at B_CONDITIONAL. Synthesis review: role corrected to assistant; carrier marked as skill-category."
   status: active
@@ -566,8 +572,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "15 分钟时限"
       strength: E2_REPEATED
   counter_evidence: A security review of a large diff may need more than 15 minutes. Split it by attack surface instead of removing the time box.
-  native_carrier: skill
-  carrier_note: "skill-category: the time-box and non-empty-verdict rule spans review-repair-acceptance and parallel-implementation; N55 says the six skills were not exercised in these sessions."
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/review-and-acceptance.md line 16."
   review_disposition: downgraded
   review_note: "Round 1 downgraded L-253a6-09 to B_CONDITIONAL/E3 because its source was an assistant summary. The synthesis merged it with the stronger L-25650-12 tool result and kept the class at B. Synthesis review: carrier marked as skill-category."
   status: active
@@ -587,7 +593,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "lane_capacity"
       strength: E2_REPEATED
   counter_evidence: If the tool offers priority lanes, a reserve may be unnecessary. A single-child task needs no reserve.
-  native_carrier: rules
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/context-and-orchestration.md line 20."
   review_disposition: corrected
   review_note: Round 1 left L-24ae2-15 at B/E2. The synthesis split L-24b91-20 into this capacity rule and L-WAIT-NOTIFY-01 for polling.
   status: active
@@ -648,8 +655,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "livescreen_procs"
       strength: E1_DIRECT
   counter_evidence: If only system-level totals matter, process-level empty columns do not change the conclusion. Say so explicitly.
-  native_carrier: skill
-  carrier_note: "skill-category: no bundle skill owns sampling-period design; N55 says the six skills were not exercised in these sessions."
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/platform-validation.md line 33."
   review_disposition: downgraded
   review_note: "Round 1 downgraded L-25081-10 to B/E3 and added the raw sample #1266. No further change. Synthesis review: carrier marked as skill-category."
   status: active
@@ -689,8 +696,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: '"reason": "storage_error"'
       strength: E1_DIRECT
   counter_evidence: Some systems have no errors[] and only expose status. Then label the conclusion as based on the outer status.
-  native_carrier: skill
-  carrier_note: "skill-category: no bundle skill owns structured-error field priority; N55 says the six skills were not exercised in these sessions."
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/platform-validation.md line 39."
   review_disposition: corrected
   review_note: "Round 1 moved the primary locator from assistant #1046 to the parsed output #1043. Synthesis review: carrier marked as skill-category."
   status: active
@@ -728,7 +735,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "0.024 GB/day"
       strength: E1_DIRECT
   counter_evidence: A whole-volume capacity warning is still useful for operations. The error is using it as the product's own runway.
-  native_carrier: rules
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/platform-validation.md line 31."
   review_disposition: corrected
   review_note: "Round 1 fixed L-25081-03 and L-25081-04 locators and L-25081-13. L-25081-17 stayed E3 and was folded in as the independent-check step. L-253a6-10 folded in as the domain rule. Synthesis review: #1319 added as the measured runway example."
   status: active
@@ -754,8 +762,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "连续 3 次"
       strength: E2_REPEATED
   counter_evidence: A small stable payload may need one round. The rule triggers on variable large responses and external latency.
-  native_carrier: skill
-  carrier_note: "skill-category: no bundle skill owns real-platform budget measurement; N55 says the six skills were not exercised in these sessions."
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/platform-validation.md line 32."
   review_disposition: corrected
   review_note: "Round 2 moved L-24b91-09 from #2371 to #2407 and simplified the L-24b91-08 quote. L-25081-19 stays E3 and was folded in as the repeat-success rule. Synthesis review: carrier marked as skill-category."
   status: active
@@ -781,8 +789,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "可省略 room_id 回显"
       strength: E1_DIRECT
   counter_evidence: An internal protocol with a stable version can use a generated fixture. It still needs a shape contract.
-  native_carrier: skill
-  carrier_note: "skill-category: native-platform-validation covers the fixture boundary but not payload shape; N55 says the six skills were not exercised in these sessions."
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/platform-validation.md line 24."
   review_disposition: corrected
   review_note: "Round 1 moved L-25081-05 from assistant #928 to the source grep #921. L-253a6-07 folded in as the optional-field case. Synthesis review: carrier marked as skill-category."
   status: active
@@ -802,8 +810,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "F3 (Low): STILL OPEN"
       strength: E1_DIRECT
   counter_evidence: Logic constants that are not platform-dependent do not need cfg tests.
-  native_carrier: skill
-  carrier_note: "Named skill: native-platform-validation. N55: the six bundle skills exist in the worktree but were not exercised in these sessions."
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/platform-validation.md line 25."
   review_disposition: confirmed
   review_note: "No review finding touched this lesson. It stays B/E1. Synthesis review: carrier named."
   status: active
@@ -829,8 +837,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "duration:3.52s tools:0"
       strength: E1_DIRECT
   counter_evidence: A local deterministic tool does not need a model smoke. A real output can still be a quota-limited success; record the window.
-  native_carrier: skill
-  carrier_note: "skill-category: no bundle skill owns model-capability probing; N55 says the six skills were not exercised in these sessions."
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/context-and-orchestration.md line 36."
   review_disposition: corrected
   review_note: "Round 2 moved L-250fe-10 from assistant #91 to #89. Round 1 fixed L-253a6-11. The synthesis folded the availability-probe lesson into this one. Synthesis review: #109 role corrected to custom; carrier marked as skill-category."
   status: active
@@ -1028,7 +1036,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "不增加 Rust CLI 发布 kind 参数"
       strength: E1_DIRECT
   counter_evidence: If one component owns both computation and publication, a single kind may be correct. The split is for two components with different write authority.
-  native_carrier: rules
+  native_carrier: none
+  carrier_note: "No shipped carrier; registry-only evidence; deferred to v0.2.0 with this entry as the source."
   review_disposition: confirmed
   review_note: "Round 2 confirmed the Owner decision at #740. The synthesis kept it at B_CONDITIONAL."
   status: active
@@ -1567,7 +1576,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "SPEC is not approved"
       strength: E1_DIRECT
   counter_evidence: If the frozen document can be edited and the Owner authorizes a revision, issue a new revision instead of an addendum.
-  native_carrier: rules
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/delivery.md line 20."
   review_disposition: corrected
   review_note: "Round 1 confirmed the locator. Synthesis review: #318 role corrected to custom."
   status: active
@@ -1667,8 +1677,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "restricted to read-only"
       strength: E1_DIRECT
   counter_evidence: A static reviewer can still find traceability defects. It cannot replace the only execution evidence.
-  native_carrier: skill
-  carrier_note: "skill-category: no bundle skill owns delegate execution preflight; N55 says the six skills were not exercised in these sessions."
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/context-and-orchestration.md line 30."
   review_disposition: confirmed
   review_note: "Round 1 confirmed the locator. Synthesis review: carrier marked as skill-category."
   status: active
@@ -1732,8 +1742,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "test defs at RED"
       strength: E1_DIRECT
   counter_evidence: A commit that explicitly deletes tests is different. The rule is for an unexplained count change.
-  native_carrier: skill
-  carrier_note: "Named skill: review-repair-acceptance. Rule 5 governs test deletion and weakening; N55 says the six skills were not exercised in these sessions."
+  native_carrier: none
+  carrier_note: "No shipped carrier; registry-only evidence; deferred to v0.2.0 with this entry as the source."
   review_disposition: corrected
   review_note: "Round 2 moved L-250fe-24 from assistant #749 to the tool result #748. Synthesis review: carrier named."
   status: active
