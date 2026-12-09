@@ -1,33 +1,62 @@
 # B. OmO Native 会话读取能力
 
-日期: 2026-12-09
-版本: `omo 5.1.58 (engine: senpi 2026.11.2-1; scheme nodef)`
-范围: `/Applications/OmO.app/Contents/Resources/omo-runtime/darwin-arm64`、`omo` CLI、Desktop userdata、官方随包 skill、七个目标 Session。
-只读声明: 本笔记没有修改、删除、截断或覆盖任何 Session 文件。七个源文件在读取前后 SHA256 一致。所有导出只写到 `/tmp`。
+日期: 2026-12-09（版本更正后用 app-bundle 重跑）
+版本 split:
+- Desktop app-bundle / 当前会话: `omo 5.1.84 (engine: senpi 2026.11.23)`，`OMO_BIN=/Applications/OmO.app/Contents/Resources/omo-runtime/darwin-arm64/omo`，`OMO_NATIVE_SURFACE=desktop`。本文 `[5.1.84]` 指这个二进制、它的 CLI 和当前会话的 eval 工具。
+- Standalone CLI: `omo 5.1.58 (engine: senpi 2026.11.2-1; scheme nodef)`，`/Users/songshiyao/.local/bin/omo`。本文 `[5.1.58]` 指这个二进制。
+范围: app-bundle 5.1.84、standalone 5.1.58（仅用于差异）、Desktop userdata、官方随包 skill、七个目标 Session。
+只读声明: 本笔记没有修改、删除、截断或覆盖任何 Session 文件。七个源文件在读取前后 SHA256 一致。app-bundle 5.1.84 的检查同样只读。所有导出只写到 `/tmp`。
 
 ## 0. 结论速览
 
-1. Native 的 `thread list/read` 是“当前可见线程”接口，不是历史 Session 归档接口。CLI 只列出 2 个 live/held endpoint；eval 工具列出 202 个，其中 200 个是 `resumable/inactive`，另有 180 个被丢弃（`inactive_dropped`），列表本身声明 `listing: incomplete`。
-2. 七个目标 Session 中，只有 `01a25650` 能被 Native `thread_read` 读到。它是 live 线程，返回 `source: live_host` 的 60 个 item；同一 Session 的磁盘 JSONL 有 1,409 条 `message` 记录，所以 live 读取不是完整归档。
-3. 另外六个目标 Session 不在 `thread_list` 的 202 条内；`thread_read` 返回 `not_found`，CLI 也返回 `not_found`。Native 没有按 Session ID 直接读取任意历史 JSONL 的命令或工具。
-4. Native 没有 Session 内容搜索命令或工具。随包的 `coding-agent-sessions` skill 有 `find-agent-sessions.py`，但它扫描 `~/.omo/agent/sessions` 等 agent store，不扫描 Desktop 的 `~/.omo/desktop/userdata/omo-sessions/...`；对目标 Session 的 `read` 返回 `count: 0`。
-5. `omo --export <session.jsonl> <out.html>` 可用，且对历史 Desktop Session 有效。实测 `01a24705` 导出为 9,892,539 字节 HTML，内含 1,671 条原始 records，源文件 SHA256 不变。CLI 导出只产出 HTML；TUI `/export` 才按 `.jsonl` 扩展名导出 JSONL。
+1. `[5.1.84]` 的 CLI `thread list --all-scope --json` 和 eval `thread_list` 都返回 202 条: 2 个 live，200 个 resumable/inactive，`inactive_truncated: true`，`inactive_dropped: 180`。`[5.1.58]` 的 CLI 只返回 2 条 live，且没有 `--state`。两种版本都不是完整历史索引。
+2. 七个目标中只有 `01a25650` 在 202 条内，且是 live。`[5.1.84]` 和 `[5.1.58]` 的 live read 都返回 `source: live_host` 的 60 个 item；同一 Session 的磁盘 JSONL 有 1,409 条 `message` 记录，所以 live read 不是完整归档。
+3. 另外六个目标不在 202 条内。`[5.1.84]` CLI/read 和 `[5.1.58]` CLI/read 都返回 `not_found`。`[5.1.84]` 能读列表内 inactive（如 `01a258e0`、`1cdaca15`）的 `session_jsonl`；`[5.1.58]` 不能读这些 inactive。Native 没有按 Session ID 直接读取任意历史 JSONL 的命令或工具。
+4. 两种版本都没有 Session 内容搜索命令或工具。随包的 `coding-agent-sessions` skill 有 `find-agent-sessions.py`，但它扫描 `~/.omo/agent/sessions` 等 agent store，不扫描 Desktop 的 `~/.omo/desktop/userdata/omo-sessions/...`；对目标 Session 的 `read` 返回 `count: 0`。
+5. 两种版本的 `--export` 都可用。`[5.1.84]` 导出 `01a24705` 为 9,786,937 字节 HTML，`[5.1.58]` 为 9,892,539 字节 HTML；两者都是 1,671 条 records，源文件 SHA256 不变。CLI 导出只产出 HTML；5.1.84 TUI `/export` 才按 `.jsonl` 扩展名导出 JSONL。
 6. 子 Agent 关联是文件级的：`senpi-task/tasks/<taskId>.json` 有 `parent_session_id`、`root_session_id`、`child_session_id`、`depth`、`execution_mode`；子 Session JSONL 的 `session.spawnedBy` 有 `parentSessionId`、`rootSessionId`、`taskId`。`task_output` 只能读当前 Session 的子任务，不能读历史子任务。
 7. Desktop 有一个 SQLite 索引 `~/.omo/desktop/userdata/state.sqlite`，但它是 UI 投影，不是完整归档。`projection_threads` 有 39 条，`projection_thread_messages` 只有 2,955 条 user/assistant 文本，没有工具调用和工具结果。
 8. 七个目标的完整读取，唯一可靠路径是只读流式解析 `thread-<sessionId>-*.jsonl`。子 Session 用 task store 和 `spawnedBy` 关联。规范化 transcript 只能做交叉核对，不能代替原始 JSONL。
 
 ## 1. Q1: Native Session List
 
-### 1.1 CLI
+### 1.1 `[5.1.84]` CLI
 
 命令:
 
 ```bash
-omo thread --help
-omo thread list --all-scope --json
+"$OMO_BIN" thread --help
+"$OMO_BIN" thread list --all-scope --json
+"$OMO_BIN" thread list --json
+"$OMO_BIN" thread list --state inactive --all-scope --json
 ```
 
-`omo thread --help` 的完整子命令是:
+`[5.1.84]` 的 `thread --help` 是:
+
+```text
+usage: omo thread <list|send|read|close> [options] [--json]
+
+  list      [--all-scope] [--state opening|running|idle|inactive|archived[,...]]  (repeatable; default: all but archived)
+  read      <target> [--limit <items>] [--max-bytes <n>] [--cursor <c>]
+  close     <target> [--force | --graceful [--wait-ms <n>]] [--idempotency-key <k>]
+
+  <target>/<session> takes a thread id, session id, alias, exact name, unique id prefix,
+                or <device>/<thread>
+```
+
+`[5.1.84]` 的真实结果:
+
+- `thread list --all-scope --json`: 202 条，status 为 2 live + 200 resumable，state 为 1 running + 1 idle + 200 inactive，`inactive_truncated: true`，`inactive_dropped: 180`，`remote_unavailable: "host_unavailable"`。5.1.84 的 CLI 输出没有 `listing` 和 `unanswered_endpoints` 字段。
+- `thread list --json`（不带 `--all-scope`）: 6 条，全部来自当前 workspace，2 live + 4 resumable。
+- `thread list --state inactive --all-scope --json`: 200 条，全部 resumable。
+- `thread list --state archived --all-scope --json`: 0 条。
+- 行字段: `thread`、`name`、`unnamed`、`status`、`state`、`model`、`activity`、`cwd`、`created_at`、`updated_at`、`link`、`surface`、`controls`、`engine_version`。5.1.84 的 CLI 行没有 `sessionPath`；路径要用 glob 或 `state.sqlite.provider_session_runtime`。
+
+结论: `[5.1.84]` CLI 能列出有上限的 inactive/resumable 线程，但仍是 202 条、180 条 dropped，且没有分页。七个目标只覆盖 `01a25650`。
+
+### 1.2 `[5.1.58]` CLI
+
+`[5.1.58]` 的 `thread --help` 是旧接口:
 
 ```text
 usage: omo thread <list|send|read|bind|unbind|rebind|bindings|report|answer|outbox|ack> [options] [--json]
@@ -35,20 +64,26 @@ usage: omo thread <list|send|read|bind|unbind|rebind|bindings|report|answer|outb
   list      [--all-scope]
   read      <target> [--limit <items>] [--max-bytes <n>] [--cursor <c>]
   ...
-  --all-scope  resolve sessions in every workspace, not only this directory's
-  --json       print the result as one JSON value
 ```
 
-`omo thread list --all-scope --json` 的真实结果长度是 2，两条都是 `status: live`、`activity: idle`、`endpoint_kind: rpc_host`:
+`[5.1.58]` 没有 `--state`。实测:
+
+```text
+$ omo thread list --state inactive --all-scope --json
+exit 2
+omo thread list: unknown option '--state'
+```
+
+`[5.1.58]` 的 `thread list --all-scope --json` 只有 2 条 live，字段是 `sessionId`、`durableSessionId`、`sessionPath`、`cwd`、`kind`、`status`、`activity`、`model`、`thread_id`、`name`、`surface`、`alive` 等:
 
 | sessionId | durableSessionId / thread_id | status | activity | cwd | sessionPath |
 | --- | --- | --- | --- | --- | --- |
 | rpc-1 | 01a258d5-a1f1-7000-bdcc-1f80a1cde7a9 | live | idle | `/Users/songshiyao/projects/livescreen-v3` | `.../thread-01a258d5-...-1796786725418-4.jsonl` |
 | rpc-2 | 01a25650-994d-7000-a122-0343ae6b0604 | live | idle | `/Users/songshiyao/projects/livescreen-v3` | `.../thread-01a25650-...-1796744452485-2.jsonl` |
 
-结论: CLI 的 `thread list` 只列出当前 live/held endpoint。`--all-scope` 只是把 workspace 范围扩大，不会把历史 Session 从磁盘列出来。它给出的 `sessionPath` 是可直接读取的 JSONL 路径，这是 CLI 列表最有用的字段。
+结论: `[5.1.58]` CLI 只列 live/held endpoint，不能列 inactive。`sessionPath` 是 5.1.58 列表最有用的字段，但 5.1.84 不再在 list 行里返回它。
 
-### 1.2 eval 工具
+### 1.3 eval 工具（当前 5.1.84）
 
 在 eval cell 中调用:
 
@@ -68,6 +103,8 @@ tool.thread_list({
 - `inactive_dropped: 180`
 - `listing: "incomplete"`
 - `unanswered_endpoints: 1`
+
+`[5.1.84]` 的 CLI 和 eval 工具条数相同，但 CLI 不输出 `listing`/`unanswered_endpoints`；eval 工具输出 `listing: "incomplete"` 和 `unanswered_endpoints: 1`。上面 eval 快照把两个 live 都归为 `idle`；稍后的 CLI 快照是 `running: 1` + `idle: 1`，state 会随当前 turn 活动变化。
 
 工具 schema 的 `state` 取值是 `opening | running | idle | inactive | archived`，默认列出除 `archived` 以外的所有状态。这个工具确实覆盖了一部分 inactive/resumable 历史线程，但覆盖是有上限、不可分页的。`inactive_dropped` 的来源可以在 `plugin/extensions/omo.js` 中看到:
 
@@ -96,7 +133,7 @@ return {
 | 01a24705-c544-7000-8d43-d2ef1ee1a6a7 | 否 | 不在列表 |
 | 01a24ae2-fab1-7000-b023-0feea5c83a8f | 否 | 不在列表 |
 
-结论: eval 工具能列出少量历史线程，但它不是完整历史索引，7 个目标只覆盖 1 个。CLI 和 eval 工具的结果不一致: CLI 是 live endpoint 列表，eval 工具是 live + 受截断的 resumable 列表。
+结论: `[5.1.84]` eval 工具能列出少量历史线程，但它不是完整历史索引，7 个目标只覆盖 1 个。`[5.1.84]` CLI 和 eval 工具在条数上一致；`[5.1.58]` CLI 只列 live endpoint，不能列 inactive。
 
 ## 2. Q2: Native Session Read
 
@@ -106,7 +143,7 @@ return {
 omo thread read <target> [--limit <items>] [--max-bytes <n>] [--cursor <c>] [--all-scope] [--json]
 ```
 
-`omo thread --help` 只写了 `--limit`、`--max-bytes`、`--cursor`，`--all-scope` 写在帮助末尾的全局选项里。`omo thread read <target> --json --limit 1` 的一个真实输出形状是:
+`[5.1.84]` 的 `thread --help` 把 `read` 写成 `<target> [--limit <items>] [--max-bytes <n>] [--cursor <c>]`，`--all-scope` 是全局选项；`<target>` 支持 thread id、session id、alias、精确名称、唯一前缀、`<device>/<thread>`。`[5.1.58]` 的 read 语法相同，但目标解析更窄，且没有 `--state`。`[5.1.84]` 的 `thread read <target> --json --limit 1` 一个真实输出形状是:
 
 ```json
 {
@@ -123,6 +160,8 @@ omo thread read <target> [--limit <items>] [--max-bytes <n>] [--cursor <c>] [--a
 ```
 
 `source_incomplete` 不是每条 CLI 输出都有；在非 live 的 `session_jsonl` 读取里才会出现。
+
+`[5.1.84]` 的 read 能读列表内 inactive: `01a258e0` 返回 8 个 item，`source: session_jsonl`，`source_incomplete: true`；`1cdaca15` 返回 `source: session_jsonl`，`source_incomplete: true`。`[5.1.58]` 对这两个都返回 `not_found`，即使加 `--all-scope`。live 的 `01a25650` 在两个版本都返回 60 个 item，`source: live_host`。
 
 不带 `--json` 时，输出是 `[role] <content>`，并在截断时打印 `(truncated; continue with --cursor <c>)`。
 
@@ -158,45 +197,45 @@ tool.thread_read({
 
 ### 2.3 实测结果
 
-| 目标 | Native CLI | eval `thread_read` | 说明 |
-| --- | --- | --- | --- |
-| 01a25650 (live) | 成功 | 成功 | `source: live_host`，60 个 item（28 assistant / 27 tool / 4 user / 1 system），`truncated: false` |
-| 01a258e0 (inactive, 小会话) | 未测 | 成功 | `source: session_jsonl`，`source_incomplete: true`，8 个 item |
-| 1cdaca15 (inactive, 非七目标) | `not_found`（即使 `--all-scope`） | 成功 | `source: session_jsonl`，`source_incomplete: true`；`max_bytes: 1` 时 `truncated: true` |
-| 01a253a6 | `not_found` | `not_found` | 不在 202 条内 |
-| 01a250fe | `not_found` | `not_found` | 不在 202 条内 |
-| 01a25081 | `not_found` | `not_found` | 不在 202 条内 |
-| 01a24b91 | `not_found` | `not_found` | 不在 202 条内 |
-| 01a24705 | `not_found` | `not_found` | 不在 202 条内 |
-| 01a24ae2 | `not_found` | `not_found` | 不在 202 条内 |
+| 目标 | 5.1.84 CLI | 5.1.58 CLI | eval `thread_read` (5.1.84) | 说明 |
+| --- | --- | --- | --- | --- |
+| 01a25650 (live) | 成功 | 成功 | 成功 | `source: live_host`，60 个 item（28 assistant / 27 tool / 4 user / 1 system），`truncated: false` |
+| 01a258e0 (inactive, 小会话) | 成功 | `not_found` | 成功 | `source: session_jsonl`，`source_incomplete: true`，8 个 item |
+| 1cdaca15 (inactive, 非七目标) | 成功 | `not_found`（即使 `--all-scope`） | 成功 | `source: session_jsonl`，`source_incomplete: true`；`max_bytes: 1` 时 `truncated: true` |
+| 01a253a6 | `not_found` | `not_found` | `not_found` | 不在 202 条内 |
+| 01a250fe | `not_found` | `not_found` | `not_found` | 不在 202 条内 |
+| 01a25081 | `not_found` | `not_found` | `not_found` | 不在 202 条内 |
+| 01a24b91 | `not_found` | `not_found` | `not_found` | 不在 202 条内 |
+| 01a24705 | `not_found` | `not_found` | `not_found` | 不在 202 条内 |
+| 01a24ae2 | `not_found` | `not_found` | `not_found` | 不在 202 条内 |
 
-两个 `not_found` 的原文不同:
+`not_found` 的原文按版本不同:
 
-- eval 工具: `No online device of this account holds session <id>.`
-- CLI: `No visible thread matches "<id>" in the daemon-wide scope.`
+- `[5.1.84]` eval 工具和 CLI: `No online device of this account holds session <id>.`
+- `[5.1.58]` CLI: `No visible thread matches "<id>" in the daemon-wide scope.`
 
 ### 2.4 为什么 live 读取不是完整归档
 
-`01a25650` 的 `thread_read` 返回 60 个 item，`source: live_host`。同一 Session 的磁盘 JSONL 有:
+`01a25650` 的 live read 在 `[5.1.84]` 和 `[5.1.58]` 都返回 60 个 item，`source: live_host`。同一 Session 的磁盘 JSONL 有:
 
 - 2,705 行
 - 1,409 条 `message`
 - 9 条 user、661 条 assistant、739 条 toolResult
 
-`thread_read` 的 60 个 item 不是这 1,409 条 message 的完整映射。实测第一条 item 是 closeout 阶段的 tool result（`Successfully wrote ... release-ledger.jsonl`），不是会话开头的 goal；这个 Session 还有 2 条 `compaction` 记录。live host 返回的是当前上下文视图，可能已经过压缩。源码路径可以解释这一点: `plugin/extensions/omo.js` 中 live 分支使用 `e.entries()` / `e.getMessages()`，非 live 分支才用 `wbe({kind: "jsonl", path: i.session_path, live_host_present: false, view: "messages"})`。非 live 分支的 `source_incomplete` 被设置为 `!0 !== e.live_host_present`，UI 文案是 `read from the session file; may lag the live thread`。
+这 60 个 item 不是这 1,409 条 message 的完整映射。实测第一条 item 是 closeout 阶段的 tool result（`Successfully wrote ... release-ledger.jsonl`），不是会话开头的 goal；这个 Session 还有 2 条 `compaction` 记录。live host 返回的是当前上下文视图，可能已经过压缩。源码路径可以解释这一点: `plugin/extensions/omo.js` 中 live 分支使用 `e.entries()` / `e.getMessages()`，非 live 分支才用 `wbe({kind: "jsonl", path: i.session_path, live_host_present: false, view: "messages"})`。非 live 分支的 `source_incomplete` 被设置为 `!0 !== e.live_host_present`，UI 文案是 `read from the session file; may lag the live thread`。
 
 结论: `thread_read` 适合“看另一个线程现在在说什么”，不适合“重建一个历史 Session 的完整 transcript”。完整 transcript 必须读原始 JSONL。
 
 ## 3. Q3: Native Session Search
 
-Native 没有 Session 内容搜索命令或工具:
+`[5.1.84]` 和 `[5.1.58]` 都没有 Session 内容搜索命令或工具:
 
 - `omo --help` 没有 `search`。
-- `omo thread --help` 没有 `search`。
+- `omo thread --help` 没有 `search`；5.1.84 只有 `list|send|read|close`，5.1.58 是旧的 list/send/read/bind/... 接口。
 - `omo-thread-client.js` 和 `omo.js` 中没有 `session_search`、`session_read`、`session_list` 这些 OpenCode 风格的工具名。
 - eval 工具目录只有 `thread_list`、`thread_read`、`thread_send`、`thread_handoff`、`thread_interrupt`、`thread_close`、`thread_rename`、`thread_set_model`、`thread_set_reasoning`、`thread_archive` 等，没有 `session_search`。
 
-随包的官方 skill `coding-agent-sessions` 提供了一个本地 finder:
+随包的官方 skill `coding-agent-sessions`（来自 5.1.84 app-bundle 的 skill 目录）提供了一个本地 finder:
 
 ```bash
 python3 -B scripts/find-agent-sessions.py list
@@ -243,8 +282,9 @@ python3 -B scripts/find-agent-sessions.py read 01a24705-c544-7000-8d43-d2ef1ee1a
 
 | 来源 | 可用元数据 |
 | --- | --- |
-| `thread_list` eval 行 | `thread`、`name`、`unnamed`、`status`（live/resumable）、`state`（idle/inactive）、`model {provider,id}`（live）、`activity`、`cwd`、`created_at`、`updated_at`、`link`、`surface`、`controls`、`engine_version` |
-| CLI `thread list` 行 | `sessionId`（rpc-N）、`durableSessionId`、`sessionPath`、`cwd`、`kind`、`attachments`、`retain_on_disconnect`、`status`、`idleMs`、`tool_child`、`archived`、`settled`、`activity`、`model`、`generation`、`hostInstanceId`、`memory`、`socket`、`endpoint_kind`、`controls`、`thread_id`、`name`、`created_at`、`updated_at`、`endpoint`、`surface`、`alive`、`link` |
+| `thread_list` eval 行（5.1.84） | `thread`、`name`、`unnamed`、`status`（live/resumable）、`state`（running/idle/inactive）、`model {provider,id}`（live）、`activity`、`cwd`、`created_at`、`updated_at`、`link`、`surface`、`controls`、`engine_version` |
+| `[5.1.84]` CLI `thread list` 行 | `thread`、`name`、`unnamed`、`status`、`state`、`model`、`activity`、`cwd`、`created_at`、`updated_at`、`link`、`surface`、`controls`、`engine_version`；没有 `sessionPath` |
+| `[5.1.58]` CLI `thread list` 行 | `sessionId`（rpc-N）、`durableSessionId`、`sessionPath`、`cwd`、`kind`、`attachments`、`retain_on_disconnect`、`status`、`idleMs`、`tool_child`、`archived`、`settled`、`activity`、`model`、`generation`、`hostInstanceId`、`memory`、`socket`、`endpoint_kind`、`controls`、`thread_id`、`name`、`created_at`、`updated_at`、`endpoint`、`surface`、`alive`、`link` |
 | `thread_read` | `thread`、`link`、`items`、`truncated`、`source`、`source_incomplete`，可选 `next_cursor`、`error_note`；item 只有 `seq/role/content` |
 | JSONL `session` header | `id`、`version`、`timestamp`、`cwd`，子 Session 另有 `spawnedBy {parentSessionId, rootSessionId, taskId}` |
 | JSONL `session_info` | `name` |
@@ -263,43 +303,38 @@ python3 -B scripts/find-agent-sessions.py read 01a24705-c544-7000-8d43-d2ef1ee1a
 
 已确认的入口:
 
-- `omo --help` 顶层写了 `--session <file>`。这是 CLI 从 Session 文件继续的入口。
-- `omo` 二进制内嵌的 pi help 更完整: `--session <path|id>`（`Use specific session file or partial UUID`）、`--continue, -c`（`Continue previous session`）、`--resume, -r`（`Select a session to resume`）、`--session-dir <dir>`（`Directory for session storage and lookup`）。这些不在 `omo --help` 的顶层摘要里。
-- TUI `/import <path.jsonl>`，说明是 `Import and resume a session from a JSONL file`。TUI `/export` 的说明是 `Export session (HTML default, or specify path: .html/.jsonl)`。
-- Desktop 有 IPC channel `omo.sessionResume`，属于 Desktop-only 的历史恢复入口。
+- `[5.1.84]` app-bundle `$OMO_BIN --help` 的 Options 包含 `--session <path|id>`（`Use specific session file or partial UUID`）、`--continue, -c`（`Continue previous session`）、`--resume, -r`（`Select a session to resume`）、`--session-dir <dir>`（`Directory for session storage and lookup`）、`--spawned-by <json>`（fresh session ancestry）。
+- `[5.1.84]` TUI `/import <path.jsonl>` 是 `Import and resume a session from a JSONL file`；`/export` 是 `Export session (HTML default, or specify path: .html/.jsonl)`。
+- `[5.1.58]` standalone 的顶层 `omo --help` 只写了 `--session <file>`；`omo --export` 可用；`--continue`/`--resume` 未在 5.1.58 上实跑，不能假定与 5.1.84 相同。
+- Desktop 有 IPC channel `omo.sessionResume`（5.1.84 app.asar），属于 Desktop-only 的历史恢复入口。
 
-没有执行 `omo --session <file>` 的真实模型回合，因为那会启动 live turn，超出本次只读调研。`omo --session <file>` 的行为按 `omo --help` 记录，标记为“有文档、未实跑”。
+没有执行 `omo --session <file>` 的真实模型回合，因为那会启动 live turn，超出本次只读调研。5.1.58 的 `--session <file>` 按 `omo --help` 记录，5.1.84 的 `--session <path|id>` 按 `$OMO_BIN --help` 记录；两者都标记为“有文档、未实跑”。
 
 `thread_send` 是写操作；对 `resumable/inactive` 线程是否会自动唤醒/恢复，本次未实测，不建议作为只读读取路径。
 
 ### 5.2 Export
 
-`omo --help` 的顶层摘要没有列出 `--export`，但 `omo` 二进制接受该参数；内嵌 pi help 明确写了 `--export <file> Export session file to HTML and exit`。
+`[5.1.84]` app-bundle `--help` 明确写 `--export <file> Export session file to HTML and exit`；`[5.1.58]` 顶层 `omo --help` 没列出 `--export`，但命令可用。
 
-已实测的 Native CLI 导出:
+两个版本的实测导出:
 
-```bash
-omo --export /Users/songshiyao/.omo/desktop/userdata/omo-sessions/omo-23f6353a0c095a66920e90e97a78f060/thread-01a24705-...jsonl /tmp/omo-export-01a24705.html
-```
+| 版本 | 命令 | 输出 bytes | entries | 源 SHA256 |
+| --- | --- | --- | --- | --- |
+| 5.1.84 | `"$OMO_BIN" --export ... /tmp/omo-export-5184-01a24705.html` | 9,786,937 | 1,671 | 前后一致 |
+| 5.1.58 | `omo --export ... /tmp/omo-export-01a24705.html` | 9,892,539 | 1,671 | 前后一致 |
 
-结果:
+两个版本都 exit 0，stdout 都是 `Exported to: <path>`。源文件 SHA256 都是 `36c3fe5b9b4a0265cfc84f8f9490ff0a9d9e19fcea96bac8084d179f9661c8a3`。HTML 内嵌 `<script id="session-data" type="application/json">`，base64 解码后是 `{header, entries, leafId}`，`entries` 有 1,671 条，包含 `message`、`custom`、`custom_message`、`model_change`、`thinking_level_change`、`compaction` 全部原始 records。
 
-- exit 0
-- stdout: `Exported to: /tmp/omo-export-01a24705.html`
-- 输出 9,892,539 字节 HTML
-- 源文件 SHA256 前后一致: `36c3fe5b9b4a0265cfc84f8f9490ff0a9d9e19fcea96bac8084d179f9661c8a3`
-- HTML 内嵌 `<script id="session-data" type="application/json">`，base64 解码后是 `{header, entries, leafId}`，`entries` 有 1,671 条，包含 `message`、`custom`、`custom_message`、`model_change`、`thinking_level_change`、`compaction` 全部原始 records。
-
-CLI 导出只产出 HTML。在一个小的 agent session 上实测，把输出文件命名为 `.jsonl`，仍然写出 HTML（329,581 字节，开头是 `<!DOCTYPE html>`），所以不要用扩展名判断 CLI 导出格式。
+两个 CLI 都只产出 HTML。把输出文件命名为 `.jsonl` 时，5.1.58 和 5.1.84 都仍然写出 HTML（同一个小的 agent session 都是 329,581 字节，开头是 `<!DOCTYPE html>`），所以不要用扩展名判断 CLI 导出格式。
 
 其它导出入口:
 
-| 入口 | 能力 | 状态 |
-| --- | --- | --- |
-| `omo --export <session.jsonl> <out.html>` | 任意 JSONL Session 导出为自包含 HTML | 已实测 |
-| TUI `/export [path]` | 默认 HTML；路径以 `.jsonl` 结尾时调用 `exportToJsonl` | 源码/help 有，未交互实跑 |
-| Desktop IPC `omo.exportSession` | `{threadId, format, includeUnredacted}`；默认 redacted；只导出有 session file 的线程 | app.asar 源码确认，未点 UI |
-| `omo thread export` | 不存在 | `omo thread --help` 无此子命令 |
+| 入口 | 版本 | 能力 | 状态 |
+| --- | --- | --- | --- |
+| `$OMO_BIN --export` / `omo --export` | 5.1.84 / 5.1.58 | 任意 JSONL Session 导出为自包含 HTML | 两者已实测 |
+| TUI `/export [path]` | 5.1.84 | 默认 HTML；路径以 `.jsonl` 结尾时调用 `exportToJsonl` | 源码/help 有，未交互实跑 |
+| Desktop IPC `omo.exportSession` | 5.1.84 | `{threadId, format, includeUnredacted}`；默认 redacted；只导出有 session file 的线程 | app.asar 源码确认，未点 UI |
+| `omo thread export` | 5.1.84 / 5.1.58 | 不存在 | 两版 `thread --help` 都无此子命令 |
 
 Desktop 导出的错误 code 包括 `thread_not_found`、`no_session_file`、`read_failed`、`render_failed`、`too_large`。`no_session_file` 的文案是 `This thread has no session file to export. Only OmO threads that have run keep one.`
 
@@ -309,7 +344,7 @@ Desktop 导出的错误 code 包括 `thread_not_found`、`no_session_file`、`re
 
 ### 6.1 Store 里的结构
 
-任务根目录:
+Session/task store 的 schema 不随 5.1.84/5.1.58 改变；下面的字段来自当前 5.1.84 Desktop 的 task store，5.1.58 session 生成的 task 文件结构相同。任务根目录:
 
 ```text
 ~/.omo/agent/projects/<basename>-<sha256(realpath)[:12]>/senpi-task/
@@ -412,7 +447,7 @@ tasks/<taskId>.json                    # task 记录
 
 ### 6.4 `task_output` 的边界
 
-`task_output` 的工具描述是: 读取一个 child task，支持 `status`、`tail`、`full` 模式，`full` 截到 30,000 字符；`Only the current session's children are visible.` 实测对旧子任务:
+`task_output`（5.1.84）的工具描述是: 读取一个 child task，支持 `status`、`tail`、`full` 模式，`full` 截到 30,000 字符；`Only the current session's children are visible.` 实测对旧子任务:
 
 ```text
 No task 'st_01a2473b' in this session.
@@ -423,6 +458,8 @@ No task 'st_01a2473b' in this session.
 ## 7. Q7: Native Storage Mechanism
 
 ### 7.1 目录布局
+
+存储布局在 5.1.84 Desktop 下观察；5.1.58 standalone 读同一个 `~/.omo` store，七个目标文件相同。下面的 `state.sqlite` 是 5.1.84 Desktop 的索引。
 
 | 位置 | 内容 | 观察值 |
 | --- | --- | --- |
@@ -541,7 +578,7 @@ Agent store 的 cwd 编码是 `--` 加绝对路径（去掉开头 `/`，`/` 替�
 
 ### 7.3 是否有索引/数据库
 
-有，但只在 Desktop:
+有，但只在 5.1.84 Desktop:
 
 `~/.omo/desktop/userdata/state.sqlite` 是 Desktop UI 的投影数据库，不是完整 Session 归档。用 `sqlite3` 的 `mode=ro&immutable=1` 只读打开后观察到:
 
@@ -590,6 +627,8 @@ Agent store 没有对应的数据库索引；随包 finder 是扫描目录。Tas
 结论: transcript 只做交叉核对和 `source_message_id` 对齐，不代替原始 JSONL。
 
 ## 8. Q8: 七个目标 Session 的只读解析配方
+
+配方与版本无关；Native 检查请用 `$OMO_BIN`（5.1.84）。standalone 5.1.58 不能列/读 inactive，不能作为 5.1.84 的替代。
 
 ### 8.1 七个源文件
 
@@ -746,54 +785,103 @@ for sid in SIDS:
 
 ## 9. Capability Matrix
 
-| 能力 | Native CLI | Native eval tool | Desktop-only | OpenCode-only | 结论 |
-| --- | --- | --- | --- | --- | --- |
-| 列 live 线程 | `omo thread list` | `thread_list` | UI 线程列表 | `session list` | 支持 |
-| 列全部历史 | 不支持 | 本次仅 202 条，180 条 dropped | `state.sqlite` 39 条 UI 投影 | 不适用 | 原生不足 |
-| 按 ID 读任意历史 | 不支持 | 仅 registry 可见的 inactive | raw JSONL | `session_read` | 只能文件级 |
-| 读 live 当前上下文 | `omo thread read` | `thread_read` | UI | 不适用 | 支持，但非完整归档 |
-| 内容搜索 | 不支持 | 不支持 | SQLite LIKE，缺少工具结果 | `session search` | 原生不足 |
-| Session 元数据 | list/read 部分字段 | 部分字段 | `state.sqlite` 更全 | 不适用 | 部分支持 |
-| 恢复历史 | `omo --session <file>` | `thread_send`（写） | `omo.sessionResume` | 不适用 | 有入口，未实跑 |
-| 导出历史 | `omo --export` HTML | 无 | `omo.exportSession` | 不适用 | 支持 HTML |
-| 子任务关联 | 无 | `task_output` 仅当前 Session | `omo.subagentTranscript` + task store | 不适用 | 文件级支持 |
+| 能力 | 5.1.84 CLI | 5.1.58 CLI | 5.1.84 eval tool | Desktop-only | OpenCode-only | 结论 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 列 live 线程 | 支持 | 支持 | 支持 | UI 线程列表 | `session list` | 支持 |
+| 列 inactive/resumable | 202 条，180 dropped | 不支持（只列 live） | 202 条，180 dropped | `state.sqlite` 39 条 UI 投影 | 不适用 | 部分支持 |
+| 读列表内 inactive | 支持 `session_jsonl` | 不支持 | 支持 `session_jsonl` | raw JSONL | `session_read` | 部分支持 |
+| 读任意历史（六个目标） | `not_found` | `not_found` | `not_found` | raw JSONL | 不适用 | 只能文件级 |
+| 读 live 当前上下文 | 60 items，`live_host` | 60 items，`live_host` | 60 items，`live_host` | UI | 不适用 | 支持但非完整 |
+| 内容搜索 | 无 | 无 | 无 | SQLite LIKE，缺少工具结果 | `session search` | 原生不足 |
+| Session 元数据 | thread rows | rpc rows + `sessionPath` | thread rows | `state.sqlite` 更全 | 不适用 | 部分支持 |
+| 恢复历史 | `--session/--resume/--continue` | `--session <file>` | `thread_send`（写） | `omo.sessionResume` | 不适用 | 有入口，未实跑 |
+| 导出历史 | `--export` HTML | `--export` HTML | 无 | `omo.exportSession` | 不适用 | 支持 HTML |
+| 子任务关联 | 无 | 无 | `task_output` 仅当前 Session | `omo.subagentTranscript` + task store | 不适用 | 文件级支持 |
 
 ## 10. Evidence Appendix
 
 ### 10.1 版本与帮助
 
+`[5.1.84]` app-bundle:
+
 ```text
-$ omo --version
-omo 5.1.58 (engine: senpi 2026.11.2-1; scheme nodef)
+$ "$OMO_BIN" --version
+omo 5.1.84 (engine: senpi 2026.11.23) [account-adopt=omo-account-v1]
+
+$ "$OMO_BIN" thread --help
+usage: omo thread <list|send|read|close> [options] [--json]
+  list      [--all-scope] [--state opening|running|idle|inactive|archived[,...]]  (repeatable; default: all but archived)
+  read      <target> [--limit <items>] [--max-bytes <n>] [--cursor <c>]
+  close     <target> [--force | --graceful [--wait-ms <n>]]
 ```
 
-`omo --help` 的 Options 里包含 `--session <file>`；Commands 里包含 `thread`。`omo thread --help` 的 list/read 语法见 §1.1 和 §2.1。
-
-`omo` 二进制内嵌的 pi help 另外包含:
+`[5.1.84]` 的 `$OMO_BIN --help` Options 包含:
 
 ```text
 --continue, -c                 Continue previous session
 --resume, -r                   Select a session to resume
 --session <path|id>            Use specific session file or partial UUID
 --session-dir <dir>            Directory for session storage and lookup
+--spawned-by <json>            Fresh session ancestry: parentSessionId, rootSessionId, taskId
 --export <file>                Export session file to HTML and exit
 ```
 
-TUI 命令面板包含:
+`[5.1.84]` TUI 命令面板包含:
 
 ```text
 /export   Export session (HTML default, or specify path: .html/.jsonl)
 /import   Import and resume a session from a JSONL file   <path.jsonl>
 ```
 
+`[5.1.58]` standalone:
+
+```text
+$ omo --version
+omo 5.1.58 (engine: senpi 2026.11.2-1; scheme nodef)
+
+$ omo thread --help
+usage: omo thread <list|send|read|bind|unbind|rebind|bindings|report|answer|outbox|ack> [options] [--json]
+  list      [--all-scope]
+  read      <target> [--limit <items>] [--max-bytes <n>] [--cursor <c>]
+```
+
+`[5.1.58]` 顶层 `omo --help` 只写了 `--session <file>`；`omo --export` 可用；`--continue`/`--resume`/`--session-dir` 未在 5.1.58 上实跑。`omo thread --help` 的 list/read 语法见 §1.1、§1.2、§2.1。
+
 ### 10.2 列表与读取的真实数字
 
 ```text
-CLI: omo thread list --all-scope --json
-count = 2
-both status = live, activity = idle, endpoint_kind = rpc_host
+[5.1.84] "$OMO_BIN" thread list --all-scope --json
+count = 202
+status = {live: 2, resumable: 200}
+state = {running: 1, idle: 1, inactive: 200}
+inactive_truncated = true
+inactive_dropped = 180
+remote_unavailable = host_unavailable
 
-eval: tool.thread_list({all_scope: true, state: [opening,running,idle,inactive,archived]})
+[5.1.84] "$OMO_BIN" thread list --json (no all-scope)
+count = 6 (2 live + 4 resumable, current workspace)
+
+[5.1.84] "$OMO_BIN" thread list --state inactive --all-scope --json
+count = 200, all resumable
+
+[5.1.84] "$OMO_BIN" thread read 01a25650 --all-scope --json --max-bytes 1048576
+items = 60, seq 1..60
+roles = {assistant: 28, tool: 27, user: 4, system: 1}
+source = live_host, source_incomplete absent, truncated = false, next_cursor = absent
+JSONL message records for the same session = 1,409 (9 user / 661 assistant / 739 toolResult)
+
+[5.1.84] "$OMO_BIN" thread read 01a258e0 --all-scope --json --max-bytes 1048576
+items = 8, roles = {assistant: 4, user: 2, tool: 2}
+source = session_jsonl, source_incomplete = true, truncated = false
+
+[5.1.84] "$OMO_BIN" thread read 01a24705 --all-scope --json --limit 1 --max-bytes 1
+kind = error, code = not_found
+message = No online device of this account holds session 01a24705-...
+
+[5.1.84] same read for 01a253a6 / 01a250fe / 01a25081 / 01a24b91 / 01a24ae2
+all five: kind = error, code = not_found, message = No online device of this account holds session <id>.
+
+eval (current 5.1.84): tool.thread_list({all_scope: true, state: [opening,running,idle,inactive,archived]})
 count = 202
 status = {live: 2, resumable: 200}
 state = {idle: 2, inactive: 200}
@@ -802,29 +890,50 @@ inactive_dropped = 180
 listing = incomplete
 unanswered_endpoints = 1
 
-eval: tool.thread_read({thread: 01a25650..., max_bytes: 1048576})
-items = 60, seq 1..60
-roles = {assistant: 28, tool: 27, user: 4, system: 1}
-source = live_host, truncated = false, next_cursor = absent
-JSONL message records for the same session = 1,409 (9 user / 661 assistant / 739 toolResult)
+eval (current 5.1.84): tool.thread_read({thread: 01a25650..., max_bytes: 1048576})
+items = 60, roles = {assistant: 28, tool: 27, user: 4, system: 1}, source = live_host
 
-eval: tool.thread_read({thread: 01a258e0..., max_bytes: 1048576})
-items = 8
-source = session_jsonl, source_incomplete = true
+eval (current 5.1.84): tool.thread_read({thread: 01a258e0..., max_bytes: 1048576})
+items = 8, source = session_jsonl, source_incomplete = true
 
-eval: tool.thread_read({thread: 01a24b91..., max_bytes: 1})
+eval (current 5.1.84): tool.thread_read({thread: 01a24b91..., max_bytes: 1})
 kind = error, code = not_found
 message = No online device of this account holds session 01a24b91-...
 
-CLI: omo thread read 01a24705... --all-scope --json --limit 1
+[5.1.58] omo thread list --all-scope --json
+count = 2, both live, activity = idle, endpoint_kind = rpc_host
+fields include sessionId, durableSessionId, sessionPath
+
+[5.1.58] omo thread list --state inactive --all-scope --json
+exit 2, unknown option '--state'
+
+[5.1.58] omo thread read 01a258e0 --all-scope --json --limit 1
+kind = error, code = not_found
+message = No visible thread matches "01a258e0-..." in the daemon-wide scope.
+
+[5.1.58] omo thread read 01a25650 --all-scope --json --max-bytes 1048576
+items = 60, roles = {assistant: 28, tool: 27, user: 4, system: 1}, source = live_host
+
+[5.1.58] omo thread read 01a24705 --all-scope --json --limit 1
 kind = error, code = not_found
 message = No visible thread matches "01a24705-..." in the daemon-wide scope.
+
+[5.1.58] same read for 01a253a6 / 01a250fe / 01a25081 / 01a24b91 / 01a24ae2
+all five: kind = error, code = not_found, message = No visible thread matches "<id>" in the daemon-wide scope.
 ```
 
 ### 10.3 导出
 
 ```text
-$ omo --export .../thread-01a24705-...jsonl /tmp/omo-export-01a24705.html
+[5.1.84] "$OMO_BIN" --export .../thread-01a24705-...jsonl /tmp/omo-export-5184-01a24705.html
+Exported to: /tmp/omo-export-5184-01a24705.html
+exit 0
+HTML bytes = 9,786,937
+session-data entries = 1,671
+entry types = {message: 1192, custom: 446, custom_message: 29, thinking_level_change: 2, model_change: 1, compaction: 1}
+source SHA256 before = after = 36c3fe5b9b4a0265cfc84f8f9490ff0a9d9e19fcea96bac8084d179f9661c8a3
+
+[5.1.58] omo --export .../thread-01a24705-...jsonl /tmp/omo-export-01a24705.html
 Exported to: /tmp/omo-export-01a24705.html
 exit 0
 HTML bytes = 9,892,539
@@ -836,7 +945,7 @@ source SHA256 before = after = 36c3fe5b9b4a0265cfc84f8f9490ff0a9d9e19fcea96bac80
 ### 10.4 Desktop SQLite 观察值
 
 ```text
-file = ~/.omo/desktop/userdata/state.sqlite
+[5.1.84] file = ~/.omo/desktop/userdata/state.sqlite
 size = 1,465,266,176 bytes
 -wal = 38,072,952 bytes
 tables = 60
@@ -855,6 +964,7 @@ session_lineage = 0
 ### 10.5 子任务关联观察值
 
 ```text
+[5.1.84 observed, schema shared with 5.1.58]
 task file: ~/.omo/agent/projects/livescreen-v3-1117cfae3b4d/senpi-task/tasks/st_01a2473b.json
 child_session_id = 01a2473b-976f-70e6-abc7-c835bcbd6882
 parent_session_id = 01a24705-c544-7000-8d43-d2ef1ee1a6a7
@@ -866,12 +976,15 @@ tasks linked to the seven = 37
 ### 10.6 随包 finder
 
 ```text
+[5.1.84 app-bundle skill]
 $ cd /Applications/OmO.app/Contents/Resources/omo-runtime/darwin-arm64/plugin/skills/coding-agent-sessions
 $ python3 -B scripts/find-agent-sessions.py read 01a24705-c544-7000-8d43-d2ef1ee1a6a7 --platform senpi
 {"count": 0, "results": []}
 ```
 
 ### 10.7 关键源码位置
+
+以下路径来自 5.1.84 app-bundle 的 `plugin/` 和 `app.asar`；5.1.58 是独立二进制，未逐文件对比。
 
 - `plugin/extensions/omo.js`: `thread_read` / `thread_list` 的 tool schema；`max_bytes` 最大 1,048,576，默认 131,072；`thread_list` 的 `state` 枚举；`inactive_dropped` 计算；live `entries()` 与非 live `session_jsonl` 分支。
 - `plugin/extensions/omo-thread-client.js`: `list_sessions`、`get_messages`、`get_entries`、`open_session`、`get_protocol_info`；`not_found` / `not_resumable` 错误；CLI thread 命令实现。
@@ -886,19 +999,21 @@ $ python3 -B scripts/find-agent-sessions.py read 01a24705-c544-7000-8d43-d2ef1ee
 
 ## 11. 限制与未验证项
 
-1. `thread_list` 的 202 条上限和 `inactive_dropped` 的 180 条是本次观察值，不保证跨版本或跨 workspace 相同。没有发现分页参数。
+1. `[5.1.84]` 的 202 条上限和 `inactive_dropped` 的 180 条是本次观察值；`[5.1.58]` CLI 只列 2 条 live。两者都不保证跨 workspace 相同，且都没有分页参数。
 2. `thread_read` 对 live 线程返回的是 live host 的当前 transcript view，不是完整 JSONL。对 inactive 线程，只有在该线程仍能被本地 registry 解析时才会读 `session_jsonl`；被 dropped 的线程返回 `not_found`。
-3. CLI `omo thread read` 在本次测试中不能读 inactive 的 `1cdaca15`，即使加 `--all-scope`；eval `thread_read` 可以。这个差异是实测结果，未继续追源码原因。
-4. `omo --session <file>` 和 TUI `/import <path.jsonl>` 未实跑；它们会启动 live 回合，超出本次只读范围。标记为“有文档、未验证运行结果”。
-5. Desktop `omo.exportSession`、`omo.subagentTranscript`、`omo.subagentTimeline`、`omo.sessionResume` 是 app.asar 源码和 channel 名确认的 Desktop-only 能力；没有点击 UI 做端到端验证。
-6. `state.sqlite` 用 `immutable=1` 读取，忽略 38 MB WAL；行数是快照。不要把 `projection_thread_messages` 的 2,955 条当成完整消息数。
+3. `[5.1.58]` CLI 不能读 inactive 的 `1cdaca15` 和 `01a258e0`，即使加 `--all-scope`；`[5.1.84]` CLI 和 eval `thread_read` 可以读列表内 inactive。两版都读不到六个目标（不在 202 条内）。
+4. `[5.1.84]` 的 `--session <path|id>`、`--resume`、`--continue`、TUI `/import <path.jsonl>` 未实跑；它们会启动 live 回合，超出本次只读范围。`[5.1.58]` 只验证了 `--session <file>` 的 help 和 `--export`，未实跑 resume。两者都标记为“有文档、未验证运行结果”。
+5. `[5.1.84]` Desktop 的 `omo.exportSession`、`omo.subagentTranscript`、`omo.subagentTimeline`、`omo.sessionResume` 是 app.asar 源码和 channel 名确认的 Desktop-only 能力；没有点击 UI 做端到端验证。
+6. `[5.1.84]` 的 `state.sqlite` 用 `immutable=1` 读取，忽略 38 MB WAL；行数是快照。不要把 `projection_thread_messages` 的 2,955 条当成完整消息数。
 7. `omo-session-history.js` 是 onboarding 用的历史扫描/摘要器，不是用户可调用的 Session 读取 API；不要把它当成 `session_read`。
 8. 源码显示，随包 finder 只解析 Codex 的 `session_meta.payload.source.subagent.thread_spawn`，不解析 senpi 的 `spawnedBy`；所以 senpi 子会话的 `parent_id` 为 null，`subagent_count` 也为 0。不要把 finder 的 `parent_id` 当成 OMO 子会话关联。
 9. 七个目标中有 2 个 Session（`01a253a6`、`01a25081`）在观察到的 project task store 里没有子任务；这表示“没有 task 文件”，不等于“历史上从未派发过子任务”。
 10. 旧的 task 文件可能保留 `status: running`，不能据此判断进程还活着。
+11. 两版读同一个 `~/.omo` store；差异在 CLI 的 list/read 能力，不在文件格式。导出 HTML 的大小不同（5.1.84 9,786,937 字节，5.1.58 9,892,539 字节），但 entries 都是 1,671 条。
 
 ## 12. 给后续 Todo 8 的直接输入
 
+- Native 检查用 `$OMO_BIN`（5.1.84）；standalone 5.1.58 只用于差异，不能判断 inactive 读取能力。
 - 七个源文件路径、字节数、SHA256、message 计数、子任务计数见 §8.1。
 - 解析器必须处理 `content` 为 JSON 字符串的 `thread_read` item，以及 JSONL 里 `message.content` 为数组的情况。
 - 解析器必须按 `toolCallId` 配对，允许缺失 result（`01a24ae2` 缺 2 个）。
