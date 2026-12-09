@@ -106,7 +106,7 @@ return {
 omo thread read <target> [--limit <items>] [--max-bytes <n>] [--cursor <c>] [--all-scope] [--json]
 ```
 
-`omo thread --help` 只写了 `--limit`、`--max-bytes`、`--cursor`，`--all-scope` 写在帮助末尾的全局选项里。CLI 输出在 `--json` 下是:
+`omo thread --help` 只写了 `--limit`、`--max-bytes`、`--cursor`，`--all-scope` 写在帮助末尾的全局选项里。`omo thread read <target> --json --limit 1` 的一个真实输出形状是:
 
 ```json
 {
@@ -183,7 +183,7 @@ tool.thread_read({
 - 1,409 条 `message`
 - 9 条 user、661 条 assistant、739 条 toolResult
 
-`thread_read` 的 60 个 item 不是这 1,409 条 message 的完整映射。源码路径可以解释这一点: `plugin/extensions/omo.js` 中 live 分支使用 `e.entries()` / `e.getMessages()`，非 live 分支才用 `wbe({kind: "jsonl", path: i.session_path, live_host_present: false, view: "messages"})`。非 live 分支的 `source_incomplete` 被设置为 `!0 !== e.live_host_present`，UI 文案是 `read from the session file; may lag the live thread`。
+`thread_read` 的 60 个 item 不是这 1,409 条 message 的完整映射。实测第一条 item 是 closeout 阶段的 tool result（`Successfully wrote ... release-ledger.jsonl`），不是会话开头的 goal；这个 Session 还有 2 条 `compaction` 记录。live host 返回的是当前上下文视图，可能已经过压缩。源码路径可以解释这一点: `plugin/extensions/omo.js` 中 live 分支使用 `e.entries()` / `e.getMessages()`，非 live 分支才用 `wbe({kind: "jsonl", path: i.session_path, live_host_present: false, view: "messages"})`。非 live 分支的 `source_incomplete` 被设置为 `!0 !== e.live_host_present`，UI 文案是 `read from the session file; may lag the live thread`。
 
 结论: `thread_read` 适合“看另一个线程现在在说什么”，不适合“重建一个历史 Session 的完整 transcript”。完整 transcript 必须读原始 JSONL。
 
