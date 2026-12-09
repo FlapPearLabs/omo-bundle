@@ -1,0 +1,163 @@
+# Ledger and integration reference
+
+This file supports `parallel-implementation`. It holds the evidence ledger fields, the review packet, the integration gate and the cleanup receipt.
+
+## 1. Ledger
+
+Use the native `.omo/ulw-execute/ledger.jsonl` when `ulw-execute` is active. Otherwise write one JSON object per line at `<evidence-root>/wave-ledger.jsonl`. Keep the same fields so the two paths can be compared.
+
+Required fields per unit:
+
+```json
+{
+  "unit": "<id>",
+  "wave": "<n>",
+  "base_sha": "<sha>",
+  "head_sha": "<sha>",
+  "worktree": "<path>",
+  "branch": "<name>",
+  "owned_files": ["<path>"],
+  "red": {"command": "<cmd>", "exit": 1, "output": "<path or short text>"},
+  "green": {"command": "<cmd>", "exit": 0, "output": "<path or short text>"},
+  "regression": {"command": "<cmd>", "exit": 0},
+  "reviewer": "<name or PENDING>",
+  "reviewed_sha": "<sha or null>",
+  "verdict": "<PASS|CHANGES REQUIRED|NOT PASS|PENDING|INTERIM>",
+  "merge_sha": "<sha or null>",
+  "status": "<planned|dispatched|red|green|in review|merged|blocked|cancelled|lost>"
+}
+```
+
+Rules:
+
+- Append events; do not rewrite an earlier red or green record.
+- The green row must name the same SHA as the head row. A green on an older SHA does not close the unit.
+- The reviewed SHA must equal the head SHA at review time. A new commit resets the verdict to `PENDING`.
+- A merge row must name a reviewed SHA that is an ancestor of the merge commit.
+- `blocked` and `cancelled` rows need a reason and the next action.
+- A child summary is not a ledger row. The orchestrator writes the row from verified output.
+
+## 2. Done contract
+
+A unit is done when all of these are true:
+
+- The owned files are the only product files changed.
+- The red test exists and failed for the expected reason before the fix.
+- The green test passes on the unit HEAD.
+- The affected regression passes on the same SHA.
+- The evidence path contains the commands and outputs, not just a narrative.
+- The reviewer verdict is `PASS` on the unit HEAD, or the unit is explicitly `PENDING` or `INTERIM` and is not merged.
+- The unit does not expose an unfinished business entry point.
+- The unit's branch is pushed only if the owner authorized it.
+
+A `green` status is not a `merged` status. A `PASS` review is not a `VERIFIED` release.
+
+## 3. Review packet
+
+Send the smallest packet that lets the reviewer decide:
+
+- Unit id, goal and acceptance criteria.
+- Base SHA and head SHA.
+- Changed files, with the owned-file list.
+- Red command and failure output.
+- Green command and pass output.
+- Affected regression command and result.
+- The three highest-risk questions.
+- The exact verdict format and the SHA the verdict must name.
+
+Rules:
+
+- The reviewer did not implement the unit.
+- A reviewer that cannot execute a required command may review statically, but the packet must say which checks were not executed.
+- A stalled review is cancelled or replaced; it is not a pass.
+- A security or invariant guard change needs a fresh review on the new SHA, not a reused verdict.
+
+## 4. Integration order
+
+Merge in the order the graph produced:
+
+1. Sort the reviewed units by wave and by FILE ownership order.
+2. Merge one reviewed SHA at a time.
+3. After each merge, run the integration gate on the integration tree.
+4. If the gate fails, stop the remaining merges, revert or repair with a new commit, and re-review the changed SHA.
+5. If a conflict is real, use `resolving-merge-conflicts`; then compile and run the affected tests. The absence of conflict markers is not a merge result.
+6. After the last merge, run the full gate once more and record the integration HEAD.
+
+Integration gate:
+
+- Compile or check every target.
+- Run the affected regression.
+- Run the full regression when the change touches a shared contract, schema, state machine or integration node.
+- Run the real entry point when the change is user-visible.
+- Record the command, exit code, pass count and SHA for each line.
+
+Rules:
+
+- A clean merge with a red gate is not integrated.
+- A green branch with a red integration tree is not integrated.
+- A reviewed SHA that is not the merged SHA is not reviewed for that merge.
+- Do not push, open a PR or merge into a protected branch without the required authorization.
+
+## 5. Conflict handling
+
+- Prefer `git merge` with a human-readable conflict, not a scripted block replacement.
+- If a script resolves the conflict, compile and run the affected tests after it. A script can swallow a function tail or write an escaped character.
+- Compare the result with both parents on the changed files.
+- If the conflict reveals a semantic difference, make the semantic adaptation a separate commit and review it.
+- Do not use `git checkout <branch> -- <path>` as a merge strategy; it drops the other side.
+
+## 6. Cleanup receipt
+
+Write the receipt after integration and before removing anything:
+
+```markdown
+# Cleanup receipt: <wave>
+
+- Authorization: <owner message or standing rule>
+- Integration HEAD: <sha>
+- Worktrees before: <output of git worktree list --porcelain>
+- Branches before: <output of git branch --list>
+
+| Worktree | Branch | Unit HEAD | Reviewed SHA | Merge SHA | Action | Reason |
+| --- | --- | --- | --- | --- | --- | --- |
+
+- Worktrees after: <output of git worktree list --porcelain>
+- Branches after: <output of git branch --list>
+- Recovery refs or bundle: <path and SHA256, or "not required">
+- Unmerged or unverified work kept: <list>
+```
+
+Rules:
+
+- Remove only worktrees and branches created for this wave.
+- Use `git worktree remove` without force; use `git branch -d`, not `-D`.
+- Keep long-lived branches, protected branches and any branch with unmerged or unreviewed work.
+- A branch deletion needs explicit authorization when its merge state is uncertain.
+- Record every removal with the SHA and the reason. A missing receipt means the cleanup did not happen.
+- A recovery bundle or protection ref is required before deleting a large branch set; verify it by cloning before the delete.
+
+## 7. Failure signatures
+
+Stop the wave and report when:
+
+- The same test name fails with the same error text twice after two repair attempts.
+- A worktree is dirty outside its owned files.
+- A unit HEAD changes after review and the new commit is not reviewed.
+- A shared file appears in two lanes.
+- The integration gate fails on the same target twice.
+- A reviewer returns `NOT PASS` on the same finding twice.
+- A provider or lane limit blocks both the work lane and the review lane.
+
+The report names the exact unit, SHA, command, error signature and the next decision. It does not force a third repair round.
+
+## 8. Degradation
+
+| Missing piece | Fallback | Record |
+| --- | --- | --- |
+| `ulw-execute` | Manual wave plus `wave-ledger.jsonl` with the same fields | `SKILL_UNAVAILABLE`; no Boulder claim |
+| `git-master` | Safe plain `git worktree` and `git merge`; no history rewrite | `SKILL_UNAVAILABLE` |
+| `monitor` | One bounded status read at a checkpoint | `SKILL_UNAVAILABLE` |
+| `task` | Serial execution in one worktree | `parallelism not used` |
+| Reviewer | `PENDING` or `INTERIM` with the exact SHA | never `PASS` |
+| Worktree support | Serialize the units and record the limitation | `worktree isolation not used` |
+| Lane capacity | Smaller wave, review lane reserved | real provider or lane error |
