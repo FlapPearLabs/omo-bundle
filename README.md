@@ -249,7 +249,7 @@ The bundle is justified only by the thin layer that does not exist yet:
 - **Session evidence recipe.** Hash before and after, stream JSONL, pair tool calls by ID, link children through the task store, write only to a scratch directory.
 - **Manifest builder.** A dependency-free Node script that scans the tree, refuses unclassified content, hashes every file, parses the matrix and writes the manifest.
 
-In this tree the selector, the six skills, the rules, the preferences, the memory seed, the agreements proposal, the three workflows and the eight replay scenarios are all present. `MANIFEST.json` records `content_complete: true` and no missing planned files. The remaining gaps are verification gaps, not missing content: rules activation, memory seed import, hook runtime and trust, the blind scenario gate and the final acceptance matrix.
+In this tree the selector, the six skills, the rules, the preferences, the memory seed, the agreements proposal, the three workflows and the eight replay scenarios are all present. `MANIFEST.json` records `content_complete: true` and no missing planned files. The remaining gaps are verification gaps, not missing content: memory seed import, hook runtime and trust, the blind scenario gate and the final acceptance matrix.
 
 ## Verification
 
