@@ -310,3 +310,7 @@ rm -rf /tmp/omo-bundle-rules-fix-20261209T054845Z
 ```
 
 The temp tree was left in place for inspection.
+
+## 10. Final count note
+
+This record stays bound to the 18 IDs present at `5d10b68`. After the carrier patch, `rules/` holds 24 unique IDs (ENG-001 to ENG-007, QUAL-001 to QUAL-010, GIT-001 to GIT-007). The native load above was not re-run for the six added rules, so the final native load must be re-run at the final packaging SHA and recorded separately.

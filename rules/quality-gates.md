@@ -54,6 +54,24 @@ rules:
     rule: "A delivery outcome is sent only when a receipt or status query confirms acceptance, failed only when it is confirmed not sent and safe to retry later, and unknown when a timeout or lost response left it unmeasured. Never record a timeout or lost response as failed or sent. Reconcile an unknown delivery with a status query, a receipt or an idempotency key before any resend; if reconciliation is impossible, keep it unknown and escalate. Bound retries per delivery and per round, and preserve at least one attempt for the next scheduled round. Record the error class, attempt number, budget before and after, and the idempotency key or receipt token."
     source: [L-UNKNOWN-01]
     rationale: "A blind resend can duplicate a delivery the receiver already accepted, while calling it failed hides that risk; an unbounded shared budget lets one error starve the next round."
+
+  - id: QUAL-008
+    scope: global
+    rule: "A cross-platform compile error is not a reason to delete a business test. Classify each affected test as Unix-only, Windows-equivalent or dual-platform; gate only the genuinely Unix-only implementation detail, keep the business assertion on both platforms, and record any Windows capability gap with its manual fallback."
+    source: [L-CROSS-PLATFORM-TESTS-01]
+    rationale: "A platform-specific detail can be gated; deleting the whole test removes the business coverage on every platform."
+
+  - id: QUAL-009
+    scope: global
+    rule: "A finding or guard on a platform path is reproduced on the target platform before it is called Low or deferred. One symptom gets one classification across review and real-machine channels, and any channel that reproduces it reopens the item. Capacity, permission and security guards fail closed when identification fails, and the refusal reason is derived from the error code or prefix rather than a catch-all label."
+    source: [L-PLATFORM-SAFETY-01]
+    rationale: "A deferral based on the reporting channel rather than the symptom lets a known platform defect ship."
+
+  - id: QUAL-010
+    scope: global
+    rule: "Read the CI job annotation and step count: a zero-step job never ran, which is neither a test failure nor a pass. When cloud CI is unavailable, local native execution requires Owner authorization, the same SHA and tree as the cloud job, and the LOCAL_NATIVE_CI_EQUIVALENT label; preserve the cloud red and do not report it as green."
+    source: [L-CI-ENV-01]
+    rationale: "A job that never started and a local run are two different claims; labelling both green hides the one environment that did not execute."
 ```
 
 ## Source notes
@@ -62,3 +80,6 @@ rules:
 - QUAL-003: `L-25650-02` is the real-platform execution lesson; `L-25650-05` and `L-250fe-05` cover the substitution and scope boundaries.
 - QUAL-006: the baseline owns implementer not reviewer; the exact-SHA review package and pending status are the bundle additions. `L-24705-02` records that a missing verdict cannot be written as PASS; `L-24ae2-25` records that self-review under a stall is a compromise, not a gate.
 - QUAL-007: `L-UNKNOWN-01` records unknown over guess and the boundary against global tuning from one anomaly; `tests/scenarios/02-retry-budget.md` is the replay case for the delivery state and retry budget.
+- QUAL-008: `L-CROSS-PLATFORM-TESTS-01` is project-scoped; the global rule keeps only the platform classification and the business-coverage constraint and contains no project fact.
+- QUAL-009: `L-PLATFORM-SAFETY-01` merges the review-channel and real-machine classification rule with the fail-closed guard and the derived refusal reason; the evidence rows are a permission error and a capacity refusal.
+- QUAL-010: `L-CI-ENV-01` records the zero-step job, the runner-label probe, the fixed-sleep flake and the authorized local-equivalence rule; a local run is never a cloud pass.

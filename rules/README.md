@@ -27,8 +27,19 @@ The team baseline in `~/.agents/AGENTS.md` owns language, approval classes, evid
 ## Files
 
 - [engineering-principles.md](engineering-principles.md): delivery, scope and evidence rules (ENG).
-- [quality-gates.md](quality-gates.md): test, regression, review and SHA gates (QUAL).
-- [git-safety.md](git-safety.md): destructive commands, worktree isolation and history rules (GIT).
+- [quality-gates.md](quality-gates.md): test, regression, review, SHA, platform-validation and CI gates (QUAL).
+- [git-safety.md](git-safety.md): destructive commands, worktree isolation, history and hook-bypass rules (GIT).
+
+Rule inventory: 24 IDs in total.
+
+| Prefix | Range | Count |
+| --- | --- | ---: |
+| ENG | ENG-001 to ENG-007 | 7 |
+| QUAL | QUAL-001 to QUAL-010 | 10 |
+| GIT | GIT-001 to GIT-007 | 7 |
+| **Total** | | **24** |
+
+IDs are never reused; a retired rule keeps its ID and is marked obsolete.
 
 ## Native loading
 

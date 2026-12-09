@@ -48,6 +48,12 @@ rules:
     rule: "Do not rewrite published history. Repair a reviewed commit with a new commit and re-review the new SHA; amend only an unpushed local commit that no one else depends on."
     source: [L-24ae2-07, L-253a6-02, L-24b91-03]
     rationale: "Published history is shared state; a new commit preserves review provenance and other workers' bases."
+
+  - id: GIT-007
+    scope: global
+    rule: "When a commit hook blocks work, read the hook and verify the gate it references. If the hook is orphaned, record it and disable or rename it explicitly; if the gate is real, satisfy it. Never use `--no-verify` silently."
+    source: [L-HOOK-BYPASS-01]
+    rationale: "A silent bypass leaves no record of which check was skipped and why."
 ```
 
 ## Source notes
@@ -56,3 +62,4 @@ rules:
 - GIT-002: `L-253a6-20` is project-scoped; the worktree form generalizes its physical-isolation statement and contains no project facts. `L-24705-08` is the global lesson for mechanical file ownership.
 - GIT-005: the corrected reports directly evidence explicit path staging and evidence-only archive commits in `L-25081-21` and `L-25081-23`. The broader one-commit-one-purpose form is `unverified` in the corrected reports; do not cite it as measured evidence.
 - GIT-006: `L-24ae2-07` records the no-force-push and no-history-rewrite boundary; `L-253a6-02` and `L-24b91-03` record that a repair gets a new commit and a new SHA review.
+- GIT-007: `L-HOOK-BYPASS-01` records a silent `--no-verify`; the rule keeps the explicit record and makes a real gate mandatory.

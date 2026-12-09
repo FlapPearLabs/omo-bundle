@@ -34,6 +34,8 @@ Sources read in full:
   counter_evidence: <opposite evidence or "none found">
   native_carrier: AGENTS | rules | skill | memory | agreement | hook
   carrier_note: <skill name or skill-category, or the matrix caveat for an unverified carrier, or "project memory only">
+  fallback_carrier: <AGENTS | rules | skill | memory | agreement | hook, optional>
+  fallback_note: <the exact file and line or section that holds the rule, optional>
   review_disposition: confirmed | corrected | downgraded | dropped
   review_note: <round and resolution detail>
   status: active | deferred | obsolete
@@ -68,18 +70,18 @@ The active set is capped at 12 `A_ALWAYS`. The final set has exactly 12. The mer
 | --- | ---: |
 | AGENTS | 6 |
 | rules | 13 |
-| skill | 25 |
-| memory | 11 |
+| skill | 21 |
+| memory | 15 |
 | agreement | 15 |
 | hook | 3 |
 
 Carrier caution from the matrix:
 
-- `hook` runtime execution is `UNVERIFIED` (matrix U15). Hook-carried lessons also stay in `rules` or `AGENTS` until a real hook is exercised.
+- `hook` runtime execution is `UNVERIFIED` (matrix U15). No hook is shipped or installed, so every hook-carried lesson declares a `fallback_carrier` that holds the rule until a real hook is exercised.
 - `/agreements` isolated commit is verified (`57be98e`), but the durable identity commit path is `UNVERIFIED` (matrix U05). Agreement-carried lessons also stay in `AGENTS` or `rules`.
 - Native memory is verified for the local identity, but `memory.auto_identity` defaults to `path`, so worktrees get separate identities. Memory-carried lessons must name the identity root instead of assuming one shared store.
 
-All 25 `skill` entries now carry a `carrier_note`. Eleven name the bundle skill that owns the rule: `native-platform-validation`, `review-repair-acceptance`, `engineering-delivery`, `parallel-implementation` or `release-and-recovery`. Fourteen say `skill-category` because no single bundle skill owns the rule. Matrix N55 still applies: the six skills exist in the worktree but were not exercised in these sessions.
+All 21 `skill` entries now carry a `carrier_note`. Eleven name the bundle skill that owns the rule: `native-platform-validation`, `review-repair-acceptance`, `engineering-delivery`, `parallel-implementation` or `release-and-recovery`. Ten say `skill-category` because no single bundle skill owns the rule. The four entries whose rule text lives in the memory seed now declare `native_carrier: memory` with the exact file and line. Matrix N55 still applies: the six skills exist in the worktree but were not exercised in these sessions.
 
 ## 3. Replay-scenario coverage
 
@@ -618,7 +620,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E3_INFERRED
   counter_evidence: A guard that only fires on a real failure can be tested with a synthetic injection in an isolated copy. The retained watchdog in 01a25081 was disclosed but not confirmed item by item; see CONFLICT-RESOLUTION CR-19.
   native_carrier: hook
-  carrier_note: Hook runtime execution is UNVERIFIED (matrix U15); keep this rule in AGENTS and rules until a real hook is exercised.
+  carrier_note: "No hook is shipped or installed; hook runtime execution is UNVERIFIED (matrix U15)."
+  fallback_carrier: memory
+  fallback_note: "memory/memory-seed/notes/engineering/platform-validation.md line 34."
   review_disposition: downgraded
   review_note: Round 1 downgraded L-25081-06, L-25081-07, L-25081-08, L-25081-09 and L-25081-15 to B/E3. The synthesis merged them into one detection rule. L-24705-19 stays E3 because the local gate was never run on the old cycle.
   status: active
@@ -853,7 +857,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E3_INFERRED
   counter_evidence: A single-channel project needs only one directory. A shared cache is acceptable for one feature set.
   native_carrier: hook
-  carrier_note: Hook runtime execution is UNVERIFIED (matrix U15); keep this rule in rules and AGENTS as well.
+  carrier_note: "No hook is shipped or installed; hook runtime execution is UNVERIFIED (matrix U15)."
+  fallback_carrier: skill
+  fallback_note: "parallel-implementation#shared-cache-triage at dcb671b (skills/parallel-implementation/SKILL.md line 70); the ledger records cache_path and feature_set on every red and green row."
   review_disposition: corrected
   review_note: "Round 1 fixed L-24b91-22. Round 2 fixed L-250fe-09. L-25650-03 folded in as the false-red acceptance case. The enforcement hook is proposed, not exercised. Synthesis review: #1371 is now the primary E1 and assistant #570 is E3."
   status: active
@@ -886,6 +892,7 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: A job with real steps that fails is a test failure. A local run is not a cloud pass.
   native_carrier: rules
+  carrier_note: "rules/quality-gates.md#QUAL-010."
   review_disposition: corrected
   review_note: Round 2 fixed L-250fe-11 and L-250fe-12. L-25650-04 and L-25650-20 were folded in. L-25650-20 had no review finding.
   status: active
@@ -912,6 +919,7 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: A finding unrelated to the round's validation path can be deferred with a reopening trigger. Fail-closed is too strict for a read-only diagnostic.
   native_carrier: rules
+  carrier_note: "rules/quality-gates.md#QUAL-009."
   review_disposition: corrected
   review_note: "Round 2 moved L-250fe-13 and L-250fe-27 to #4720 and L-250fe-14 to #4394. The synthesis merged the classification and fail-closed rules because both govern platform-path safety."
   status: active
@@ -979,8 +987,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "rehearsal/fv2-integration"
       strength: E1_DIRECT
   counter_evidence: A single ticket does not need a rehearsal branch. A rehearsal without the unfinished tickets is not final proof.
-  native_carrier: skill
-  carrier_note: "Named skill: parallel-implementation. Its when-to-use list names a merge rehearsal. N55: the six bundle skills were not exercised in these sessions."
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/git-and-recovery.md line 21."
   review_disposition: confirmed
   review_note: "No review finding. Kept at B/E1. Synthesis review: carrier named."
   status: active
@@ -1488,6 +1496,7 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: A genuinely Unix-only symlink or permission test can be gated entirely. The business coverage must not disappear with it.
   native_carrier: rules
+  carrier_note: "rules/quality-gates.md#QUAL-008."
   review_disposition: confirmed
   review_note: Round 2 confirmed the Owner quote and its exact 30-character length.
   status: active
@@ -1605,8 +1614,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "Unexpected identifier"
       strength: E2_REPEATED
   counter_evidence: A three-file one-off change does not need a generator.
-  native_carrier: skill
-  carrier_note: "skill-category: no bundle skill owns document generation from one data model; N55 says the six skills were not exercised in these sessions."
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/context-and-orchestration.md line 15."
   review_disposition: confirmed
   review_note: "Round 1 confirmed L-24705-16. L-24705-13 was merged in as the script-file case. Synthesis review: carrier marked as skill-category."
   status: active
@@ -1680,7 +1689,9 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       strength: E1_DIRECT
   counter_evidence: A genuinely orphaned hook did not skip a working check. The bypass still needs a record.
   native_carrier: hook
-  carrier_note: Hook runtime execution is UNVERIFIED (matrix U15); keep this rule in rules as well.
+  carrier_note: "No hook is shipped or installed; hook runtime execution is UNVERIFIED (matrix U15)."
+  fallback_carrier: rules
+  fallback_note: "rules/git-safety.md#GIT-007."
   review_disposition: corrected
   review_note: "Round 2 moved L-24b91-21 from assistant #955 to the worker wake #951."
   status: active
@@ -1762,8 +1773,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "os error 267"
       strength: E1_DIRECT
   counter_evidence: Not every Win32 API takes a directory. These are specific API facts and may change across versions; verify on the target.
-  native_carrier: skill
-  carrier_note: "Named skill: native-platform-validation. The platform-specific behavior table covers Windows path, process and error-code facts. N55: the six skills were not exercised in these sessions."
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/platform-validation.md line 38."
   review_disposition: corrected
   review_note: "Round 2 moved L-250fe-26 from assistant #4842 to the tool result #4835. Synthesis review: carrier named."
   status: active
@@ -1804,8 +1815,8 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
       quote: "观测器缺陷 O-05"
       strength: E3_INFERRED
   counter_evidence: Some failures have both product and environment causes. Split them instead of forcing one category.
-  native_carrier: skill
-  carrier_note: "skill-category: no bundle skill owns product/tool/environment triage; N55 says the six skills were not exercised in these sessions."
+  native_carrier: memory
+  carrier_note: "memory/memory-seed/notes/engineering/delivery.md line 31."
   review_disposition: downgraded
   review_note: "Round 1 downgraded L-25081-25 to D_LESSON/E3. No further change. Synthesis review: carrier marked as skill-category."
   status: active
