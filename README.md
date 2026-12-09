@@ -434,7 +434,7 @@ Provenance:
 - `evidence/SCENARIO-QA.md` records the eight-scenario QA replay, the two FAIL verdicts and the non-blind caveat.
 - `tests/smoke/native-load-evidence.md` records the native load of `AGENTS.md`, two skills and the config syntax.
 - `tests/smoke/rules-load-evidence.md` records the rules fix: the pre-fix injection miss and the post-fix green injection of the 18 rule IDs present at `5d10b68`. Its section 10 notes that the tree now has 24 IDs and that the final native load must be re-run at the final SHA.
-- `memory/memory-seed/IMPORT-EVIDENCE.md` records the pre-fix frontmatter rejection and the post-fix isolated import at `749b52e`; projection remains UNVERIFIED.
+- `evidence/MEMORY-SEED-IMPORT.md` records the pre-fix frontmatter rejection and the post-fix isolated import at `749b52e`; projection remains UNVERIFIED.
 - `evidence/ACCEPTANCE-REPORT.md` records the 17-point acceptance run at `00d7706`: 16 PASS, 1 FAIL and 0 UNVERIFIED, with memory seed import as the FAIL.
 - `evidence/DESIGN-REVIEW.md` records the design review verdict `CHANGES-REQUIRED` and the open B1, B2 and B3 items.
 - `tests/smoke/RESULTS.md` records the install smoke run and the final-bundle install check.

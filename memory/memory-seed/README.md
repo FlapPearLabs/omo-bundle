@@ -236,7 +236,7 @@ memory_seed_import:
 
 ## Verification status
 
-- 2026-12-09: the isolated import of the five notes and `system/owner-preferences.md` passed. Import commit `b7740816da44e9b837fe2a600ea48615da1eb1c8` (one-shot transient identity) and `da058d38fff885ef4851f16ef30b40b89466fc78` (live-session durable identity) both contain the six files with a clean worktree. Evidence: `IMPORT-EVIDENCE.md`.
+- 2026-12-09: the isolated import of the five notes and `system/owner-preferences.md` passed. Import commit `b7740816da44e9b837fe2a600ea48615da1eb1c8` (one-shot transient identity) and `da058d38fff885ef4851f16ef30b40b89466fc78` (live-session durable identity) both contain the six files with a clean worktree. Evidence: `../../evidence/MEMORY-SEED-IMPORT.md`.
 - Projection into a compiled prompt remains UNVERIFIED. The isolated sessions had no model credentials, so no agent turn started and the system prompt was not captured.
 - The live identity was not touched. This seed remains a proposal and has no Owner approval.
 
