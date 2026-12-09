@@ -4,7 +4,7 @@ A portable OmO Native engineering-experience bundle. It routes work by scale, ca
 
 **Status of this snapshot:** `0.1.0` content is complete. `MANIFEST.json` records `content_complete: true`, an empty `missing_planned_files` list and an empty `missing_planned_directories` list; the only absent file is the optional `hooks/hooks.json` in `missing_optional_files`. The final-bundle check in [tests/smoke/RESULTS.md](tests/smoke/RESULTS.md) installed all 35 entries into a temporary project and removed them on uninstall. This is not a release: no candidate ZIP, SHA256 or tag exists yet, and the native-load and scenario gates below are only partly verified.
 
-Load status from [tests/smoke/native-load-evidence.md](tests/smoke/native-load-evidence.md): `AGENTS.md` load PASS, skill discovery and load PASS for the two skills exercised, config syntax PASS and no default hook PASS. Rules activation is being fixed with `alwaysApply` frontmatter and has no PASS yet. Memory seed import, hook runtime and trust, and real reflection or dream are UNVERIFIED.
+Load status: `AGENTS.md` load PASS and no default hook PASS in [tests/smoke/native-load-evidence.md](tests/smoke/native-load-evidence.md); skill discovery and load PASS for the two skills exercised there; config syntax PASS. Rules load PASS in [tests/smoke/rules-load-evidence.md](tests/smoke/rules-load-evidence.md), which also reproduces the pre-fix miss and then injects all 18 rule IDs. Memory seed import, hook runtime and trust, and real reflection or dream are UNVERIFIED.
 
 ## What this is
 
@@ -47,7 +47,7 @@ Install modes:
 - **Project mode** writes into a project root. It is the default and the recommended first install.
 - **Global mode** writes into `~/.omo/agent` and the memory identity root. It is owner-only and needs explicit approval.
 
-The installer reproduces the documented native paths. It does not prove that the desktop loader accepts every path. That is a separate acceptance step. Native-load evidence now covers `AGENTS.md`, two of the six skills and the config syntax in a throwaway project; the remaining paths are still unproven. The confirmed user-home rules root is still open, so a global rule target is omitted unless a target map declares one explicitly.
+The installer reproduces the documented native paths. It does not prove that the desktop loader accepts every path. That is a separate acceptance step. Native-load evidence now covers `AGENTS.md`, the three rule files, two of the six skills and the config syntax in a throwaway project; the remaining paths are still unproven. The confirmed user-home rules root is still open, so a global rule target is omitted unless a target map declares one explicitly.
 
 Requirements for the shell entry points:
 
@@ -262,12 +262,12 @@ In this tree the selector, the six skills, the rules, the preferences, the memor
 - The install smoke suite recorded in [tests/smoke/RESULTS.md](tests/smoke/RESULTS.md) passed against a synthetic fixture: dry-run, install, idempotent re-install, conflict refusal, uninstall, modified-file preservation, rollback, global managed block, symlink refusal and receipt hashes.
 - The same record reports a final-bundle install check on the complete manifest: 35 planned creates, 35 applied writes, 35 files removed on uninstall, with no write to the real home or project.
 - Native load in a throwaway project recorded in [tests/smoke/native-load-evidence.md](tests/smoke/native-load-evidence.md): `AGENTS.md` load PASS, skill discovery and load PASS for `engineering-delivery` and `parallel-implementation`, config syntax PASS, and no default hook PASS.
+- Rules load in a throwaway project recorded in [tests/smoke/rules-load-evidence.md](tests/smoke/rules-load-evidence.md): the pre-fix files inject no rule ID, the fixed files inject all 18 IDs, and `/rules paths` lists the three rule files.
 - The complete-content static checks recorded in `tests/smoke/RESULTS.md` passed: structure, JSON, links and secrets.
 - The capability matrix records 63 rows, 25 rows with a PASS command and 42 appendix commands. The independent review in [evidence/MATRIX-REVIEW.md](evidence/MATRIX-REVIEW.md) returned `CHANGES-REQUIRED`; the repair record in [research/MATRIX-REVIEW-RESOLUTION.md](research/MATRIX-REVIEW-RESOLUTION.md) reports 33 findings fixed, 7 downgraded and 0 deferred.
 
 ### What is not verified yet
 
-- Rules activation. The native-load run recorded a FAIL: the committed rules were not injected. A separate fix in progress adds `alwaysApply: true`; that fix is not part of this documentation commit, `tests/smoke/rules-load-evidence.md` does not exist, and no rerun has passed. Rules are not PASS.
 - Memory seed import and projection. The seed is present in the manifest, but no isolated identity imported it and no session projected it.
 - Hook runtime and trust. No default hook is installed, which is PASS. No hook event or trust prompt was exercised.
 - A successful end-to-end reflection or dream on a real historical session.
@@ -303,7 +303,7 @@ One PASS covers one SHA. Record the exact commit SHA, the command, the exit code
 
 ### 1. This snapshot is not a release
 
-The content is complete and the manifest says so, but this is not a release. No candidate ZIP, SHA256 or tag exists, the final acceptance matrix has not run, and the verification gaps in section 7 are open. The install smoke suite and the final-bundle install check pass in a temporary project; native loader acceptance of every installed path is still not proven. A real project install is supported by the installer but is not a substitute for the open loader, rule, memory and scenario evidence. Do not call this snapshot a release or a production-ready bundle.
+The content is complete and the manifest says so, but this is not a release. No candidate ZIP, SHA256 or tag exists, the final acceptance matrix has not run, and the verification gaps in section 7 are open. The install smoke suite and the final-bundle install check pass in a temporary project; native loader acceptance of every installed path is still not proven. A real project install is supported by the installer but is not a substitute for the open loader, memory and scenario evidence. Do not call this snapshot a release or a production-ready bundle.
 
 ### 2. Matrix UNVERIFIED register
 
@@ -392,7 +392,6 @@ The two session evidence reviews also returned `CHANGES-REQUIRED`. Their repair 
 
 ### 7. Not tested
 
-- Rules activation with the `alwaysApply` fix in progress. There is no `tests/smoke/rules-load-evidence.md` yet.
 - Four of the six bundle skills at load time, and the behavior of all six, the three workflows, the LIGHT/STANDARD/COMPLEX selector, the memory seed and the agreements proposal.
 - The blind fresh-context gate for the eight replay scenarios. The QA replay was not blind, and scenarios 02 and 06 are FAIL.
 - The 17-point acceptance matrix.
@@ -430,6 +429,7 @@ Provenance:
 - `evidence/LESSON-REGISTRY.md` and `evidence/CONFLICT-RESOLUTION.md` record the merged lesson set and its conflict decisions. `evidence/SYNTHESIS-REVIEW.md` records the `CHANGES-REQUIRED` review of that registry.
 - `evidence/SCENARIO-QA.md` records the eight-scenario QA replay, the two FAIL verdicts and the non-blind caveat.
 - `tests/smoke/native-load-evidence.md` records the native load of `AGENTS.md`, two skills and the config syntax.
+- `tests/smoke/rules-load-evidence.md` records the rules fix: the pre-fix injection miss and the post-fix green injection of all 18 rule IDs.
 - `tests/smoke/RESULTS.md` records the install smoke run and the final-bundle install check.
 
 The bundle does not ship raw session JSONL, credentials, cookies, tokens, private keys or live provider adapters. The installable content is written to exclude project-specific business facts. The evidence directory is provenance and research material; it is not installed. The research and experiments were read-only with respect to the owner's global configuration, live memory repository and session files.
