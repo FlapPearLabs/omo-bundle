@@ -53,7 +53,7 @@ Rules:
 4. **Break the work into tickets.** Use `to-tickets` to produce vertical slices. Each ticket states the outcome, an independent acceptance check, the blocking edges, the files or modules it owns and the evidence it leaves. One ticket must be verifiable without reading the implementation. A shared file or shared contract is a serialization edge, never a parallel edge. LIGHT uses one checklist item.
 5. **Plan the dependencies.** For COMPLEX with an explicit ULW request, run `ulw-plan` to write `.omo/plans/<slug>.md`, then have `plan-reviewer` review it. Otherwise build the wave table from the ticket edges. Merge HARD, INTERFACE, FILE and ACCEPTANCE edges before checking for cycles; a graph that ignores FILE edges can still deadlock. Derive file ownership from the ticket declarations, not from a hand-written matrix. If the checker is new or changed, run it on a known-bad graph first and confirm it fails for the expected reason. Do not start construction with an unresolved dependency or an unowned shared file.
 6. **Construct.** Use `implement` and `tdd` for each ticket: red test first, then the minimal fix, then the affected regression on the same SHA. STANDARD uses one implementer per ticket on one branch or worktree. COMPLEX hands the wave table to `parallel-implementation`; use `ulw-execute` only when the owner requested ULW and the plan exists. LIGHT edits directly and runs the targeted test.
-7. **Accept.** Use `review-work` at the ticket or candidate boundary and `code-review` for the diff. The reviewer is not the implementer. The verdict binds to the full HEAD SHA, and one PASS covers one SHA. Repair findings with `tdd`: add the failing test first, fix, rerun and record both outputs. When the same failure signature repeats twice, stop and report instead of forcing a third round.
+7. **Accept.** Use `review-work` at the ticket or candidate boundary and `code-review` for the diff. The reviewer is not the implementer. The verdict binds to the full HEAD SHA, and one `APPROVE` covers one SHA. Repair findings with `tdd`: add the failing test first, fix, rerun and record both outputs. When the same failure signature repeats twice, stop and report instead of forcing a third round.
 8. **Deliver.** Use `handoff` from the `software-engineering` group (the compression path, not `productivity/handoff`) for a session handoff. Use `release-and-recovery` when a candidate, tag, bundle or restore test is needed. Do not push, open a PR, merge, publish or deploy without the approval the project requires. When the milestone is complete, stop; do not open the next phase.
 
 ## Native tools and existing skills
@@ -104,10 +104,10 @@ The delivery record is accepted only when these checks pass:
 - `git rev-parse HEAD` equals the SHA named in the review and acceptance rows.
 - For every ticket, `git diff --name-only <ticket-base>..<ticket-head>` is a subset of the files the ticket owns.
 - The review row names a reviewer who did not implement the change, and the verdict is bound to the same full SHA.
-- Every `UNVERIFIED` row has an unlock condition. No unrun check is labeled `PASS`.
+- Every `UNVERIFIED` row has an unlock condition. No unrun check is labeled `APPROVE`.
 - The approval reference is an owner message, issue comment or gate phrase, not the agent's own statement.
 
-Paste the command output into the record. A check that was not run is `UNVERIFIED`, not `PASS`.
+Paste the command output into the record. A check that was not run is `UNVERIFIED`, not `APPROVE`.
 
 ## Stop conditions
 
@@ -127,8 +127,8 @@ Stop and report when:
 
 - **Matt skill missing:** record `SKILL_UNAVAILABLE`, use the matching template in `references/`, and say which stage lost its native procedure. Do not copy a replacement skill body.
 - **`ulw-plan` missing:** write the plan and the ticket graph by hand, review it with `plan-reviewer` if available, and record that ULW planning did not run. Do not claim Boulder state exists.
-- **`ulw-execute` missing:** execute with `task` and `parallel-implementation` using the same ledger fields. Record `SKILL_UNAVAILABLE` and the manual fallback.
-- **Independent reviewer missing:** mark the review `PENDING` or `INTERIM`, never `PASS`. Queue an external re-review with the exact SHA and the open risks.
+- **`ulw-execute` missing:** execute with `task` and `parallel-implementation` and its wave evidence record. Record `SKILL_UNAVAILABLE` and the manual fallback.
+- **Independent reviewer missing:** mark the review `PENDING` or `INCONCLUSIVE`, never `APPROVE`. Queue an external re-review with the exact SHA and the open risks.
 - **Real platform missing:** mark the platform claim `UNVERIFIED`, give the exact next step and keep the local evidence separate from the real evidence.
 - **`handoff` or `release-and-recovery` missing:** use the templates in `references/handoff-and-acceptance.md`, keep destructive git operations out of the fallback, and record `SKILL_UNAVAILABLE` plus the checks that remain unrun.
 - **Evidence archive unavailable:** keep the raw outputs in a scratch directory, record their hashes and paths, and mark the archive step `UNVERIFIED`.

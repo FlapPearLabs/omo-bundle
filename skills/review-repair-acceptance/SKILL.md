@@ -10,7 +10,7 @@ This is the routing layer between a review finding and a verdict that can ship. 
 ## When to use
 
 - A ticket, branch, pull request or candidate needs an independent verdict before merge or delivery.
-- A reviewer returned `CHANGES_REQUIRED` and the finding needs a repair plan and a re-check.
+- A reviewer returned `REJECT` and the finding needs a repair plan and a re-check.
 - A release gate needs the exact SHA, the finding classification and the residual risk in one record.
 - A finding may be a blocker or deferred hardening, and the delivery decision needs a business filter.
 - A platform-specific path needs a dual-platform gate before the verdict is final.
@@ -48,9 +48,36 @@ Rules:
 - Do not force the COMPLEX path on a LIGHT task.
 - If the mode is unclear, start at STANDARD and downgrade after the first read.
 
+## Verdict vocabulary
+
+Use exactly one canonical verdict in every review record, finding ledger and handoff:
+
+- `APPROVE`: the named checks ran on the named SHA and met the frozen acceptance criteria. No blocking finding remains.
+- `REJECT`: at least one blocking finding remains.
+- `INCONCLUSIVE`: the review did not reach a decision, or required evidence is missing. It cannot close the candidate.
+
+`PENDING` is a review status, not a verdict. A required reviewer, command or external result has not returned; record `PENDING` until a review returns one of the three verdicts.
+
+Mapping table. This is the only place a legacy verdict name may appear.
+
+| Input | Source | Canonical verdict |
+| --- | --- | --- |
+| `APPROVE` | native `review-work` gate reviewer | `APPROVE` |
+| `REJECT` | native `review-work` gate reviewer | `REJECT` |
+| `INCONCLUSIVE` | native `review-work` gate reviewer that reaches no decision | `INCONCLUSIVE` |
+| Standards and Spec reported, no blocking finding on either axis | native `code-review` two-axis output | `APPROVE` |
+| A blocking finding on either axis | native `code-review` two-axis output | `REJECT` |
+| A missing axis, a skipped report or no aggregate conclusion | native `code-review` two-axis output | `INCONCLUSIVE` |
+| `PASS` | legacy bundle verdict | `APPROVE` |
+| `CHANGES_REQUIRED` or `CHANGES REQUIRED` | legacy bundle verdict | `REJECT` |
+| `NOT PASS` | legacy bundle verdict | `REJECT` |
+| `INTERIM` | legacy bundle verdict | `INCONCLUSIVE` |
+
+A review record uses the canonical token. It does not quote a legacy name except in a note that cites this table.
+
 ## Hard rules
 
-### 1. One PASS covers one SHA
+### 1. One `APPROVE` covers one SHA
 
 - The review package names a full commit SHA, never a branch name, tag or "latest".
 - A verdict on an older SHA is not a verdict on the current candidate.
@@ -64,7 +91,7 @@ Rules:
 - The reviewer did not write any part of the change, the tests or the acceptance criteria.
 - The reviewer is read-only: no edits, no commits, no branch changes, no pushes.
 - If the reviewer wrote part of the change, choose another reviewer.
-- A reviewer blocked by quota, access or time is `PENDING`, not `PASS`. Record the pending state and the exact SHA. Do not transfer an older verdict.
+- A reviewer blocked by quota, access or time is `PENDING`, not `APPROVE`. Record the pending state and the exact SHA. Do not transfer an older verdict.
 - A different model is not enough by itself. The reviewer must be a different agent or person with a fresh context and the actual diff.
 
 ### 3. Classify findings, do not expand scope
@@ -137,7 +164,7 @@ Review record fields:
 
 - `Reviewer`: identity and the independence statement.
 - `SHA`: the full reviewed SHA.
-- `Verdict`: `PASS`, `CHANGES_REQUIRED` or `PENDING`.
+- `Verdict`: `APPROVE`, `REJECT` or `INCONCLUSIVE`. `PENDING` is a review status, not a verdict.
 - `Commands`: each command, exit code and key output.
 - `Findings`: one line per finding with its ledger ID.
 - `Delta`: the previous SHA and delta range when a focused re-review was used.
@@ -167,17 +194,17 @@ The review is accepted only when these checks pass:
 - The frozen acceptance file has the same `shasum -a 256` before the repair and after the final green run.
 - `git diff --diff-filter=D --name-only <base>..<head> -- '*test*' '*spec*'` is empty, or every deleted test file has a replacement test recorded in the ledger.
 - `git diff --unified=0 <base>..<head> -- '*test*' '*spec*' | grep -E '^-[^-]'` shows no removed assertion without a replacement contract assertion and a positive test in the ledger.
-- No `PENDING` or `UNVERIFIED` row is written as `PASS`.
+- No `PENDING` or `UNVERIFIED` row is written as `APPROVE`.
 - The merge target is the reviewed SHA, or the merge result was re-reviewed.
 - Every dual-platform claim is `PROVEN` in the platform evidence record or `UNVERIFIED` with the exact next command.
 
-Paste the command output into the record. A check that was not run is `UNVERIFIED`, not `PASS`.
+Paste the command output into the record. A check that was not run is `UNVERIFIED`, not `APPROVE`.
 
 ## Stop conditions
 
 Stop and report when:
 
-- The reviewer is unavailable, not independent or blocked. Record `PENDING`, not `PASS`.
+- The reviewer is unavailable, not independent or blocked. Record `PENDING`, not `APPROVE`.
 - The same failure signature appears twice. Do not start a third repair.
 - The acceptance criteria would need to change.
 - The candidate SHA moved and cannot be re-reviewed.
@@ -192,7 +219,7 @@ Stop and report when:
 
 - **A named review skill is missing:** record `SKILL_UNAVAILABLE`, use the review package and finding ledger in `references/`, and state which procedure lost its native skill.
 - **`review-work` missing:** use `code-review` for the two-axis review and a fresh `task` reviewer for the gate. Record the substitution.
-- **`code-review` missing:** use `review-work` and the package template. If neither is available, use a fresh `task` child with the diff and the acceptance criteria, record an `INTERIM` note, and keep the verdict `PENDING` until an independent review exists.
+- **`code-review` missing:** use `review-work` and the package template. If neither is available, use a fresh `task` child with the diff and the acceptance criteria, record an `INCONCLUSIVE` note, and keep the status `PENDING` until an independent review exists.
 - **`omo-native-gate-reviewer` missing:** spawn a fresh `task` child with `code-review` and the package. Record the substitution. If no independent reviewer is available, `PENDING`.
 - **`tdd` missing:** write the failing test first, run it, fix, rerun, and record the same red and green evidence. Record `SKILL_UNAVAILABLE`.
 - **`diagnosing-bugs` missing:** build the smallest failing reproduction with `bash` and record it before editing.

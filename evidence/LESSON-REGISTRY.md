@@ -1096,7 +1096,7 @@ The eight replay classes come from the matrix's proposed list. Each class needs 
   class: C_PREFERENCE
   scope: project
   trigger: A reviewer times out, is cancelled, or cannot run the requested check.
-  rule_or_guidance: Record reviewer, baseline SHA, verdict and limitation. Write NOT PASS or TOOL_LIMITED, not PASS. Do not turn a self-check into an independent verdict. State what was actually checked.
+  rule_or_guidance: Record reviewer, baseline SHA, verdict and limitation. Record INCONCLUSIVE and the limitation when the check did not run, never APPROVE. Do not turn a self-check into an independent verdict. State what was actually checked.
   aliases: [L-24705-02]
   evidence:
     - session: 01a24705-c544-7000-8d43-d2ef1ee1a6a7

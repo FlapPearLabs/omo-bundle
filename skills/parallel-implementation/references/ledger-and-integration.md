@@ -1,10 +1,10 @@
-# Ledger and integration reference
+# Wave evidence and integration reference
 
-This file supports `parallel-implementation`. It holds the evidence ledger fields, the review packet, the integration gate and the cleanup receipt.
+This file supports `parallel-implementation`. It holds the wave evidence fields, the review packet, the integration gate and the cleanup receipt.
 
-## 1. Ledger
+## 1. Wave evidence record
 
-Use the native `.omo/ulw-execute/ledger.jsonl` when `ulw-execute` is active. Otherwise write one JSON object per line at `<evidence-root>/wave-ledger.jsonl`. Keep the same fields so the two paths can be compared.
+The native `.omo/ulw-execute/ledger.jsonl` is the task ledger and is used when `ulw-execute` is active. Otherwise write one JSON object per line at `<evidence-root>/wave-evidence.jsonl`. That file is a wave evidence record: it records the evidence this skill collects for units that do not run under ULW. It is not a second task ledger and does not share the native ledger's schema.
 
 Required fields per unit:
 
@@ -24,7 +24,7 @@ Required fields per unit:
   "regression": {"command": "<cmd>", "exit": 0},
   "reviewer": "<name or PENDING>",
   "reviewed_sha": "<sha or null>",
-  "verdict": "<PASS|CHANGES REQUIRED|NOT PASS|PENDING|INTERIM>",
+  "verdict": "<APPROVE|REJECT|INCONCLUSIVE>",
   "merge_sha": "<sha or null>",
   "status": "<planned|dispatched|red|green|in review|merged|blocked|cancelled|lost>"
 }
@@ -34,7 +34,7 @@ Rules:
 
 - Append events; do not rewrite an earlier red or green record.
 - The green row must name the same SHA as the head row. A green on an older SHA does not close the unit.
-- The reviewed SHA must equal the head SHA at review time. A new commit resets the verdict to `PENDING`.
+- The reviewed SHA must equal the head SHA at review time. A new commit resets the verdict to `INCONCLUSIVE` and the reviewer to `PENDING` until a review on the new SHA returns a verdict.
 - A merge row must name a reviewed SHA that is an ancestor of the merge commit.
 - `blocked` and `cancelled` rows need a reason and the next action.
 - A child summary is not a ledger row. The orchestrator writes the row from verified output.
@@ -49,11 +49,11 @@ A unit is done when all of these are true:
 - The green test passes on the unit HEAD.
 - The affected regression passes on the same SHA.
 - The evidence path contains the commands and outputs, not just a narrative.
-- The reviewer verdict is `PASS` on the unit HEAD, or the unit is explicitly `PENDING` or `INTERIM` and is not merged.
+- The reviewer verdict is `APPROVE` on the unit HEAD, or the unit is explicitly `PENDING` or `INCONCLUSIVE` and is not merged.
 - The unit does not expose an unfinished business entry point.
 - The unit's branch is pushed only if the owner authorized it.
 
-A `green` status is not a `merged` status. A `PASS` review is not a `VERIFIED` release.
+A `green` status is not a `merged` status. An `APPROVE` review is not a `VERIFIED` release.
 
 ## 3. Review packet
 
@@ -148,7 +148,7 @@ Stop the wave and report when:
 - A unit HEAD changes after review and the new commit is not reviewed.
 - A shared file appears in two lanes.
 - The integration gate fails on the same target twice.
-- A reviewer returns `NOT PASS` on the same finding twice.
+- A reviewer returns `REJECT` on the same finding twice.
 - A provider or lane limit blocks both the work lane and the review lane.
 
 The report names the exact unit, SHA, command, error signature and the next decision. It does not force a third repair round.
@@ -157,11 +157,11 @@ The report names the exact unit, SHA, command, error signature and the next deci
 
 | Missing piece | Fallback | Record |
 | --- | --- | --- |
-| `ulw-execute` | Manual wave plus `wave-ledger.jsonl` with the same fields | `SKILL_UNAVAILABLE`; no Boulder claim |
+| `ulw-execute` | Manual wave plus `wave-evidence.jsonl`, recording the fields this skill defines | `SKILL_UNAVAILABLE`; no Boulder claim |
 | `git-master` | Safe plain `git worktree` and `git merge`; no history rewrite | `SKILL_UNAVAILABLE` |
 | `monitor` | One bounded status read at a checkpoint | `SKILL_UNAVAILABLE` |
 | `task` | Serial execution in one worktree | `parallelism not used` |
-| Reviewer | `PENDING` or `INTERIM` with the exact SHA | never `PASS` |
+| Reviewer | `PENDING` or `INCONCLUSIVE` with the exact SHA | never `APPROVE` |
 | Worktree support | Serialize the units and record the limitation | `worktree isolation not used` |
 | Lane capacity | Smaller wave, review lane reserved | real provider or lane error |
 
@@ -169,10 +169,10 @@ The report names the exact unit, SHA, command, error signature and the next deci
 
 A compaction summary is not the run state. After a compaction:
 
-1. Read the plan checkboxes, the Boulder state, the ledger tail, the todo list, `git status --short` and `git log --oneline -n 20`; record `git rev-parse HEAD`.
-2. Rebuild the wave table and the ledger view: completed units with evidence on the current SHA, the in-progress unit, blocked units, the open finding and the last verified checkpoint.
-3. Resume at that checkpoint. Do not restart from the first wave, repeat a completed unit, re-plan or re-ticket. A completed item without ledger evidence on the current SHA stays open.
-4. Append an event row:
+1. Read the plan checkboxes, the Boulder state, the native task ledger tail under ULW or the wave evidence record tail otherwise, the todo list, `git status --short` and `git log --oneline -n 20`; record `git rev-parse HEAD`.
+2. Rebuild the wave table and the evidence view: completed units with evidence on the current SHA, the in-progress unit, blocked units, the open finding and the last verified checkpoint.
+3. Resume at that checkpoint. Do not restart from the first wave, repeat a completed unit, re-plan or re-ticket. A completed item without evidence on the current SHA stays open.
+4. Append an event row to the evidence record (the native task ledger under ULW, otherwise `wave-evidence.jsonl`):
 
 ```json
 {"event": "resume_after_compaction", "resumed_from_sha": "<sha>", "current_head": "<sha>", "state_read": ["plan", "boulder", "ledger", "todo", "git"], "missing": ["<path or none>"]}

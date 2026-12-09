@@ -74,7 +74,7 @@ Rules:
 
 Rules:
 
-- One PASS covers one SHA. A new commit invalidates the old verdict unless a focused delta review binds the new SHA.
+- One `APPROVE` covers one SHA. A new commit invalidates the old verdict unless a focused delta review binds the new SHA.
 - Fixture, real and production evidence are different classes. Never label one as another.
 - A sample is not a census. Label it as a sample.
 - Enumerate the full file, schema or commit set before saying "none" or giving a count.

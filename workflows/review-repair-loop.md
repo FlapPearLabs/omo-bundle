@@ -37,7 +37,7 @@ adversarial verification -> fail loop -> dual-platform.
 
 ### Exact SHA rule
 
-> One PASS covers one SHA. Only the last verdict on the pushed HEAD counts.
+> One `APPROVE` covers one SHA. Only the last verdict on the pushed HEAD counts.
 
 - The review package names a full commit SHA, not a branch name, tag or "latest".
 - A verdict on an older SHA is not a verdict on the current candidate.
@@ -57,7 +57,7 @@ adversarial verification -> fail loop -> dual-platform.
 - The reviewer did not write any part of the change, the tests or the acceptance criteria.
 - The reviewer is read-only: no edits, no commits, no branch changes, no pushes.
 - If the reviewer wrote part of the change, choose another reviewer.
-- A reviewer blocked by quota, access or time is `PENDING`, not PASS. Record the pending state and
+- A reviewer blocked by quota, access or time is `PENDING`, not `APPROVE`. Record the pending state and
   the exact SHA; do not transfer an older verdict.
 - "Different model" is not enough by itself. The reviewer must be a different agent or person with a
   fresh context and the actual diff.
@@ -101,7 +101,8 @@ Do not paste the whole governance corpus. A package that hides the diff is not a
   is a code-reading verdict, not a test verdict.
 - Record: reviewer, date, full SHA, verdict, findings, commands and outputs.
 
-Verdicts: `PASS`, `CHANGES_REQUIRED`, `PENDING`. Do not invent a fourth verdict.
+Verdicts: `APPROVE`, `REJECT`, `INCONCLUSIVE`. Use the mapping table in `review-repair-acceptance`
+for native and legacy labels. Do not invent a fourth verdict.
 
 ### 3. Business filter
 
@@ -212,7 +213,7 @@ When the change touches a platform-specific path, prove both declared platforms:
 
 - The same failure signature appears twice; the third attempt is not allowed.
 - The acceptance criteria would need to change.
-- The reviewer is unavailable or not independent; record `PENDING`, not PASS.
+- The reviewer is unavailable or not independent; record `PENDING`, not `APPROVE`.
 - The candidate SHA moved and cannot be re-reviewed.
 - A real platform is required but unavailable, and the fallback cannot support the claim.
 - A destructive, paid, public or credential action needs owner approval.

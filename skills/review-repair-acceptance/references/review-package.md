@@ -46,13 +46,13 @@ Otherwise, request a full re-review.
 
 ## 5. Verdict format
 
-Use exactly one of:
+Use exactly one canonical verdict from [the mapping table](../SKILL.md#verdict-vocabulary):
 
-- `PASS`: the named checks ran on the named SHA and met the frozen acceptance criteria.
-- `CHANGES_REQUIRED`: a blocking finding remains.
-- `PENDING`: a required reviewer, command or external result has not returned.
+- `APPROVE`: the named checks ran on the named SHA and met the frozen acceptance criteria.
+- `REJECT`: a blocking finding remains.
+- `INCONCLUSIVE`: the review did not reach a decision, or required evidence is missing.
 
-Do not invent a fourth verdict.
+`PENDING` is a review status, not a verdict. Do not invent a fourth verdict.
 
 ## 6. Review questions
 

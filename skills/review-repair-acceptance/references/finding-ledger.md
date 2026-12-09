@@ -46,7 +46,7 @@ Run these before closing a repair:
 
 - Reviewer: <identity, not the implementer>
 - SHA: <full reviewed SHA>
-- Verdict: <PASS|CHANGES_REQUIRED|PENDING>
+- Verdict: <APPROVE|REJECT|INCONCLUSIVE>
 - Delta: <previous SHA and range, or "full review">
 - Merge gate: <reviewed SHA and merge SHA>
 - Frozen acceptance: <path and shasum>
@@ -64,14 +64,14 @@ Run these before closing a repair:
 
 | Label | Meaning |
 | --- | --- |
-| `PASS` | The named check ran on the named SHA and met the frozen criteria |
-| `CHANGES_REQUIRED` | A blocking finding remains |
-| `PENDING` | A required reviewer, command or external result has not returned |
+| `APPROVE` | The named check ran on the named SHA and met the frozen criteria |
+| `REJECT` | A blocking finding remains |
+| `INCONCLUSIVE` | The review did not reach a decision, or required evidence is missing; it cannot close the candidate |
+| `PENDING` | A required reviewer, command or external result has not returned (status, not a verdict) |
 | `UNVERIFIED` | The check did not run or the evidence does not cover the claim |
-| `INTERIM` | A local or partial review that cannot close the candidate |
 | `SKILL_UNAVAILABLE` | A named skill could not be loaded; the fallback is recorded |
 
-Never use `PASS` for a check that did not run. Never use `FIXED` for a deferred finding. `INTERIM` is a working note, not a verdict. The verdict stays `PENDING` until an independent review closes it.
+Never use `APPROVE` for a check that did not run. Never use `FIXED` for a deferred finding. `PENDING` is a status, not a verdict. The candidate stays open until a review returns `APPROVE`. The canonical mapping table is in [the skill](../SKILL.md#verdict-vocabulary).
 
 ## 6. Adversarial probe log
 
